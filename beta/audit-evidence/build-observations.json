@@ -1,0 +1,71 @@
+{
+    "sourceRevision": "75f89bf23fcfa401d446cb117dbeca3348294d01",
+    "node": "16.17.0",
+    "yarn": "1.22.19",
+    "cpuCount": 2,
+    "build": "yarn build",
+    "buildSeconds": "33.270327917",
+    "htmlFiles": [
+        "404.html",
+        "404/index.html",
+        "a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/index.html",
+        "about/index.html",
+        "admin/index.html",
+        "blog/index.html",
+        "contact/index.html",
+        "humane-typography-in-the-digital-age/index.html",
+        "index.html",
+        "offline-plugin-app-shell-fallback/index.html",
+        "switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/index.html",
+        "thanks/index.html"
+    ],
+    "fileCount": 289,
+    "bytesByExtension": {
+        ".map": 28484691,
+        ".txt": 9379,
+        ".js": 6465163,
+        ".html": 566997,
+        ".css": 11434,
+        ".json": 187508,
+        ".webmanifest": 979,
+        ".png": 987081,
+        ".mjs": 60127,
+        ".yml": 8971,
+        ".xml": 1428,
+        ".jpg": 2468603,
+        ".webp": 1233664,
+        ".woff2": 92372
+    },
+    "countByExtension": {
+        ".map": 54,
+        ".txt": 7,
+        ".js": 65,
+        ".html": 12,
+        ".css": 1,
+        ".json": 17,
+        ".webmanifest": 1,
+        ".png": 18,
+        ".mjs": 4,
+        ".yml": 1,
+        ".xml": 2,
+        ".jpg": 48,
+        ".webp": 54,
+        ".woff2": 5
+    },
+    "sourceHashesMatch": {
+        "package.json": true,
+        "yarn.lock": true,
+        "gatsby-config.js": true,
+        "gatsby-node.js": true,
+        "netlify.toml": true
+    },
+    "mainImagePathsMatch": ["/", "/about/", "/blog/", "/contact/"],
+    "warmBuild": {
+        "gatsbySeconds": 22.640878125,
+        "yarnSeconds": 23.28,
+        "newQueries": 0,
+        "htmlPagesBuilt": 11,
+        "sourceUnchanged": true,
+        "sandboxFailures": "FSEvents startup; polling did not resolve; permitted temporary execution succeeded"
+    }
+}

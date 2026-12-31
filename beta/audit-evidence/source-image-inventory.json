@@ -1,0 +1,68 @@
+[
+    {
+        "path": "static/assets/blog-laptop-by-jantine-doornbos-unsplash.jpg",
+        "bytes": 140322,
+        "pixelWidth": 3200,
+        "pixelHeight": 1800
+    },
+    {
+        "path": "static/assets/icon-2000x2000.jpg",
+        "bytes": 281453,
+        "pixelWidth": 2000,
+        "pixelHeight": 2000
+    },
+    {
+        "path": "static/assets/anupdhakal-sideway.jpg",
+        "bytes": 167831,
+        "pixelWidth": 2048,
+        "pixelHeight": 1362
+    },
+    {
+        "path": "src/content/pages/about/anupdhakal.jpg",
+        "bytes": 431612,
+        "pixelWidth": 3264,
+        "pixelHeight": 3264
+    },
+    {
+        "path": "src/content/posts/2017-19-08-humane-typography-in-the-digital-age/42-line-bible.jpg",
+        "bytes": 671242,
+        "pixelWidth": 800,
+        "pixelHeight": 550
+    },
+    {
+        "path": "src/content/posts/2017-19-08-humane-typography-in-the-digital-age/typography-by-kelly-sikkema-unsplash.jpg",
+        "bytes": 1774268,
+        "pixelWidth": 3712,
+        "pixelHeight": 2088
+    },
+    {
+        "path": "src/content/posts/2017-19-08-humane-typography-in-the-digital-age/type-through-time.jpg",
+        "bytes": 117689,
+        "pixelWidth": 1250,
+        "pixelHeight": 250
+    },
+    {
+        "path": "src/content/posts/2021-12-29-switchable-ssh-profiles-for-git-and-github/github-repo-ssh-link-example.png",
+        "bytes": 79617,
+        "pixelWidth": 1368,
+        "pixelHeight": 470
+    },
+    {
+        "path": "src/content/posts/2021-12-29-switchable-ssh-profiles-for-git-and-github/github-flash-drive-by-brina-blum-unsplash.jpg",
+        "bytes": 852878,
+        "pixelWidth": 5184,
+        "pixelHeight": 3456
+    },
+    {
+        "path": "src/content/posts/2021-12-29-switchable-ssh-profiles-for-git-and-github/github-verified-signature-example.png",
+        "bytes": 58326,
+        "pixelWidth": 1862,
+        "pixelHeight": 390
+    },
+    {
+        "path": "src/content/posts/2018-03-11-a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/phpstorm-by-ben-griffiths-unsplash.jpg",
+        "bytes": 4167463,
+        "pixelWidth": 6720,
+        "pixelHeight": 4480
+    }
+]

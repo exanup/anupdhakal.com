@@ -1,0 +1,665 @@
+{
+    "declared": {
+        "name": "anupdhakal.com",
+        "description": "Personal blog by Anup Dhakal",
+        "version": "2.1.0",
+        "author": "Anup Dhakal <anupdhakal2000@gmail.com>",
+        "homepage": "https://anupdhakal.com",
+        "license": "MIT",
+        "repository": {
+            "type": "git",
+            "url": "https://github.com/exanup/anupdhakal.com"
+        },
+        "bugs": {
+            "url": "https://github.com/exanup/anupdhakal.com/issues"
+        },
+        "engines": {
+            "node": "^16.17.0",
+            "yarn": "^1.22.19"
+        },
+        "scripts": {
+            "clean": "gatsby clean",
+            "start": "yarn run develop",
+            "develop": "gatsby develop",
+            "build": "GATSBY_EXPERIMENTAL_PAGE_BUILD_ON_DATA_CHANGES=true gatsby build --log-pages",
+            "serve": "gatsby serve",
+            "format": "prettier --check --ignore-unknown \"**/*.*\"",
+            "format:fix": "prettier --write --ignore-unknown \"**/*.*\"",
+            "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1",
+            "prepare": "husky install"
+        },
+        "lint-staged": {
+            "**/*.*": "prettier --write --ignore-unknown"
+        },
+        "dependencies": {
+            "@emotion/react": "^11.10.4",
+            "@gatsby-contrib/gatsby-plugin-elasticlunr-search": "^3.0.2",
+            "@mdx-js/react": "^2.1.3",
+            "@netlify/plugin-gatsby": "^3.4.6",
+            "@theme-ui/color": "^0.14.7",
+            "gatsby": "^4.22.1",
+            "gatsby-plugin-catch-links": "^4.22.0",
+            "gatsby-plugin-google-gtag": "^4.22.0",
+            "gatsby-plugin-image": "^2.22.0",
+            "gatsby-plugin-manifest": "^4.22.0",
+            "gatsby-plugin-netlify-cms": "6.22.0",
+            "gatsby-plugin-netlify-cms-paths": "^1.3.0",
+            "gatsby-plugin-offline": "^5.22.0",
+            "gatsby-plugin-react-helmet": "^5.22.0",
+            "gatsby-plugin-robots-txt": "^1.7.1",
+            "gatsby-plugin-sass": "^5.22.0",
+            "gatsby-plugin-sharp": "^4.22.0",
+            "gatsby-plugin-sitemap": "^5.22.0",
+            "gatsby-plugin-theme-ui": "^0.14.7",
+            "gatsby-plugin-webfonts": "^2.2.2",
+            "gatsby-remark-autolink-headers": "^5.22.0",
+            "gatsby-remark-copy-linked-files": "^5.22.0",
+            "gatsby-remark-external-links": "^0.0.4",
+            "gatsby-remark-images": "^6.22.0",
+            "gatsby-remark-prismjs": "^6.22.0",
+            "gatsby-remark-responsive-iframe": "^5.22.0",
+            "gatsby-remark-smartypants": "^5.22.0",
+            "gatsby-remark-table-of-contents": "^2.0.0",
+            "gatsby-source-filesystem": "^4.22.0",
+            "gatsby-transformer-remark": "^5.22.0",
+            "gatsby-transformer-sharp": "^4.22.0",
+            "netlify-cms-app": "2.15.72",
+            "prismjs": "^1.29.0",
+            "react": "^18.2.0",
+            "react-dom": "^18.2.0",
+            "react-helmet": "^6.1.0",
+            "react-icons": "^4.4.0",
+            "sass": "^1.54.9",
+            "theme-ui": "^0.14.7"
+        },
+        "devDependencies": {
+            "husky": "^8.0.1",
+            "lint-staged": "^13.0.3",
+            "prettier": "^2.7.1"
+        }
+    },
+    "lockedRelevant": [
+        {
+            "selectors": "\"@babel/preset-react@^7.14.0\":",
+            "version": "7.16.7",
+            "resolved": "https://registry.yarnpkg.com/@babel/preset-react/-/preset-react-7.16.7.tgz#4c18150491edc69c183ff818f9f2aecbe5d93852"
+        },
+        {
+            "selectors": "\"@emotion/babel-plugin@^11.10.0\":",
+            "version": "11.10.2",
+            "resolved": "https://registry.yarnpkg.com/@emotion/babel-plugin/-/babel-plugin-11.10.2.tgz#879db80ba622b3f6076917a1e6f648b1c7d008c7"
+        },
+        {
+            "selectors": "\"@emotion/babel-plugin@^11.7.1\":",
+            "version": "11.7.2",
+            "resolved": "https://registry.yarnpkg.com/@emotion/babel-plugin/-/babel-plugin-11.7.2.tgz#fec75f38a6ab5b304b0601c74e2a5e77c95e5fa0"
+        },
+        {
+            "selectors": "\"@emotion/cache@^10.0.27\":",
+            "version": "10.0.29",
+            "resolved": "https://registry.yarnpkg.com/@emotion/cache/-/cache-10.0.29.tgz#87e7e64f412c060102d589fe7c6dc042e6f9d1e0"
+        },
+        {
+            "selectors": "\"@emotion/cache@^11.10.0\":",
+            "version": "11.10.3",
+            "resolved": "https://registry.yarnpkg.com/@emotion/cache/-/cache-11.10.3.tgz#c4f67904fad10c945fea5165c3a5a0583c164b87"
+        },
+        {
+            "selectors": "\"@emotion/cache@^11.4.0\", \"@emotion/cache@^11.7.1\":",
+            "version": "11.7.1",
+            "resolved": "https://registry.yarnpkg.com/@emotion/cache/-/cache-11.7.1.tgz#08d080e396a42e0037848214e8aa7bf879065539"
+        },
+        {
+            "selectors": "\"@emotion/core@^10.0.35\":",
+            "version": "10.3.1",
+            "resolved": "https://registry.yarnpkg.com/@emotion/core/-/core-10.3.1.tgz#4021b6d8b33b3304d48b0bb478485e7d7421c69d"
+        },
+        {
+            "selectors": "\"@emotion/css@^10.0.27\":",
+            "version": "10.0.27",
+            "resolved": "https://registry.yarnpkg.com/@emotion/css/-/css-10.0.27.tgz#3a7458198fbbebb53b01b2b87f64e5e21241e14c"
+        },
+        {
+            "selectors": "\"@emotion/hash@0.8.0\", \"@emotion/hash@^0.8.0\":",
+            "version": "0.8.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/hash/-/hash-0.8.0.tgz#bbbff68978fefdbe68ccb533bc8cbe1d1afb5413"
+        },
+        {
+            "selectors": "\"@emotion/hash@^0.9.0\":",
+            "version": "0.9.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/hash/-/hash-0.9.0.tgz#c5153d50401ee3c027a57a177bc269b16d889cb7"
+        },
+        {
+            "selectors": "\"@emotion/is-prop-valid@0.8.8\", \"@emotion/is-prop-valid@^0.8.1\":",
+            "version": "0.8.8",
+            "resolved": "https://registry.yarnpkg.com/@emotion/is-prop-valid/-/is-prop-valid-0.8.8.tgz#db28b1c4368a259b60a97311d6a952d4fd01ac1a"
+        },
+        {
+            "selectors": "\"@emotion/memoize@0.7.4\":",
+            "version": "0.7.4",
+            "resolved": "https://registry.yarnpkg.com/@emotion/memoize/-/memoize-0.7.4.tgz#19bf0f5af19149111c40d98bb0cf82119f5d9eeb"
+        },
+        {
+            "selectors": "\"@emotion/memoize@^0.7.1\", \"@emotion/memoize@^0.7.4\", \"@emotion/memoize@^0.7.5\":",
+            "version": "0.7.5",
+            "resolved": "https://registry.yarnpkg.com/@emotion/memoize/-/memoize-0.7.5.tgz#2c40f81449a4e554e9fc6396910ed4843ec2be50"
+        },
+        {
+            "selectors": "\"@emotion/memoize@^0.8.0\":",
+            "version": "0.8.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/memoize/-/memoize-0.8.0.tgz#f580f9beb67176fa57aae70b08ed510e1b18980f"
+        },
+        {
+            "selectors": "\"@emotion/react@^11.1.1\":",
+            "version": "11.8.1",
+            "resolved": "https://registry.yarnpkg.com/@emotion/react/-/react-11.8.1.tgz#5358b8c78367063881e26423057c030c57ce52eb"
+        },
+        {
+            "selectors": "\"@emotion/react@^11.10.4\":",
+            "version": "11.10.4",
+            "resolved": "https://registry.yarnpkg.com/@emotion/react/-/react-11.10.4.tgz#9dc6bccbda5d70ff68fdb204746c0e8b13a79199"
+        },
+        {
+            "selectors": "\"@emotion/serialize@^0.11.15\", \"@emotion/serialize@^0.11.16\":",
+            "version": "0.11.16",
+            "resolved": "https://registry.yarnpkg.com/@emotion/serialize/-/serialize-0.11.16.tgz#dee05f9e96ad2fb25a5206b6d759b2d1ed3379ad"
+        },
+        {
+            "selectors": "\"@emotion/serialize@^1.0.2\":",
+            "version": "1.0.2",
+            "resolved": "https://registry.yarnpkg.com/@emotion/serialize/-/serialize-1.0.2.tgz#77cb21a0571c9f68eb66087754a65fa97bfcd965"
+        },
+        {
+            "selectors": "\"@emotion/serialize@^1.1.0\":",
+            "version": "1.1.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/serialize/-/serialize-1.1.0.tgz#b1f97b1011b09346a40e9796c37a3397b4ea8ea8"
+        },
+        {
+            "selectors": "\"@emotion/sheet@0.9.4\":",
+            "version": "0.9.4",
+            "resolved": "https://registry.yarnpkg.com/@emotion/sheet/-/sheet-0.9.4.tgz#894374bea39ec30f489bbfc3438192b9774d32e5"
+        },
+        {
+            "selectors": "\"@emotion/sheet@^1.1.0\":",
+            "version": "1.1.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/sheet/-/sheet-1.1.0.tgz#56d99c41f0a1cda2726a05aa6a20afd4c63e58d2"
+        },
+        {
+            "selectors": "\"@emotion/sheet@^1.2.0\":",
+            "version": "1.2.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/sheet/-/sheet-1.2.0.tgz#771b1987855839e214fc1741bde43089397f7be5"
+        },
+        {
+            "selectors": "\"@emotion/styled-base@^10.3.0\":",
+            "version": "10.3.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/styled-base/-/styled-base-10.3.0.tgz#9aa2c946100f78b47316e4bc6048321afa6d4e36"
+        },
+        {
+            "selectors": "\"@emotion/styled@^10.0.27\":",
+            "version": "10.3.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/styled/-/styled-10.3.0.tgz#8ee959bf75730789abb5f67f7c3ded0c30aec876"
+        },
+        {
+            "selectors": "\"@emotion/stylis@0.8.5\":",
+            "version": "0.8.5",
+            "resolved": "https://registry.yarnpkg.com/@emotion/stylis/-/stylis-0.8.5.tgz#deacb389bd6ee77d1e7fcaccce9e16c5c7e78e04"
+        },
+        {
+            "selectors": "\"@emotion/unitless@0.7.5\", \"@emotion/unitless@^0.7.5\":",
+            "version": "0.7.5",
+            "resolved": "https://registry.yarnpkg.com/@emotion/unitless/-/unitless-0.7.5.tgz#77211291c1900a700b8a78cfafda3160d76949ed"
+        },
+        {
+            "selectors": "\"@emotion/unitless@^0.8.0\":",
+            "version": "0.8.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/unitless/-/unitless-0.8.0.tgz#a4a36e9cbdc6903737cd20d38033241e1b8833db"
+        },
+        {
+            "selectors": "\"@emotion/use-insertion-effect-with-fallbacks@^1.0.0\":",
+            "version": "1.0.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/use-insertion-effect-with-fallbacks/-/use-insertion-effect-with-fallbacks-1.0.0.tgz#ffadaec35dbb7885bd54de3fa267ab2f860294df"
+        },
+        {
+            "selectors": "\"@emotion/utils@0.11.3\":",
+            "version": "0.11.3",
+            "resolved": "https://registry.yarnpkg.com/@emotion/utils/-/utils-0.11.3.tgz#a759863867befa7e583400d322652a3f44820924"
+        },
+        {
+            "selectors": "\"@emotion/utils@^1.0.0\", \"@emotion/utils@^1.1.0\":",
+            "version": "1.1.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/utils/-/utils-1.1.0.tgz#86b0b297f3f1a0f2bdb08eeac9a2f49afd40d0cf"
+        },
+        {
+            "selectors": "\"@emotion/utils@^1.2.0\":",
+            "version": "1.2.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/utils/-/utils-1.2.0.tgz#9716eaccbc6b5ded2ea5a90d65562609aab0f561"
+        },
+        {
+            "selectors": "\"@emotion/weak-memoize@0.2.5\", \"@emotion/weak-memoize@^0.2.5\":",
+            "version": "0.2.5",
+            "resolved": "https://registry.yarnpkg.com/@emotion/weak-memoize/-/weak-memoize-0.2.5.tgz#8eed982e2ee6f7f4e44c253e12962980791efd46"
+        },
+        {
+            "selectors": "\"@emotion/weak-memoize@^0.3.0\":",
+            "version": "0.3.0",
+            "resolved": "https://registry.yarnpkg.com/@emotion/weak-memoize/-/weak-memoize-0.3.0.tgz#ea89004119dc42db2e1dba0f97d553f7372f6fcb"
+        },
+        {
+            "selectors": "\"@gatsby-contrib/gatsby-plugin-elasticlunr-search@^3.0.2\":",
+            "version": "3.0.2",
+            "resolved": "https://registry.yarnpkg.com/@gatsby-contrib/gatsby-plugin-elasticlunr-search/-/gatsby-plugin-elasticlunr-search-3.0.2.tgz#f60462f5f6283af170a22b28e2f159dd936f6a7b"
+        },
+        {
+            "selectors": "\"@gatsbyjs/parcel-namer-relative-to-cwd@1.7.0\":",
+            "version": "1.7.0",
+            "resolved": "https://registry.yarnpkg.com/@gatsbyjs/parcel-namer-relative-to-cwd/-/parcel-namer-relative-to-cwd-1.7.0.tgz#ddc6cbe8f703a2ca5bf42ca19b603044e094d266"
+        },
+        {
+            "selectors": "\"@gatsbyjs/potrace@^2.3.0\":",
+            "version": "2.3.0",
+            "resolved": "https://registry.yarnpkg.com/@gatsbyjs/potrace/-/potrace-2.3.0.tgz#0ac22fb56a02ebc64ce55e4666c4b741cbf27377"
+        },
+        {
+            "selectors": "\"@gatsbyjs/reach-router@^1.3.9\":",
+            "version": "1.3.9",
+            "resolved": "https://registry.yarnpkg.com/@gatsbyjs/reach-router/-/reach-router-1.3.9.tgz#305c3c4c5041f27e53fc33e344a08ee2c4b985af"
+        },
+        {
+            "selectors": "\"@gatsbyjs/webpack-hot-middleware@^2.25.2\":",
+            "version": "2.25.2",
+            "resolved": "https://registry.yarnpkg.com/@gatsbyjs/webpack-hot-middleware/-/webpack-hot-middleware-2.25.2.tgz#bad1a8bfacc2a0ff4f2c991f8aee488e2f38294a"
+        },
+        {
+            "selectors": "\"@mdx-js/react@^2.1.3\":",
+            "version": "2.1.3",
+            "resolved": "https://registry.yarnpkg.com/@mdx-js/react/-/react-2.1.3.tgz#4b28a774295ed1398cf6be1b8ddef69d6a30e78d"
+        },
+        {
+            "selectors": "\"@netlify/plugin-gatsby@^3.4.6\":",
+            "version": "3.4.6",
+            "resolved": "https://registry.yarnpkg.com/@netlify/plugin-gatsby/-/plugin-gatsby-3.4.6.tgz#3b2802162fb824c72ca50a8777686e79fb2ccef9"
+        },
+        {
+            "selectors": "\"@types/react@*\", \"@types/react@>=16\":",
+            "version": "17.0.39",
+            "resolved": "https://registry.yarnpkg.com/@types/react/-/react-17.0.39.tgz#d0f4cde092502a6db00a1cded6e6bf2abb7633ce"
+        },
+        {
+            "selectors": "\"@types/sharp@^0.30.5\":",
+            "version": "0.30.5",
+            "resolved": "https://registry.yarnpkg.com/@types/sharp/-/sharp-0.30.5.tgz#d75d91f7acf5260525aeae229845046dcff6d17a"
+        },
+        {
+            "selectors": "babel-preset-gatsby@^2.22.1:",
+            "version": "2.22.1",
+            "resolved": "https://registry.yarnpkg.com/babel-preset-gatsby/-/babel-preset-gatsby-2.22.1.tgz#e1921563f5aa6664b601a955c95da185a147f2f5"
+        },
+        {
+            "selectors": "create-gatsby@^2.22.1:",
+            "version": "2.22.1",
+            "resolved": "https://registry.yarnpkg.com/create-gatsby/-/create-gatsby-2.22.1.tgz#b4989ef6f020b1e917e2059ae3005ad27efa60f3"
+        },
+        {
+            "selectors": "dotenv@^7.0.0:",
+            "version": "7.0.0",
+            "resolved": "https://registry.yarnpkg.com/dotenv/-/dotenv-7.0.0.tgz#a2be3cd52736673206e8a85fb5210eea29628e7c"
+        },
+        {
+            "selectors": "dotenv@^8.6.0:",
+            "version": "8.6.0",
+            "resolved": "https://registry.yarnpkg.com/dotenv/-/dotenv-8.6.0.tgz#061af664d19f7f4d8fc6e4ff9b584ce237adcb8b"
+        },
+        {
+            "selectors": "elasticlunr@^0.9.5:",
+            "version": "0.9.5",
+            "resolved": "https://registry.yarnpkg.com/elasticlunr/-/elasticlunr-0.9.5.tgz#65541bb309dddd0cf94f2d1c8861b2be651bb0d5"
+        },
+        {
+            "selectors": "eslint-plugin-react@^7.30.1:",
+            "version": "7.31.8",
+            "resolved": "https://registry.yarnpkg.com/eslint-plugin-react/-/eslint-plugin-react-7.31.8.tgz#3a4f80c10be1bcbc8197be9e8b641b2a3ef219bf"
+        },
+        {
+            "selectors": "gatsby-cli@^4.22.1:",
+            "version": "4.22.1",
+            "resolved": "https://registry.yarnpkg.com/gatsby-cli/-/gatsby-cli-4.22.1.tgz#61cb9e826fbef0b80cefc3fd7777669a98b17b39"
+        },
+        {
+            "selectors": "gatsby-core-utils@^3.22.0:",
+            "version": "3.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-core-utils/-/gatsby-core-utils-3.22.0.tgz#5d7c15722961ba8c97507a42841e95ea2622e730"
+        },
+        {
+            "selectors": "gatsby-graphiql-explorer@^2.22.0:",
+            "version": "2.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-graphiql-explorer/-/gatsby-graphiql-explorer-2.22.0.tgz#451bf1f53db73638a54b52ef922166dc7b6f84b1"
+        },
+        {
+            "selectors": "gatsby-legacy-polyfills@^2.22.0:",
+            "version": "2.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-legacy-polyfills/-/gatsby-legacy-polyfills-2.22.0.tgz#1a1f15abf1301d2277cdb90cd2d521e20ac131a3"
+        },
+        {
+            "selectors": "gatsby-link@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-link/-/gatsby-link-4.22.0.tgz#447a615d4638359616c25c9a6b1503c824b50a50"
+        },
+        {
+            "selectors": "gatsby-page-utils@^2.22.0:",
+            "version": "2.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-page-utils/-/gatsby-page-utils-2.22.0.tgz#f1517bf0f2bc78e3799a4ac66af6218cb9bf7fca"
+        },
+        {
+            "selectors": "gatsby-parcel-config@0.13.0:",
+            "version": "0.13.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-parcel-config/-/gatsby-parcel-config-0.13.0.tgz#6f793282dc8352477605c3d44292c161b2435a7c"
+        },
+        {
+            "selectors": "gatsby-plugin-catch-links@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-catch-links/-/gatsby-plugin-catch-links-4.22.0.tgz#2d9716c0be07430ad98b07bfc0bb4925bcd69851"
+        },
+        {
+            "selectors": "gatsby-plugin-google-gtag@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-google-gtag/-/gatsby-plugin-google-gtag-4.22.0.tgz#e2b8c063f5994423462b2f6ec1f28c42416e0216"
+        },
+        {
+            "selectors": "gatsby-plugin-image@^2.22.0:",
+            "version": "2.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-image/-/gatsby-plugin-image-2.22.0.tgz#9208ad4eb0cf462adc802f2ec713cb09996633d1"
+        },
+        {
+            "selectors": "gatsby-plugin-manifest@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-manifest/-/gatsby-plugin-manifest-4.22.0.tgz#cff65e1d88264ba78568c367e5e77c35ab3eacc8"
+        },
+        {
+            "selectors": "gatsby-plugin-netlify-cms-paths@^1.3.0:",
+            "version": "1.3.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-netlify-cms-paths/-/gatsby-plugin-netlify-cms-paths-1.3.0.tgz#49c93e55efae6c9fc7159df03645af09280040db"
+        },
+        {
+            "selectors": "gatsby-plugin-netlify-cms@6.22.0:",
+            "version": "6.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-netlify-cms/-/gatsby-plugin-netlify-cms-6.22.0.tgz#9f3bdfa0b0069e64b66eb8c7d82048899a373a62"
+        },
+        {
+            "selectors": "gatsby-plugin-offline@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-offline/-/gatsby-plugin-offline-5.22.0.tgz#0220dd9defbe88528d540c6320091f04e6766e1f"
+        },
+        {
+            "selectors": "gatsby-plugin-page-creator@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-page-creator/-/gatsby-plugin-page-creator-4.22.0.tgz#01a90dd90df0cbc443146dac9c5d7e1ad162f16d"
+        },
+        {
+            "selectors": "gatsby-plugin-react-helmet@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-react-helmet/-/gatsby-plugin-react-helmet-5.22.0.tgz#c5e45a1337be271137ad08a9238996146144a75d"
+        },
+        {
+            "selectors": "gatsby-plugin-robots-txt@^1.7.1:",
+            "version": "1.7.1",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-robots-txt/-/gatsby-plugin-robots-txt-1.7.1.tgz#f956729e34f6269cc314352e9ef1cf7b4c515a68"
+        },
+        {
+            "selectors": "gatsby-plugin-sass@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-sass/-/gatsby-plugin-sass-5.22.0.tgz#a3dd0279dedc829c7d6a88c6241435c963c34331"
+        },
+        {
+            "selectors": "gatsby-plugin-sharp@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-sharp/-/gatsby-plugin-sharp-4.22.0.tgz#9e5cf8b3ef9cc7f47ff47a52db373179f3b55b1b"
+        },
+        {
+            "selectors": "gatsby-plugin-sitemap@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-sitemap/-/gatsby-plugin-sitemap-5.22.0.tgz#ddb5d9a5b95aea8c25124f5bf1b8c2da7b702c67"
+        },
+        {
+            "selectors": "gatsby-plugin-theme-ui@^0.14.7:",
+            "version": "0.14.7",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-theme-ui/-/gatsby-plugin-theme-ui-0.14.7.tgz#3d0cb37adc61e0720ad2c9332fa1d7be57fc9250"
+        },
+        {
+            "selectors": "gatsby-plugin-typescript@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-typescript/-/gatsby-plugin-typescript-4.22.0.tgz#521eb45922769812035b11e5d85f936041e18e0f"
+        },
+        {
+            "selectors": "gatsby-plugin-utils@^3.16.0:",
+            "version": "3.16.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-utils/-/gatsby-plugin-utils-3.16.0.tgz#c789486e27c7ac6470159a82d86c066848be623e"
+        },
+        {
+            "selectors": "gatsby-plugin-webfonts@^2.2.2:",
+            "version": "2.2.2",
+            "resolved": "https://registry.yarnpkg.com/gatsby-plugin-webfonts/-/gatsby-plugin-webfonts-2.2.2.tgz#f89097efa339a54dbe7ff0ee54269781ae4012c9"
+        },
+        {
+            "selectors": "gatsby-react-router-scroll@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-react-router-scroll/-/gatsby-react-router-scroll-5.22.0.tgz#50082a4f6a64b61aea7880d7300f7d7546b2c4ba"
+        },
+        {
+            "selectors": "gatsby-remark-autolink-headers@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-autolink-headers/-/gatsby-remark-autolink-headers-5.22.0.tgz#f01175975546a379f9e7081b7c2ed65d938d9768"
+        },
+        {
+            "selectors": "gatsby-remark-copy-linked-files@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-copy-linked-files/-/gatsby-remark-copy-linked-files-5.22.0.tgz#c731f58e73ccdc55127cb66253345cbe40068db4"
+        },
+        {
+            "selectors": "gatsby-remark-external-links@^0.0.4:",
+            "version": "0.0.4",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-external-links/-/gatsby-remark-external-links-0.0.4.tgz#85b98c1e9dacfaa58085319648c904ff3cab42f0"
+        },
+        {
+            "selectors": "gatsby-remark-images@^6.22.0:",
+            "version": "6.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-images/-/gatsby-remark-images-6.22.0.tgz#533d03b76e6a2a2decf57b9125be2af83637c5fd"
+        },
+        {
+            "selectors": "gatsby-remark-prismjs@^6.22.0:",
+            "version": "6.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-prismjs/-/gatsby-remark-prismjs-6.22.0.tgz#ff55a10cefe33b99b456a4d78bf936010748dba6"
+        },
+        {
+            "selectors": "gatsby-remark-responsive-iframe@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-responsive-iframe/-/gatsby-remark-responsive-iframe-5.22.0.tgz#e610abb4676b9395cff62de94a893299bcf81334"
+        },
+        {
+            "selectors": "gatsby-remark-smartypants@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-smartypants/-/gatsby-remark-smartypants-5.22.0.tgz#dbd332c0a21fb636f813d77a6428b5f04784f76b"
+        },
+        {
+            "selectors": "gatsby-remark-table-of-contents@^2.0.0:",
+            "version": "2.0.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-remark-table-of-contents/-/gatsby-remark-table-of-contents-2.0.0.tgz#9df384c5915a6b038deedcf831a1997fbb830974"
+        },
+        {
+            "selectors": "gatsby-script@^1.7.0:",
+            "version": "1.7.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-script/-/gatsby-script-1.7.0.tgz#9cf1e5206034dd73c249019ef19870d40b4ac792"
+        },
+        {
+            "selectors": "gatsby-sharp@^0.16.0:",
+            "version": "0.16.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-sharp/-/gatsby-sharp-0.16.0.tgz#c909b6d179de58c74d36671fb0848f3219c0d5f4"
+        },
+        {
+            "selectors": "gatsby-source-filesystem@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-source-filesystem/-/gatsby-source-filesystem-4.22.0.tgz#c391874dcca605c1b7ca70ec879c3e736a7bd311"
+        },
+        {
+            "selectors": "gatsby-telemetry@^3.22.0:",
+            "version": "3.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-telemetry/-/gatsby-telemetry-3.22.0.tgz#3e802a2a5ebca583c7695ee01cb06345c6ed5872"
+        },
+        {
+            "selectors": "gatsby-transformer-remark@^5.22.0:",
+            "version": "5.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-transformer-remark/-/gatsby-transformer-remark-5.22.0.tgz#d701803f98f27944c90faac059670820f44cd0c0"
+        },
+        {
+            "selectors": "gatsby-transformer-sharp@^4.22.0:",
+            "version": "4.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-transformer-sharp/-/gatsby-transformer-sharp-4.22.0.tgz#984c14532b5870784e78d5137113e3492cb0e112"
+        },
+        {
+            "selectors": "gatsby-worker@^1.22.0:",
+            "version": "1.22.0",
+            "resolved": "https://registry.yarnpkg.com/gatsby-worker/-/gatsby-worker-1.22.0.tgz#adcf32623e87752ded5946ee5eed8afbebb0dfed"
+        },
+        {
+            "selectors": "gatsby@^4.22.1:",
+            "version": "4.22.1",
+            "resolved": "https://registry.yarnpkg.com/gatsby/-/gatsby-4.22.1.tgz#fa98e7b365814b3403a8333b3811ed0f9efb5db9"
+        },
+        {
+            "selectors": "netlify-cms-app@2.15.72:",
+            "version": "2.15.72",
+            "resolved": "https://registry.yarnpkg.com/netlify-cms-app/-/netlify-cms-app-2.15.72.tgz#a1a4098161f7e2deca4bec8834edfd3dcbd8b02d"
+        },
+        {
+            "selectors": "prismjs@^1.29.0:",
+            "version": "1.29.0",
+            "resolved": "https://registry.yarnpkg.com/prismjs/-/prismjs-1.29.0.tgz#f113555a8fa9b57c35e637bba27509dcf802dd12"
+        },
+        {
+            "selectors": "react-dom@^16.8.4:",
+            "version": "16.14.0",
+            "resolved": "https://registry.yarnpkg.com/react-dom/-/react-dom-16.14.0.tgz#7ad838ec29a777fb3c75c3a190f661cf92ab8b89"
+        },
+        {
+            "selectors": "react-dom@^18.2.0:",
+            "version": "18.2.0",
+            "resolved": "https://registry.yarnpkg.com/react-dom/-/react-dom-18.2.0.tgz#22aaf38708db2674ed9ada224ca4aa708d821e3d"
+        },
+        {
+            "selectors": "react@^16.8.4:",
+            "version": "16.14.0",
+            "resolved": "https://registry.yarnpkg.com/react/-/react-16.14.0.tgz#94d776ddd0aaa37da3eda8fc5b6b18a4c9a3114d"
+        },
+        {
+            "selectors": "react@^18.2.0:",
+            "version": "18.2.0",
+            "resolved": "https://registry.yarnpkg.com/react/-/react-18.2.0.tgz#555bd98592883255fa00de14f1151a917b5d77d5"
+        },
+        {
+            "selectors": "sass@^1.54.9:",
+            "version": "1.54.9",
+            "resolved": "https://registry.yarnpkg.com/sass/-/sass-1.54.9.tgz#b05f14ed572869218d1a76961de60cd647221762"
+        },
+        {
+            "selectors": "sharp@^0.30.7:",
+            "version": "0.30.7",
+            "resolved": "https://registry.yarnpkg.com/sharp/-/sharp-0.30.7.tgz#7862bda98804fdd1f0d5659c85e3324b90d94c7c"
+        },
+        {
+            "selectors": "slate-react@^0.22.0:",
+            "version": "0.22.10",
+            "resolved": "https://registry.yarnpkg.com/slate-react/-/slate-react-0.22.10.tgz#01296dadb707869ace6cb21d336c90bedfb567bf"
+        },
+        {
+            "selectors": "theme-ui@^0.14.7:",
+            "version": "0.14.7",
+            "resolved": "https://registry.yarnpkg.com/theme-ui/-/theme-ui-0.14.7.tgz#aea0ca2353be5f134590e70ae983e60b95033960"
+        },
+        {
+            "selectors": "webpack@^5.61.0:",
+            "version": "5.69.1",
+            "resolved": "https://registry.yarnpkg.com/webpack/-/webpack-5.69.1.tgz#8cfd92c192c6a52c99ab00529b5a0d33aa848dc5"
+        },
+        {
+            "selectors": "workbox-background-sync@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-background-sync/-/workbox-background-sync-4.3.1.tgz#26821b9bf16e9e37fd1d640289edddc08afd1950"
+        },
+        {
+            "selectors": "workbox-broadcast-update@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-broadcast-update/-/workbox-broadcast-update-4.3.1.tgz#e2c0280b149e3a504983b757606ad041f332c35b"
+        },
+        {
+            "selectors": "workbox-build@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-build/-/workbox-build-4.3.1.tgz#414f70fb4d6de47f6538608b80ec52412d233e64"
+        },
+        {
+            "selectors": "workbox-cacheable-response@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-cacheable-response/-/workbox-cacheable-response-4.3.1.tgz#f53e079179c095a3f19e5313b284975c91428c91"
+        },
+        {
+            "selectors": "workbox-core@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-core/-/workbox-core-4.3.1.tgz#005d2c6a06a171437afd6ca2904a5727ecd73be6"
+        },
+        {
+            "selectors": "workbox-expiration@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-expiration/-/workbox-expiration-4.3.1.tgz#d790433562029e56837f341d7f553c4a78ebe921"
+        },
+        {
+            "selectors": "workbox-google-analytics@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-google-analytics/-/workbox-google-analytics-4.3.1.tgz#9eda0183b103890b5c256e6f4ea15a1f1548519a"
+        },
+        {
+            "selectors": "workbox-navigation-preload@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-navigation-preload/-/workbox-navigation-preload-4.3.1.tgz#29c8e4db5843803b34cd96dc155f9ebd9afa453d"
+        },
+        {
+            "selectors": "workbox-precaching@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-precaching/-/workbox-precaching-4.3.1.tgz#9fc45ed122d94bbe1f0ea9584ff5940960771cba"
+        },
+        {
+            "selectors": "workbox-range-requests@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-range-requests/-/workbox-range-requests-4.3.1.tgz#f8a470188922145cbf0c09a9a2d5e35645244e74"
+        },
+        {
+            "selectors": "workbox-routing@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-routing/-/workbox-routing-4.3.1.tgz#a675841af623e0bb0c67ce4ed8e724ac0bed0cda"
+        },
+        {
+            "selectors": "workbox-strategies@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-strategies/-/workbox-strategies-4.3.1.tgz#d2be03c4ef214c115e1ab29c9c759c9fe3e9e646"
+        },
+        {
+            "selectors": "workbox-streams@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-streams/-/workbox-streams-4.3.1.tgz#0b57da70e982572de09c8742dd0cb40a6b7c2cc3"
+        },
+        {
+            "selectors": "workbox-sw@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-sw/-/workbox-sw-4.3.1.tgz#df69e395c479ef4d14499372bcd84c0f5e246164"
+        },
+        {
+            "selectors": "workbox-window@^4.3.1:",
+            "version": "4.3.1",
+            "resolved": "https://registry.yarnpkg.com/workbox-window/-/workbox-window-4.3.1.tgz#ee6051bf10f06afa5483c9b8dfa0531994ede0f3"
+        }
+    ],
+    "sourceHashes": {
+        "package.json": "c29b7b8f4f0dc3e1788fa2448fba4ea834cf1cae2c2e57b99497157ef988bb36",
+        "yarn.lock": "6518d9af288ec57c79d5b07c083ce3dfc9c563eea51928c139d2294ae4cab277",
+        "gatsby-config.js": "e0d406df81a3be7c72826046788f8ba08cc81fbe0aa995a64bc775c2fe97fb38",
+        "gatsby-node.js": "dd77f76f80deca32006f95ca758fdbade996f8e09438b2d291d5c0b5d276cb5f",
+        "netlify.toml": "7fa7d555855089372c8339c8dea3b340d391f1cc28e22bbb5ae6c796a837933a"
+    }
+}

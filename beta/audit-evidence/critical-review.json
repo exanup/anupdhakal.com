@@ -1,0 +1,421 @@
+{
+    "sourceRevision": "75f89bf23fcfa401d446cb117dbeca3348294d01",
+    "method": "Recalculated from saved raw traces. Follow-up GETs use identity encoding. Date is server-supplied and conflicts with session date, not a trustworthy audit timestamp.",
+    "coldHome": [
+        {
+            "label": "cold-390-dpr1-run1",
+            "navigationToFirstByteMs": 1244.8,
+            "requestToFirstByteMs": 1222.8,
+            "records": 32,
+            "dataURLs": 2,
+            "workerResponses": 0,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 14017,
+                "Font": 84948,
+                "Image": 29146,
+                "Script": 192298,
+                "XHR": 6801,
+                "Other": 3395
+            }
+        },
+        {
+            "label": "cold-390-dpr1-run2",
+            "navigationToFirstByteMs": 302.9,
+            "requestToFirstByteMs": 279.8,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 7,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13960,
+                "Font": 84968,
+                "Script": 192643,
+                "Image": 29150,
+                "XHR": 6781,
+                "Other": 3393
+            }
+        },
+        {
+            "label": "cold-390-dpr1-run3",
+            "navigationToFirstByteMs": 306.4,
+            "requestToFirstByteMs": 279.1,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13942,
+                "Font": 84974,
+                "Image": 29157,
+                "Script": 192671,
+                "XHR": 6759,
+                "Other": 3396
+            }
+        },
+        {
+            "label": "cold-1440-dpr1-run1",
+            "navigationToFirstByteMs": 290.1,
+            "requestToFirstByteMs": 271.2,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13941,
+                "Font": 84946,
+                "Image": 29161,
+                "Script": 192655,
+                "XHR": 6768,
+                "Other": 3392
+            }
+        },
+        {
+            "label": "cold-1440-dpr1-run2",
+            "navigationToFirstByteMs": 296.5,
+            "requestToFirstByteMs": 273.8,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13942,
+                "Font": 84958,
+                "Image": 29153,
+                "Script": 193001,
+                "XHR": 6775,
+                "Other": 3391
+            }
+        },
+        {
+            "label": "cold-1440-dpr1-run3",
+            "navigationToFirstByteMs": 294.2,
+            "requestToFirstByteMs": 275.2,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13945,
+                "Font": 84951,
+                "Image": 29152,
+                "Script": 192925,
+                "XHR": 6791,
+                "Other": 3399
+            }
+        },
+        {
+            "label": "cold-390-dpr2",
+            "navigationToFirstByteMs": 306.6,
+            "requestToFirstByteMs": 282.6,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13941,
+                "Font": 84957,
+                "Image": 75559,
+                "Script": 192937,
+                "XHR": 6772,
+                "Other": 3395
+            }
+        },
+        {
+            "label": "cold-1440-dpr2",
+            "navigationToFirstByteMs": 299.7,
+            "requestToFirstByteMs": 278.0,
+            "records": 40,
+            "dataURLs": 2,
+            "workerResponses": 8,
+            "failed": 2,
+            "positiveEncodedBytesRecords": 28,
+            "encodedBytesByType": {
+                "Document": 13938,
+                "Font": 84968,
+                "Image": 75554,
+                "Script": 192971,
+                "XHR": 6769,
+                "Other": 3393
+            }
+        }
+    ],
+    "pages": [
+        {
+            "route": "/",
+            "headingFragments": [],
+            "preElements": 0,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/static/5c3e99be4c5254dacfa0c4801b9b3872/8d7bc/anupdhakal-sideway.jpg",
+            "fullSizeLinks": []
+        },
+        {
+            "route": "/about/",
+            "headingFragments": [
+                "why-you-should-choose-me",
+                "my-specialties-include",
+                "i-am-proficient-with",
+                "in-addition-to-the-skills-mentioned-above-i-have-limited-experience-in"
+            ],
+            "preElements": 0,
+            "localMainTextIncludesCSS": false,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/static/c25325e131ced19e9b849cfb8f6c3aed/869a6/anupdhakal.jpg",
+            "fullSizeLinks": [
+                "/static/c25325e131ced19e9b849cfb8f6c3aed/768c6/anupdhakal.jpg"
+            ]
+        },
+        {
+            "route": "/blog/",
+            "headingFragments": [],
+            "preElements": 0,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/assets/blog-laptop-by-jantine-doornbos-unsplash.jpg",
+            "fullSizeLinks": []
+        },
+        {
+            "route": "/contact/",
+            "headingFragments": [],
+            "preElements": 0,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/assets/icon-2000x2000.jpg",
+            "fullSizeLinks": []
+        },
+        {
+            "route": "/humane-typography-in-the-digital-age/",
+            "headingFragments": [
+                "the-first-transition",
+                "the-digital-age",
+                "loss-of-humanity-through-transitions",
+                "chasing-perfection"
+            ],
+            "preElements": 0,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/static/8151e1617a802b6586b1f76a52ef6c94/a764f/typography-by-kelly-sikkema-unsplash.jpg",
+            "fullSizeLinks": [
+                "/static/6d93cbc4956a854d4c4369f0e281e7f3/4b190/42-line-bible.jpg",
+                "/static/eaa988471fd2b61a1d4d313d0d9a5d23/66fdb/type-through-time.jpg"
+            ],
+            "tocMatchesHeadingFragmentsInOrder": true
+        },
+        {
+            "route": "/a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/",
+            "headingFragments": [
+                "introduction",
+                "specificationstarget",
+                "custom-repositories",
+                "nginx-repository",
+                "mysql-repository",
+                "php-repository",
+                "bonus-phpmyadmin-repository",
+                "the-installation",
+                "update-apt",
+                "installing-nginx",
+                "installing-mysql",
+                "installing-php",
+                "configurations",
+                "configuring-nginx",
+                "configuring-php-to-work-with-nginx",
+                "configuring-xdebug-for-php",
+                "default-site",
+                "configuring-mysql",
+                "bonus-installing-phpmyadmin",
+                "setting-up-host",
+                "phpmyadmin",
+                "setting-up-server-block",
+                "activating-the-server-block",
+                "conclusion"
+            ],
+            "preElements": 36,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 0,
+            "socialImage": "https://anupdhakal.com/static/5aae737b9d2cde12e21a28d55c6759a9/5267c/phpstorm-by-ben-griffiths-unsplash.jpg",
+            "fullSizeLinks": [],
+            "tocMatchesHeadingFragmentsInOrder": true
+        },
+        {
+            "route": "/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/",
+            "headingFragments": [
+                "background",
+                "generating-ssh-keys",
+                "adding-aliases-to-switch-between-the-profiles",
+                "adding-ssh-keys-to-github",
+                "party-time",
+                "personal-github",
+                "work-github",
+                "bonus-signing-the-git-commits",
+                "conclusion"
+            ],
+            "preElements": 14,
+            "localMainTextIncludesCSS": true,
+            "maskedAddressesNoJS": 9,
+            "socialImage": "https://anupdhakal.com/static/e1208f47aa35747d76726638fa9f327c/5267c/github-flash-drive-by-brina-blum-unsplash.jpg",
+            "fullSizeLinks": [
+                "/static/7462b47ffdb79586ad9b91ab77e84346/b6e50/github-verified-signature-example.png",
+                "/static/1ea06fda1c5fa35c6f512e321d5c8923/8b936/github-repo-ssh-link-example.png"
+            ],
+            "tocMatchesHeadingFragmentsInOrder": true
+        }
+    ],
+    "followUpGETs": [
+        {
+            "path": "/",
+            "date": "Wed, 30 Dec 2026 18:09:23 GMT",
+            "status": 200,
+            "type": "text/html",
+            "bytes": 59543,
+            "sha256": "b604a1222e0b7ce4cd0ce0f9238306af5f4dfdab0b135e18a67806f7b88e8bb6",
+            "masks": 0,
+            "cf": 0,
+            "gitExamples": 0,
+            "gatsby": true
+        },
+        {
+            "path": "/assets/blog-laptop-by-jantine-doornbos-unsplash.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:23 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 140322,
+            "sha256": "d267fe0b8a4a7f74dea28341fef852049a8c81f828b7619fc3593ad4aa2a7bfe"
+        },
+        {
+            "path": "/assets/icon-2000x2000.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:23 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 281453,
+            "sha256": "f91f6533a4b8aa169fa777adc697e02bb539a890c39d4656d530f0e7c9444f11"
+        },
+        {
+            "path": "/static/1ea06fda1c5fa35c6f512e321d5c8923/8b936/github-repo-ssh-link-example.png",
+            "date": "Wed, 30 Dec 2026 18:09:23 GMT",
+            "status": 200,
+            "type": "image/png",
+            "bytes": 21434,
+            "sha256": "22116c457799fa98badad108bec39cfb3deeb91312b81eea444fbd2cbde94837",
+            "matchesSource": false,
+            "sourcePath": "src/content/posts/2021-12-29-switchable-ssh-profiles-for-git-and-github/github-repo-ssh-link-example.png",
+            "sourceBytes": 79617,
+            "sourceSHA256": "8718fa1934ebdffe7e941d813d36dcf28251ccde774f89a3e79425cf683cd09f"
+        },
+        {
+            "path": "/static/5aae737b9d2cde12e21a28d55c6759a9/5267c/phpstorm-by-ben-griffiths-unsplash.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:25 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 107685,
+            "sha256": "10f598a26401ef300c58a6fe6fdd08463fc2e4875fdcdccf09a899dc01e58227"
+        },
+        {
+            "path": "/static/5c3e99be4c5254dacfa0c4801b9b3872/8d7bc/anupdhakal-sideway.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:24 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 18127,
+            "sha256": "07f350ec2bea081cd0d58df26451bd3053f7beff19f5fc5da4fa331cf603efc9"
+        },
+        {
+            "path": "/static/6d93cbc4956a854d4c4369f0e281e7f3/4b190/42-line-bible.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:25 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 68557,
+            "sha256": "c6f75b8b18b43a32c495bd86a2a48d2074d1586812d666e987ec60803fd254e2",
+            "matchesSource": false,
+            "sourcePath": "src/content/posts/2017-19-08-humane-typography-in-the-digital-age/42-line-bible.jpg",
+            "sourceBytes": 671242,
+            "sourceSHA256": "3be6955b25f26fa9467aebdb7e8b0bfb8fd34d6c5f80c33fa87a7be778df1e34"
+        },
+        {
+            "path": "/static/7462b47ffdb79586ad9b91ab77e84346/b6e50/github-verified-signature-example.png",
+            "date": "Wed, 30 Dec 2026 18:09:25 GMT",
+            "status": 200,
+            "type": "image/png",
+            "bytes": 16420,
+            "sha256": "a2c9a97c9d2e683effaeba80aaa8a2d79ddc68e4775ae7f81949143d587eec86",
+            "matchesSource": false,
+            "sourcePath": "src/content/posts/2021-12-29-switchable-ssh-profiles-for-git-and-github/github-verified-signature-example.png",
+            "sourceBytes": 58326,
+            "sourceSHA256": "2089ec9782a92c6296c5ef46868c8e120956ada8e4054e253fa1c75ee47a6894"
+        },
+        {
+            "path": "/static/8151e1617a802b6586b1f76a52ef6c94/a764f/typography-by-kelly-sikkema-unsplash.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:26 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 176803,
+            "sha256": "ba6a76a4489ed19c05aa65d483e78cd1134d83b489a0d0fc3d77d63eba0b12ab"
+        },
+        {
+            "path": "/static/c25325e131ced19e9b849cfb8f6c3aed/768c6/anupdhakal.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:25 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 266562,
+            "sha256": "9e63a8bcdd62b6aa43aaf32177f76728b51e2dfe9c63281eb1090cd63dc9c293",
+            "matchesSource": false,
+            "sourcePath": "src/content/pages/about/anupdhakal.jpg",
+            "sourceBytes": 431612,
+            "sourceSHA256": "f126e8559e3673d0175a628d9e58a696c6c30543a3502db0eaa305e621630650"
+        },
+        {
+            "path": "/static/c25325e131ced19e9b849cfb8f6c3aed/869a6/anupdhakal.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:26 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 111607,
+            "sha256": "aee2cfc444642a827fcf6f039e399534644e1a4a0cc6c27e6f957d72832aab1a"
+        },
+        {
+            "path": "/static/e1208f47aa35747d76726638fa9f327c/5267c/github-flash-drive-by-brina-blum-unsplash.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:27 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 43510,
+            "sha256": "49306994e615ceeb6fcbd83d1391cdfc5a402dffb19833ff4f06775973874a54"
+        },
+        {
+            "path": "/static/eaa988471fd2b61a1d4d313d0d9a5d23/66fdb/type-through-time.jpg",
+            "date": "Wed, 30 Dec 2026 18:09:26 GMT",
+            "status": 200,
+            "type": "image/jpeg",
+            "bytes": 53579,
+            "sha256": "07ec1fe72e2d1be06b52e86ba2c957839dd86803662c9d3b50435bd01fbc30dd",
+            "matchesSource": false,
+            "sourcePath": "src/content/posts/2017-19-08-humane-typography-in-the-digital-age/type-through-time.jpg",
+            "sourceBytes": 117689,
+            "sourceSHA256": "bcaabc01c0f5350e403c29879ca867b207ffb9ef77937671d871ca0eb267978c"
+        },
+        {
+            "path": "/sw.js",
+            "date": "Wed, 30 Dec 2026 18:09:27 GMT",
+            "status": 200,
+            "type": "application/javascript",
+            "bytes": 5778,
+            "sha256": "86f8c0d277ec0709269ba7df5b4ff6f1c7a78987e5b8877b5a17e30a4a5ee351"
+        },
+        {
+            "path": "/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/",
+            "date": "Wed, 30 Dec 2026 18:09:27 GMT",
+            "status": 200,
+            "type": "text/html",
+            "bytes": 77907,
+            "sha256": "652233b35fcfb7913370d151f5b94daf2397c19188b9d60f9180e46ae5bc04b0",
+            "masks": 9,
+            "cf": 9,
+            "gitExamples": 0,
+            "gatsby": true
+        }
+    ]
+}

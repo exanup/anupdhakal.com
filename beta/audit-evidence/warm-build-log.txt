@@ -1,0 +1,99 @@
+yarn run v1.22.19
+$ GATSBY_EXPERIMENTAL_PAGE_BUILD_ON_DATA_CHANGES=true gatsby build --log-pages
+success compile gatsby files - 10.068s
+info The following flags are active:
+- PRESERVE_FILE_DOWNLOAD_CACHE · (Umbrella Issue (https://gatsby.dev/cache-clearing-feedback)) · Don't delete the downloaded files cache when changing gatsby-node.js & gatsby-config.js files.
+
+Some features you configured with flags are used natively now.
+Those flags no longer have any effect and you can remove them from config:
+- PRESERVE_WEBPACK_CACHE · (Umbrella Issue (https://gatsby.dev/cache-clearing-feedback)) · Use webpack's persistent caching and don't delete webpack's cache when changing gatsby-node.js & gatsby-config.js files.
+
+There are 2 other flags available that you might be interested in:
+- PARALLEL_SOURCING · EXPERIMENTAL · (Umbrella Issue (https://gatsby.dev/parallel-sourcing-feedback)) · Run all source plugins at the same time instead of serially. For sites with multiple source plugins, this can speedup sourcing and transforming considerably.
+- DETECT_NODE_MUTATIONS · Diagnostic mode to log any attempts to mutate node directly. Helpful when debugging missing data problems. See https://gatsby.dev/debugging-missing-data for more details.
+
+success load gatsby config - 0.021s
+success load plugins - 0.525s
+warning gatsby-plugin-react-helmet: Gatsby now has built-in support for modifying the document head. Learn more at https://gatsby.dev/gatsby-head
+success onPreInit - 0.002s
+success delete worker cache from previous builds - 0.001s
+success initialize cache - 0.012s
+success copy gatsby files - 0.076s
+success Compiling Gatsby Functions - 0.107s
+success onPreBootstrap - 0.122s
+success createSchemaCustomization - 0.002s
+success Checking for changed pages - 0.000s
+success source and transform nodes - 0.068s
+info Writing GraphQL type definitions to /private/tmp/anupdhakal-audit/source/.cache/schema.gql
+success building schema - 0.107s
+success createPages - 0.018s
+success createPagesStatefully - 0.018s
+info Total nodes: 119, SitePage nodes: 11 (use --verbose for breakdown)
+success Checking for changed pages - 0.000s
+success Cleaning up stale page-data - 0.001s
+success onPreExtractQueries - 0.000s
+success extract queries from components - 0.531s
+success write out redirect data - 0.000s
+success Build manifest and related icons - 0.071s
+success onPostBootstrap - 0.072s
+info bootstrap finished - 12.415s
+success write out requires - 0.001s
+warning Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+  Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+success Building production JavaScript and CSS bundles - 7.880s
+success Building HTML renderer - 1.459s
+success Execute page configs - 0.032s
+success Caching Webpack compilations - 0.000s
+success run queries in workers - 0.002s - 0/0 0.00/s
+success Merge worker state - 0.000s
+success Rewriting compilation hashes - 0.000s
+success Building static HTML for pages - 0.787s - 11/11 13.98/s
+info Generated public/sw.js, which will precache 12 files, totaling 784288 bytes.
+The following pages will be precached:
+/offline-plugin-app-shell-fallback/index.html
+success onPostBuild - 0.037s
+
+Pages
+
+┌ .cache/caches/gatsby-plugin-offline/app-shell.js
+│ └   /offline-plugin-app-shell-fallback/
+├ src/templates/index-page.js
+│ └   /
+├ src/templates/contact-page.js
+│ └   /contact
+├ src/templates/about-page.js
+│ └   /about
+├ src/templates/blog-post.js
+│ ├   /switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys
+│ └   ...2 more pages available
+├ src/templates/blog-list.js
+│ └   /blog
+├ src/pages/404.js
+│ ├   /404/
+│ └   /404.html
+└ src/pages/thanks.js
+  └   /thanks/
+
+  ╭────────────────────────────────────────────────────────────────────╮
+  │                                                                    │
+  │     (SSG) Generated at build time                                  │
+  │   D (DSG) Deferred static generation - page generated at runtime   │
+  │   ∞ (SSR) Server-side renders at runtime (uses getServerData)      │
+  │   λ (Function) Gatsby function                                     │
+  │                                                                    │
+  ╰────────────────────────────────────────────────────────────────────╯
+info Done building in 22.640878125 sec
+info Built pages:
+Updated page: /offline-plugin-app-shell-fallback/
+Updated page: /
+Updated page: /contact
+Updated page: /about
+Updated page: /switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys
+Updated page: /a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin
+Updated page: /humane-typography-in-the-digital-age
+Updated page: /blog
+Updated page: /404/
+Updated page: /404.html
+Updated page: /thanks/
+Done in 23.28s.

@@ -1,0 +1,110 @@
+yarn run v1.22.19
+$ GATSBY_EXPERIMENTAL_PAGE_BUILD_ON_DATA_CHANGES=true gatsby build --log-pages
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/anup/.yarn"
+success compile gatsby files - 0.370s
+info The following flags are active:
+- PRESERVE_FILE_DOWNLOAD_CACHE · (Umbrella Issue (https://gatsby.dev/cache-clearing-feedback)) · Don't delete the downloaded files cache when changing gatsby-node.js & gatsby-config.js files.
+
+Some features you configured with flags are used natively now.
+Those flags no longer have any effect and you can remove them from config:
+- PRESERVE_WEBPACK_CACHE · (Umbrella Issue (https://gatsby.dev/cache-clearing-feedback)) · Use webpack's persistent caching and don't delete webpack's cache when changing gatsby-node.js & gatsby-config.js files.
+
+There are 2 other flags available that you might be interested in:
+- PARALLEL_SOURCING · EXPERIMENTAL · (Umbrella Issue (https://gatsby.dev/parallel-sourcing-feedback)) · Run all source plugins at the same time instead of serially. For sites with multiple source plugins, this can speedup sourcing and transforming considerably.
+- DETECT_NODE_MUTATIONS · Diagnostic mode to log any attempts to mutate node directly. Helpful when debugging missing data problems. See https://gatsby.dev/debugging-missing-data for more details.
+
+success load gatsby config - 0.021s
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+success load plugins - 0.878s
+warning gatsby-plugin-react-helmet: Gatsby now has built-in support for modifying the document head. Learn more at https://gatsby.dev/gatsby-head
+success onPreInit - 0.004s
+success initialize cache - 0.031s
+success copy gatsby files - 0.068s
+success Compiling Gatsby Functions - 0.087s
+warning Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+  Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+warning Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+success onPreBootstrap - 0.816s
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+success createSchemaCustomization - 0.002s
+success Checking for changed pages - 0.000s
+success source and transform nodes - 0.100s
+info Writing GraphQL type definitions to /private/tmp/anupdhakal-audit/source/.cache/schema.gql
+success building schema - 0.103s
+success createPages - 0.017s
+success createPagesStatefully - 0.018s
+info Total nodes: 119, SitePage nodes: 11 (use --verbose for breakdown)
+success Checking for changed pages - 0.000s
+success onPreExtractQueries - 0.000s
+success extract queries from components - 0.541s
+success write out redirect data - 0.001s
+success Build manifest and related icons - 0.074s
+success onPostBootstrap - 0.074s
+info bootstrap finished - 5.043s
+success write out requires - 0.002s
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+  Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+success Building production JavaScript and CSS bundles - 14.973s
+success Building HTML renderer - 5.867s
+success Execute page configs - 0.032s
+success Caching Webpack compilations - 0.000s
+success run queries in workers - 0.903s - 14/14 15.50/s
+success Running gatsby-plugin-sharp.IMAGE_PROCESSING jobs - 6.057s - 26/26 4.29/s
+success Merge worker state - 0.001s
+success Rewriting compilation hashes - 0.001s
+success Writing page-data.json files to public directory - 0.036s - 11/11 304.07/s
+success Building static HTML for pages - 1.018s - 11/11 10.81/s
+info Generated public/sw.js, which will precache 12 files, totaling 784288 bytes.
+The following pages will be precached:
+/offline-plugin-app-shell-fallback/index.html
+success onPostBuild - 0.037s
+
+Pages
+
+┌ .cache/caches/gatsby-plugin-offline/app-shell.js
+│ └   /offline-plugin-app-shell-fallback/
+├ src/templates/index-page.js
+│ └   /
+├ src/templates/contact-page.js
+│ └   /contact
+├ src/templates/about-page.js
+│ └   /about
+├ src/templates/blog-post.js
+│ ├   /switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys
+│ └   ...2 more pages available
+├ src/templates/blog-list.js
+│ └   /blog
+├ src/pages/404.js
+│ ├   /404/
+│ └   /404.html
+└ src/pages/thanks.js
+  └   /thanks/
+
+  ╭────────────────────────────────────────────────────────────────────╮
+  │                                                                    │
+  │     (SSG) Generated at build time                                  │
+  │   D (DSG) Deferred static generation - page generated at runtime   │
+  │   ∞ (SSR) Server-side renders at runtime (uses getServerData)      │
+  │   λ (Function) Gatsby function                                     │
+  │                                                                    │
+  ╰────────────────────────────────────────────────────────────────────╯
+info Done building in 33.270327917 sec
+info Built pages:
+Updated page: /offline-plugin-app-shell-fallback/
+Updated page: /
+Updated page: /contact
+Updated page: /about
+Updated page: /switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys
+Updated page: /a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin
+Updated page: /humane-typography-in-the-digital-age
+Updated page: /blog
+Updated page: /404/
+Updated page: /404.html
+Updated page: /thanks/
+Done in 34.09s.

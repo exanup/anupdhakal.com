@@ -1,0 +1,22 @@
+[
+  {
+    "site": "excellent",
+    "searchIndexRequestsBeforeOpen": 0,
+    "searchIndexRequestsAfterOpen": 1,
+    "sshLink": true,
+    "contactFallback": true,
+    "scriptFreeIds": 41,
+    "tocLinks": 37,
+    "fullSizeLinks": 5
+  },
+  {
+    "site": "cactus",
+    "searchIndexRequestsBeforeOpen": 0,
+    "searchIndexRequestsAfterOpen": 1,
+    "sshLink": true,
+    "contactFallback": true,
+    "scriptFreeIds": 41,
+    "tocLinks": 37,
+    "fullSizeLinks": 5
+  }
+]

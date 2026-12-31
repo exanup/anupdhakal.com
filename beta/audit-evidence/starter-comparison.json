@@ -1,0 +1,339 @@
+{
+    "nano": {
+        "commit": "66aa017d614828ba5dba02a9e51a1a714850ad31",
+        "declaredPackages": 19,
+        "rows": [
+            {
+                "file": "nano/dist/blog/testabout/index.html",
+                "baseline": "/about/",
+                "h1": 0,
+                "pre": 0,
+                "ids": [
+                    "why-you-should-choose-me",
+                    "my-specialties-include",
+                    "i-am-proficient-with",
+                    "in-addition-to-the-skills-mentioned-above-i-have-limited-experience-in"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"Picture of Anup\" width=\"3264\" height=\"3264\" loading=\"lazy\" decoding=\"async\" src=\"/_astro/anupdhakal.DC9VzHCv_Z27M8d6.webp\" >"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"https://astro-nano-demo.vercel.app/blog/testabout/\">"
+                ]
+            },
+            {
+                "file": "nano/dist/blog/test2017/index.html",
+                "baseline": "/humane-typography-in-the-digital-age/",
+                "h1": 0,
+                "pre": 0,
+                "ids": [
+                    "the-first-transition",
+                    "the-digital-age",
+                    "loss-of-humanity-through-transitions",
+                    "chasing-perfection"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"42-line-bible.jpg\" width=\"800\" height=\"550\" loading=\"lazy\" decoding=\"async\" src=\"/_astro/42-line-bible.n8-9ohNw_Z1ntRwE.webp\" >",
+                    "<img alt=\"type-through-time.jpg\" width=\"1250\" height=\"250\" loading=\"lazy\" decoding=\"async\" src=\"/_astro/type-through-time.pU4NJ_EM_156o77.webp\" >"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"https://astro-nano-demo.vercel.app/blog/test2017/\">"
+                ]
+            },
+            {
+                "file": "nano/dist/blog/test2018/index.html",
+                "baseline": "/a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/",
+                "h1": 0,
+                "pre": 36,
+                "ids": [
+                    "introduction",
+                    "specificationstarget",
+                    "custom-repositories",
+                    "nginx-repository",
+                    "mysql-repository",
+                    "php-repository",
+                    "bonus-phpmyadmin-repository",
+                    "the-installation",
+                    "update-apt",
+                    "installing-nginx",
+                    "installing-mysql",
+                    "installing-php",
+                    "configurations",
+                    "configuring-nginx",
+                    "configuring-php-to-work-with-nginx",
+                    "configuring-xdebug-for-php",
+                    "default-site",
+                    "configuring-mysql",
+                    "bonus-installing-phpmyadmin",
+                    "setting-up-host",
+                    "phpmyadmin",
+                    "setting-up-server-block",
+                    "activating-the-server-block",
+                    "conclusion"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"https://astro-nano-demo.vercel.app/blog/test2018/\">"
+                ]
+            },
+            {
+                "file": "nano/dist/blog/test2021/index.html",
+                "baseline": "/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/",
+                "h1": 0,
+                "pre": 14,
+                "ids": [
+                    "background",
+                    "generating-ssh-keys",
+                    "adding-aliases-to-switch-between-the-profiles",
+                    "adding-ssh-keys-to-github",
+                    "party-time",
+                    "personal-github",
+                    "work-github",
+                    "bonus-signing-the-git-commits",
+                    "conclusion"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"Example showing Github verified signature\" width=\"1862\" height=\"390\" loading=\"lazy\" decoding=\"async\" src=\"/_astro/github-verified-signature-example.Ckjq2MhC_145dwa.webp\" >",
+                    "<img alt=\"SSH link example of a Github repository\" width=\"1368\" height=\"470\" loading=\"lazy\" decoding=\"async\" src=\"/_astro/github-repo-ssh-link-example.Co0P_ehY_Z1ElcCW.webp\" >"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"https://astro-nano-demo.vercel.app/blog/test2021/\">"
+                ]
+            }
+        ]
+    },
+    "cactus": {
+        "commit": "a6f7485cf89de38cea647a1809691fd23c4dfb5c",
+        "declaredPackages": 37,
+        "rows": [
+            {
+                "file": "cactus/dist/posts/testabout/index.html",
+                "baseline": "/about/",
+                "h1": 1,
+                "pre": 0,
+                "ids": [
+                    "why-you-should-choose-me",
+                    "my-specialties-include",
+                    "i-am-proficient-with",
+                    "in-addition-to-the-skills-mentioned-above-i-have-limited-experience-in"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"Picture of Anup\" loading=\"lazy\" decoding=\"async\" width=\"3264\" height=\"3264\" src=\"/_astro/anupdhakal.DC9VzHCv_ZAA0li.webp\">"
+                ],
+                "canonical": [
+                    "<link href=\"https://astro-cactus.chriswilliams.dev/posts/testabout/\" rel=\"canonical\">"
+                ]
+            },
+            {
+                "file": "cactus/dist/posts/test2017/index.html",
+                "baseline": "/humane-typography-in-the-digital-age/",
+                "h1": 1,
+                "pre": 0,
+                "ids": [
+                    "the-first-transition",
+                    "the-digital-age",
+                    "loss-of-humanity-through-transitions",
+                    "chasing-perfection"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"42-line-bible.jpg\" loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"550\" src=\"/_astro/42-line-bible.n8-9ohNw_Z10sGRj.webp\">",
+                    "<img alt=\"type-through-time.jpg\" loading=\"lazy\" decoding=\"async\" width=\"1250\" height=\"250\" src=\"/_astro/type-through-time.pU4NJ_EM_OEqUh.webp\">"
+                ],
+                "canonical": [
+                    "<link href=\"https://astro-cactus.chriswilliams.dev/posts/test2017/\" rel=\"canonical\">"
+                ]
+            },
+            {
+                "file": "cactus/dist/posts/test2018/index.html",
+                "baseline": "/a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/",
+                "h1": 1,
+                "pre": 36,
+                "ids": [
+                    "introduction",
+                    "specificationstarget",
+                    "custom-repositories",
+                    "nginx-repository",
+                    "mysql-repository",
+                    "php-repository",
+                    "bonus-phpmyadmin-repository",
+                    "the-installation",
+                    "update-apt",
+                    "installing-nginx",
+                    "installing-mysql",
+                    "installing-php",
+                    "configurations",
+                    "configuring-nginx",
+                    "configuring-php-to-work-with-nginx",
+                    "configuring-xdebug-for-php",
+                    "default-site",
+                    "configuring-mysql",
+                    "bonus-installing-phpmyadmin",
+                    "setting-up-host",
+                    "phpmyadmin",
+                    "setting-up-server-block",
+                    "activating-the-server-block",
+                    "conclusion"
+                ],
+                "missing": [],
+                "pictures": 0,
+                "markup": [],
+                "canonical": [
+                    "<link href=\"https://astro-cactus.chriswilliams.dev/posts/test2018/\" rel=\"canonical\">"
+                ]
+            },
+            {
+                "file": "cactus/dist/posts/test2021/index.html",
+                "baseline": "/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/",
+                "h1": 1,
+                "pre": 14,
+                "ids": [
+                    "background",
+                    "generating-ssh-keys",
+                    "adding-aliases-to-switch-between-the-profiles",
+                    "adding-ssh-keys-to-github",
+                    "party-time",
+                    "personal-github",
+                    "work-github",
+                    "bonus-signing-the-git-commits",
+                    "conclusion-1"
+                ],
+                "missing": ["conclusion"],
+                "pictures": 0,
+                "markup": [
+                    "<img alt=\"Example showing Github verified signature\" loading=\"lazy\" decoding=\"async\" width=\"1862\" height=\"390\" src=\"/_astro/github-verified-signature-example.Ckjq2MhC_Z1eUBia.webp\">",
+                    "<img alt=\"SSH link example of a Github repository\" loading=\"lazy\" decoding=\"async\" width=\"1368\" height=\"470\" src=\"/_astro/github-repo-ssh-link-example.Co0P_ehY_F0tJk.webp\">"
+                ],
+                "canonical": [
+                    "<link href=\"https://astro-cactus.chriswilliams.dev/posts/test2021/\" rel=\"canonical\">"
+                ]
+            }
+        ]
+    },
+    "excellent": {
+        "commit": "4c6a8d0cd4914ef20d6a0ea52b722f9b5a5ad279",
+        "declaredPackages": 43,
+        "rows": [
+            {
+                "file": "excellent/dist/blog/testabout/index.html",
+                "baseline": "/about/",
+                "h1": 1,
+                "pre": 0,
+                "ids": [
+                    "why-you-should-choose-me",
+                    "my-specialties-include",
+                    "i-am-proficient-with",
+                    "in-addition-to-the-skills-mentioned-above-i-have-limited-experience-in",
+                    "theme-switcher-label"
+                ],
+                "missing": [],
+                "pictures": 1,
+                "markup": [
+                    "<picture><source type=\"image/webp\" srcset=\"/blog/testabout/Ffl4inD9Rl-650.webp 650w, /blog/testabout/Ffl4inD9Rl-960.webp 960w, /blog/testabout/Ffl4inD9Rl-1400.webp 1400w\" sizes=\"auto\"><img loading=\"lazy\" decoding=\"async\" src=\"/blog/testabout/Ffl4inD9Rl-650.jpeg\" alt=\"Picture of Anup\" width=\"1400\" height=\"1400\" srcset=\"/blog/testabout/Ffl4inD9Rl-650.jpeg 650w, /blog/testabout/Ffl4inD9Rl-960.jpeg 960w, /blog/testabout/Ffl4inD9Rl-1400.jpeg 1400w\" sizes=\"auto\"></picture>"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"http://localhost:8080/blog/testabout/\">"
+                ]
+            },
+            {
+                "file": "excellent/dist/blog/test2017/index.html",
+                "baseline": "/humane-typography-in-the-digital-age/",
+                "h1": 1,
+                "pre": 0,
+                "ids": [
+                    "the-first-transition",
+                    "the-digital-age",
+                    "loss-of-humanity-through-transitions",
+                    "chasing-perfection",
+                    "theme-switcher-label"
+                ],
+                "missing": [],
+                "pictures": 2,
+                "markup": [
+                    "<picture><source type=\"image/webp\" srcset=\"/blog/test2017/XQZEj-M2cq-650.webp\"><img loading=\"lazy\" decoding=\"async\" src=\"/blog/test2017/XQZEj-M2cq-650.jpeg\" alt=\"42-line-bible.jpg\" width=\"650\" height=\"446\"></picture>",
+                    "<picture><source type=\"image/webp\" srcset=\"/blog/test2017/pEHYmUJnrI-650.webp 650w, /blog/test2017/pEHYmUJnrI-960.webp 960w, /blog/test2017/pEHYmUJnrI-1250.webp 1250w\" sizes=\"auto\"><img loading=\"lazy\" decoding=\"async\" src=\"/blog/test2017/pEHYmUJnrI-650.jpeg\" alt=\"type-through-time.jpg\" width=\"1250\" height=\"250\" srcset=\"/blog/test2017/pEHYmUJnrI-650.jpeg 650w, /blog/test2017/pEHYmUJnrI-960.jpeg 960w, /blog/test2017/pEHYmUJnrI-1250.jpeg 1250w\" sizes=\"auto\"></picture>"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"http://localhost:8080/blog/test2017/\">"
+                ]
+            },
+            {
+                "file": "excellent/dist/blog/test2018/index.html",
+                "baseline": "/a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin/",
+                "h1": 1,
+                "pre": 36,
+                "ids": [
+                    "introduction",
+                    "specifications/target",
+                    "custom-repositories",
+                    "nginx-repository",
+                    "mysql-repository",
+                    "php-repository",
+                    "bonus-phpmyadmin-repository",
+                    "the-installation",
+                    "update-apt",
+                    "installing-nginx",
+                    "installing-mysql",
+                    "installing-php",
+                    "configurations",
+                    "configuring-nginx",
+                    "configuring-php-to-work-with-nginx",
+                    "configuring-xdebug-for-php",
+                    "default-site",
+                    "configuring-mysql",
+                    "bonus-installing-phpmyadmin",
+                    "setting-up-host",
+                    "phpmyadmin",
+                    "setting-up-server-block",
+                    "activating-the-server-block",
+                    "conclusion",
+                    "theme-switcher-label"
+                ],
+                "missing": ["specificationstarget"],
+                "pictures": 0,
+                "markup": [],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"http://localhost:8080/blog/test2018/\">"
+                ]
+            },
+            {
+                "file": "excellent/dist/blog/test2021/index.html",
+                "baseline": "/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys/",
+                "h1": 1,
+                "pre": 14,
+                "ids": [
+                    "background",
+                    "generating-ssh-keys",
+                    "adding-aliases-to-switch-between-the-profiles",
+                    "adding-ssh-keys-to-github",
+                    "party-time",
+                    "personal-github",
+                    "work-github",
+                    "bonus-signing-the-git-commits",
+                    "conclusion",
+                    "theme-switcher-label"
+                ],
+                "missing": [],
+                "pictures": 2,
+                "markup": [
+                    "<picture><source type=\"image/webp\" srcset=\"/blog/test2021/K6-JA6URi_-650.webp 650w, /blog/test2021/K6-JA6URi_-960.webp 960w, /blog/test2021/K6-JA6URi_-1400.webp 1400w\" sizes=\"auto\"><img loading=\"lazy\" decoding=\"async\" src=\"/blog/test2021/K6-JA6URi_-650.jpeg\" alt=\"Example showing Github verified signature\" width=\"1400\" height=\"293\" srcset=\"/blog/test2021/K6-JA6URi_-650.jpeg 650w, /blog/test2021/K6-JA6URi_-960.jpeg 960w, /blog/test2021/K6-JA6URi_-1400.jpeg 1400w\" sizes=\"auto\"></picture>",
+                    "<picture><source type=\"image/webp\" srcset=\"/blog/test2021/skXIto3mmx-650.webp 650w, /blog/test2021/skXIto3mmx-960.webp 960w, /blog/test2021/skXIto3mmx-1368.webp 1368w\" sizes=\"auto\"><img loading=\"lazy\" decoding=\"async\" src=\"/blog/test2021/skXIto3mmx-650.jpeg\" alt=\"SSH link example of a Github repository\" width=\"1368\" height=\"470\" srcset=\"/blog/test2021/skXIto3mmx-650.jpeg 650w, /blog/test2021/skXIto3mmx-960.jpeg 960w, /blog/test2021/skXIto3mmx-1368.jpeg 1368w\" sizes=\"auto\"></picture>"
+                ],
+                "canonical": [
+                    "<link rel=\"canonical\" href=\"http://localhost:8080/blog/test2021/\">"
+                ]
+            }
+        ]
+    }
+}
