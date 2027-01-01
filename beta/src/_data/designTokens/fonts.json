@@ -5,13 +5,33 @@
   "items": [
     {
       "name": "Display",
-      "description": "Display font stack for headings and large text. Redhat Display is made for headlines and big statements, are low contrast and spaced tightly, with a large x-height and open counters.",
-      "value": ["Redhat", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"]
+      "description": "Display font stack for headings and large text. Signika, as on the old site.",
+      "value": [
+        "Signika",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ]
     },
     {
       "name": "Base",
-      "description": "Base font stack for body text. Atkinson Hyperlegible, named after the founder of the Braille Institute, has been developed specifically to increase legibility for readers with low vision, and to improve comprehension.",
-      "value": ["Atkinson Hyperlegible", "system-ui", "sans-serif"]
+      "description": "Base font stack for interface and page text. Signika, as on the old site.",
+      "value": [
+        "Signika",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    {
+      "name": "Serif",
+      "description": "Serif font stack for post text. Faustina, as on the old site.",
+      "value": [
+        "Faustina",
+        "Georgia",
+        "serif"
+      ]
     },
     {
       "name": "Mono",

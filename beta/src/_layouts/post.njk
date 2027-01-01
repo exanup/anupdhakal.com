@@ -66,13 +66,18 @@ schema: BlogPosting
   <!--  h-card infos: https://indieweb.org/authorship -->
   <div hidden class="h-entry">
     <a class="u-url" href="{{ page.url | url | absoluteUrl(meta.url) }}">{{ title }}</a>
-    <a class="p-name u-url" rel="author" href="{{ meta.url }}">{{ meta.author.name }}</a>
-    <img
-      eleventy:ignore
-      class="u-author h-card"
-      src="{{ meta.author.avatar | url | absoluteUrl(meta.url) }}"
-      alt="{{ meta.author.name }}"
-    />
+    {% if author.name %}
+      <!-- a post by someone else -->
+      <a class="p-author h-card" rel="author" href="{{ author.url or page.url }}">{{ author.name }}</a>
+    {% else %}
+      <a class="p-name u-url" rel="author" href="{{ meta.url }}">{{ meta.author.name }}</a>
+      <img
+        eleventy:ignore
+        class="u-author h-card"
+        src="{{ meta.author.avatar | url | absoluteUrl(meta.url) }}"
+        alt="{{ meta.author.name }}"
+      />
+    {% endif %}
   </div>
 </div>
 

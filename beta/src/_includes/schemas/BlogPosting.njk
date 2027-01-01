@@ -20,7 +20,8 @@
     },
     "author": {
       "@type": "Person",
-      "name": "{{ meta.author.name }}"
+      "name": "{{ author.name or meta.author.name }}"{% if author.url %},
+      "url": "{{ author.url }}"{% endif %}
     },
     "datePublished": "{{ date | toIsoString }}"
   }

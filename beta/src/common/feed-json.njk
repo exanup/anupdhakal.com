@@ -24,6 +24,7 @@ excludeFromSitemap: true
       "url": "{{ absolutePostUrl }}",
       "title": "{{ post.data.title }}",
       "content_html": {% if post.content %}{{ post.content | renderTransforms(post.data.page, meta.url) | dump | safe }}{% else %}""{% endif %},
+      {% if post.data.author.name %}"authors": [{"name": {{ post.data.author.name | dump | safe }}}],{% endif %}
       "date_published": "{{ post.date | dateToRfc3339 }}"
     }
     {% if not loop.last %},{% endif %}

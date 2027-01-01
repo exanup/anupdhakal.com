@@ -58,17 +58,22 @@ Decided 2027-01-01.
 
 ### Site-wide
 
--   [ ] Search. The current one matches post titles only.
--   [ ] Twitter card tags
--   [ ] Browser tab title ends in "- Anup Dhakal"
--   [ ] Share image is the page's photo. Excellent makes a title card for
-        posts and uses the template's picture elsewhere.
--   [ ] Offline support and the "reload to update" prompt
--   [ ] Google Analytics. The live site also has a Cloudflare analytics beacon,
-        added outside the repo.
--   [ ] Structured data names the wrong author on the Typography post.
--   [ ] Signika and Faustina fonts. Excellent uses its own. Design phase.
--   [ ] `/admin` editor
+Discussed 2027-01-01.
+
+-   [x] Signika and Faustina fonts, copied from the old site's build and
+        self-hosted. Signika for headings and interface text, Faustina for
+        post text. The two Signika files are preloaded.
+-   [x] Structured data named the wrong author on the Typography post. It now
+        names Matej Latin, from the post's `author` front matter.
+-   [ ] Analytics: switch to Cloudflare Web Analytics. Set up with the
+        Cloudflare Pages deployment. Google Analytics is not carried over.
+-   [ ] Twitter card tags. Not decided.
+-   [ ] Offline support. Not decided. A small worker is needed at launch
+        either way, to remove the old site's one.
+-   [ ] Search. The current one matches post titles only. Proposed: skip.
+-   [ ] Browser tab title ends in "- Anup Dhakal". Proposed: restore.
+-   [ ] Share image is the page's photo. Proposed: use each post's photo.
+-   [ ] `/admin` editor. Proposed: skip.
 -   [ ] Contact form. See the [plan](stock-excellent-plan.md).
 
 ## Do not carry over

@@ -1,39 +1,41 @@
+/* Signika for headings and interface text, Faustina for post text. Self-hosted, as on the old site. */
+
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
+  font-family: 'Signika';
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
-  src:
-    local(''),
-    url('/assets/fonts/atkinson/atkinson-hyperlegible-regular.woff2') format('woff2');
+  font-weight: 300;
+  src: url('/assets/fonts/signika/signika-300.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
+  font-family: 'Signika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/assets/fonts/signika/signika-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Faustina';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/assets/fonts/faustina/faustina-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Faustina';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/assets/fonts/faustina/faustina-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Faustina';
   font-style: italic;
   font-display: swap;
   font-weight: 400;
-  src:
-    local(''),
-    url('/assets/fonts/atkinson/atkinson-hyperlegible-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src:
-    local(''),
-    url('/assets/fonts/atkinson/atkinson-hyperlegible-bold.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Redhat';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 900;
-  src:
-    local(''),
-    url('/assets/fonts/redhat/red-hat-display-v7-latin-900.woff2') format('woff2');
+  src: url('/assets/fonts/faustina/faustina-400-italic.woff2') format('woff2');
 }

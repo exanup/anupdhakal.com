@@ -22,6 +22,11 @@ excludeFromSitemap: true
       <link href="{{ absolutePostUrl }}" />
       <updated>{{ post.date | dateToRfc3339 }}</updated>
       <id>{{ absolutePostUrl }}</id>
+      {%- if post.data.author.name %}
+      <author>
+        <name>{{ post.data.author.name }}</name>
+      </author>
+      {%- endif %}
       <content type="html">
 				{{ post.content | renderTransforms(post.data.page, meta.url) }}
  			</content>

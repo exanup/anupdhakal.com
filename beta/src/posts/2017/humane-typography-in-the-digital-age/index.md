@@ -6,6 +6,9 @@ permalink: /humane-typography-in-the-digital-age/index.html
 tags: ["Design", "Typography", "Web Development"]
 image: "/posts/2017/humane-typography-in-the-digital-age/typography-by-kelly-sikkema-unsplash.jpg"
 alt: ""
+author:
+  name: "Matej Latin"
+  url: "http://matejlatin.co.uk/"
 ---
 
 The typography of this industrial age was no longer handcrafted. Mass production

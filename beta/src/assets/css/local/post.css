@@ -71,3 +71,9 @@
     text-align: end;
   }
 }
+
+/* post text in the serif font, as on the old site */
+.post .prose > :is(p, ul, ol, dl, blockquote, figure):not(.meta) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
