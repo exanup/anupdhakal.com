@@ -52,7 +52,8 @@ const processImage = async options => {
     filenameFormat: (id, src, width, format, options) => {
       const extension = path.extname(src);
       const name = path.basename(src, extension);
-      return `${name}-${width}w.${format}`;
+      // the id keeps two photos with the same file name in different folders apart
+      return `${name}-${id}-${width}w.${format}`;
     }
   });
 
