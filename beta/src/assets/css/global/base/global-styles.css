@@ -36,16 +36,17 @@ h3 {
   letter-spacing: var(--tracking-s);
 }
 
+/* One step down from the template's sizes, which are made for a landing page more than a blog. */
 h1 {
-  font-size: var(--size-step-6);
+  font-size: var(--size-step-5);
 }
 
 h2 {
-  font-size: var(--size-step-4);
+  font-size: var(--size-step-3);
 }
 
 h3 {
-  font-size: var(--size-step-2);
+  font-size: var(--size-step-1);
 }
 
 blockquote {

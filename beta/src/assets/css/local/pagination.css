@@ -5,6 +5,6 @@
 .pagination .button[data-button-variant='ghost'] {
   --button-border-color: var(--color-bg-accent);
   --button-selected-bg: var(--color-secondary);
-  --button-selected-color: var(--color-light);
+  --button-selected-color: var(--color-on-accent);
   --button-selected-border-color: var(--color-secondary);
 }

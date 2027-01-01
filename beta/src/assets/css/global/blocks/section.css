@@ -6,3 +6,12 @@
   background-color: var(--spot-color, var(--color-bg-accent));
   color: var(--color-text);
 }
+
+/* page header band: a pastel with dark text, in both themes */
+.section.band {
+  --spot-color: var(--color-band);
+}
+
+.section.band .section__inner {
+  color: var(--color-on-band);
+}

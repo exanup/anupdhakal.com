@@ -112,6 +112,40 @@ are made at 480, 768 and 1280.
 
 A social link needs an icon with the same name in `src/assets/svg/platform/`.
 
+## Colours
+
+Sage, blush and butter. The owner picked them from screenshots on 2027-01-01.
+
+| Name         | Value     | Used for                                      |
+| ------------ | --------- | --------------------------------------------- |
+| Sage         | `#4c7a60` | Light theme: links, menu, titles, buttons     |
+| Blush        | `#b44f6b` | Light theme: titles, selected page button     |
+| Butter       | `#d7b05c` | Light theme: highlights behind dark text only |
+| Sage Pale    | `#d3e4d6` | Light theme: header band, with dark text      |
+| Sage Light   | `#b9dcc4` | Dark theme: links, titles, header band        |
+| Blush Light  | `#f2b9c8` | Dark theme: titles                            |
+| Butter Light | `#f0dca5` | Dark theme: titles, highlights                |
+
+-   To change one, edit `src/_data/designTokens/colorsBase.json`, then run
+    `npm run colors`. Which colour does what is set in
+    `src/assets/css/global/base/variables.css`.
+-   Sage and blush are as light as they can be and still pass 4.5:1 as text
+    on the light page. Butter does not pass as text there, so light-theme
+    titles use sage and blush only.
+-   Text on a coloured button is light in the light theme and dark in the
+    dark theme (`--color-on-accent`).
+-   The star logo and the app icons are sage (`#5f9177`). After changing the
+    logo, run `npm run favicons`.
+-   Sage does not pass as text on grey card backgrounds, so hover text there
+    uses the normal text colour. Coloured buttons get darker on hover.
+
+## Heading sizes
+
+Headings are one step smaller than the template's, which are made for a
+landing page: titles use step 5, section headings step 3, sub-headings step 1
+(`src/assets/css/global/base/global-styles.css`). On a wide screen that is
+86px, 55px and 35px.
+
 ## Changes from the stock template
 
 ### Removed

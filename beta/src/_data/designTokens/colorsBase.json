@@ -8,19 +8,35 @@
     }
   ],
   "shades_vibrant": [],
-  "light_dark": [
+  "light_dark": [],
+  "standalone": [
     {
-      "name": "Pink",
-      "value": "#dd4462"
+      "name": "Sage",
+      "value": "#4c7a60"
     },
     {
-      "name": "Blue",
-      "value": "#4467dd"
+      "name": "Sage Light",
+      "value": "#b9dcc4"
     },
     {
-      "name": "Gold",
-      "value": "#fbbe25"
+      "name": "Sage Pale",
+      "value": "#d3e4d6"
+    },
+    {
+      "name": "Blush",
+      "value": "#b44f6b"
+    },
+    {
+      "name": "Blush Light",
+      "value": "#f2b9c8"
+    },
+    {
+      "name": "Butter",
+      "value": "#d7b05c"
+    },
+    {
+      "name": "Butter Light",
+      "value": "#f0dca5"
     }
-  ],
-  "standalone": []
+  ]
 }

@@ -75,14 +75,15 @@
 /* Variants */
 .button[data-button-variant='primary'] {
   --button-bg: var(--color-primary);
-  --button-color: var(--color-light);
-  --button-color: color-mix(in oklab, var(--color-primary) 5%, var(--color-light));
+  --button-color: var(--color-on-accent);
+  /* darker on hover, so the text keeps its contrast */
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 88%, var(--color-dark));
 }
 
 .button[data-button-variant='secondary'] {
   --button-bg: var(--color-secondary);
-  --button-color: var(--color-light);
-  --button-color: color-mix(in oklab, var(--color-secondary) 5%, var(--color-light));
+  --button-color: var(--color-on-accent);
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 88%, var(--color-dark));
 }
 
 .button[data-button-variant='tertiary'] {

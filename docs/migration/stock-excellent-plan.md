@@ -152,7 +152,7 @@ Checked against M01 to M26 in the [full requirements](migration-audit.md) on
 
 ## Code review
 
-A full review on 2027-01-01 found 57 issues. 56 are fixed. See the
+A full review on 2027-01-01 found 57 issues. All are fixed. See the
 [issue list](code-review-issues.md) for each one and for what is left.
 
 ## Feature decisions
@@ -164,11 +164,13 @@ was built are in the [feature comparison](feature-comparison.md).
 
 Start only after phase 1 is finished.
 
--   [ ] Choose a direction: recolour the stock design with the old plum
-        palette and logo, rebuild the old look, or a fresh design. Not chosen.
--   [ ] Stock items to review: pink, yellow and blue colours, gradient post
-        titles, wavy banners, the star logo, the template author's footer
-        credit, and the very large About photo.
+-   [x] Direction: keep the stock layout and recolour it. Chosen 2027-01-01.
+-   [x] Colours: sage, blush and butter, a pastel set the owner picked from
+        screenshots. Built in and checked for contrast. See the
+        [site guide](site-guide.md#colours).
+-   [ ] Stock items to review: gradient post titles, wavy banners, the star
+        logo (now sage), the template author's footer credit, and the very
+        large About photo.
 -   [x] Fonts: Signika and Faustina restored.
 -   [x] Dark mode text looked too heavy on macOS. Fixed.
 -   [ ] Decide on the plainer theme buttons and system font from the

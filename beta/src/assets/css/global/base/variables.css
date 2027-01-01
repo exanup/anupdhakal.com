@@ -15,8 +15,8 @@
   --stroke: var(--stroke-width) solid var(--stroke-color);
   --underline-offset: 0.2ch;
 
-  --gradient-rainbow: linear-gradient(90deg, #cf4662 10%, #fbbe25 30%, #62c95c 50%, #08bccb 75%, #a977d5 90%);
-  --gradient-conic: conic-gradient(
+  /* the three-colour title gradient, used by the dark theme */
+  --gradient-conic-dark: conic-gradient(
     var(--color-primary) 0 28%,
     var(--color-secondary) 0 67%,
     var(--color-tertiary) 0 100%
@@ -40,9 +40,19 @@
   --color-text: var(--color-gray-800);
   --color-bg: var(--color-gray-100);
 
-  --color-primary: var(--color-pink);
-  --color-secondary: var(--color-blue);
-  --color-tertiary: var(--color-gold);
+  /* Sage and blush are deep enough for text on the light page (4.6:1). Butter is for highlights only. */
+  --color-primary: var(--color-sage);
+  --color-secondary: var(--color-blush);
+  --color-tertiary: var(--color-butter);
+  /* the pastel band behind page headers, and the text that sits on it */
+  --color-band: var(--color-sage-pale);
+  --color-on-band: var(--color-gray-800);
+  /* text on a button filled with the primary or secondary colour */
+  --color-on-accent: var(--color-light);
+  /* Title gradients. Set here, with the light colours, so picking the light theme on a dark device gets them too.
+     On the light page they use sage and blush only: butter is too faint to read there. */
+  --gradient-rainbow: linear-gradient(90deg, var(--color-primary) 10%, var(--color-secondary) 90%);
+  --gradient-conic: conic-gradient(var(--color-primary) 0 45%, var(--color-secondary) 0 100%);
 
   --color-text-accent: var(--color-gray-700);
   --color-bg-accent: var(--color-gray-200);
@@ -55,9 +65,13 @@
     --color-text: var(--color-gray-100);
     --color-bg: var(--color-gray-800);
 
-    --color-primary: var(--color-pink-subdued);
-    --color-secondary: var(--color-blue-subdued);
-    --color-tertiary: var(--color-gold-subdued);
+    --color-primary: var(--color-sage-light);
+    --color-secondary: var(--color-blush-light);
+    --color-tertiary: var(--color-butter-light);
+    --color-band: var(--color-sage-light);
+    --color-on-accent: var(--color-gray-800);
+    --gradient-conic: var(--gradient-conic-dark);
+    --gradient-rainbow: linear-gradient(90deg, var(--color-primary) 10%, var(--color-tertiary) 50%, var(--color-secondary) 90%);
 
     --color-text-accent: var(--color-gray-300);
     --color-bg-accent: var(--color-gray-700);
@@ -68,9 +82,13 @@
   --color-text: var(--color-gray-100);
   --color-bg: var(--color-gray-800);
 
-  --color-primary: var(--color-pink-subdued);
-  --color-secondary: var(--color-blue-subdued);
-  --color-tertiary: var(--color-gold-subdued);
+  --color-primary: var(--color-sage-light);
+  --color-secondary: var(--color-blush-light);
+  --color-tertiary: var(--color-butter-light);
+  --color-band: var(--color-sage-light);
+  --color-on-accent: var(--color-gray-800);
+  --gradient-conic: var(--gradient-conic-dark);
+  --gradient-rainbow: linear-gradient(90deg, var(--color-primary) 10%, var(--color-tertiary) 50%, var(--color-secondary) 90%);
 
   --color-text-accent: var(--color-gray-300);
   --color-bg-accent: var(--color-gray-700);

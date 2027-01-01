@@ -22,5 +22,7 @@
 }
 
 .footnote-backref:hover {
-  color: var(--color-primary);
+  /* the theme colour is too faint on this grey background */
+  color: var(--color-text);
+  text-decoration: underline;
 }

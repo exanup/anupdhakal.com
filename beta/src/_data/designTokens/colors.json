@@ -1,7 +1,6 @@
 {
   "title": "Colors",
   "description": "Hex color codes that can be shared, cross-platform. They can be converted at point of usage, such as HSL for web or CMYK for print. neutral and vibrant colors are converted to color palettes, fixed colors are kept as they are",
-  "prefix": "color",
   "items": [
     {
       "name": "Gray 100",
@@ -40,28 +39,32 @@
       "value": "#161616"
     },
     {
-      "name": "Pink",
-      "value": "#dd4462"
+      "name": "Sage",
+      "value": "#4c7a60"
     },
     {
-      "name": "Pink Subdued",
-      "value": "#ce5769"
+      "name": "Sage Light",
+      "value": "#b9dcc4"
     },
     {
-      "name": "Blue",
-      "value": "#4467dd"
+      "name": "Sage Pale",
+      "value": "#d3e4d6"
     },
     {
-      "name": "Blue Subdued",
-      "value": "#4d6cc8"
+      "name": "Blush",
+      "value": "#b44f6b"
     },
     {
-      "name": "Gold",
-      "value": "#fbbe25"
+      "name": "Blush Light",
+      "value": "#f2b9c8"
     },
     {
-      "name": "Gold Subdued",
-      "value": "#f1c15b"
+      "name": "Butter",
+      "value": "#d7b05c"
+    },
+    {
+      "name": "Butter Light",
+      "value": "#f0dca5"
     }
   ]
 }

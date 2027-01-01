@@ -12,8 +12,8 @@ plain static files, and no dependence on Netlify.
 
 | Status                            | Count |
 | --------------------------------- | ----- |
-| Fixed                             | 56    |
-| Left for the design phase         | 1 (part of B9) plus D1 |
+| Fixed                             | 57    |
+| Left for the design phase         | D1, the logo shape only |
 | Needs the live host               | D2, and a recheck of A7 and A17 |
 | False positive                    | 0     |
 
@@ -54,7 +54,7 @@ we did not clean up.
 | B6 | Narrow images are centred above their caption. |
 | B7 | Serif covers tables, footnotes and collapsed sections. A one-line quote keeps the serif. |
 | B8 | Stray rule removed. |
-| B9 | Code colours now 4.7:1 or better in both themes. **Not fixed:** the gold in gradient titles, left for the design phase. |
+| B9 | Code colours now 4.7:1 or better in both themes. Gradient titles fixed with the new colours: light-theme titles no longer use the yellow. |
 | B10 | Both colour tags are updated. |
 | B11 | A caption that repeats the alt text is hidden from screen readers. |
 | B12 | Labels in `personal.yaml`. Empty links skipped on home. |
@@ -90,8 +90,7 @@ we did not clean up.
 
 ## Still open
 
--   **B9, gradient titles:** gold on the light background is 1.6:1. Design phase.
--   **D1:** favicon, logo and manifest colour are the template's. Design phase.
+-   **D1:** the logo is still the template's star, now in sage. The colours are done.
 -   **D2:** old addresses have no ending slash. Test on Cloudflare.
 -   **A7 and A17:** check the headers and in-page links on Cloudflare.
 -   **B25 and B26:** check once in a browser.
