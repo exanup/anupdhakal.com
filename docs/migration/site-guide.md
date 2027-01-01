@@ -92,6 +92,9 @@ Write `![Caption text](photo.jpg)` on a line of its own. The build then:
 
 When the caption is the alt text, screen readers get it once, from the image.
 
+For a small round photo with no visible caption, as on the About page, write
+`{.portrait}` on the line below the image.
+
 An image inside a sentence, a heading or a link stays a plain image, with no
 figure, caption or link.
 
@@ -167,7 +170,9 @@ asked for by the owner on 2027-01-01:
     files, and five unused packages.
 -   Emoji shortcuts in Markdown.
 -   The `<base>` tag, so in-page links work at any address.
--   The template version in the footer.
+-   The template version in the footer, and the footer's "Made with … by
+    Lene Saile" line. The template is still credited in `humans.txt` and
+    the licence file.
 
 ### Markdown
 

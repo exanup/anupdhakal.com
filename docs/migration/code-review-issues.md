@@ -36,7 +36,7 @@ we did not clean up.
 | A5 | `noindex: true` on the 404 page. |
 | A6 | Line break restored. |
 | A7 | `_headers` file added. HSTS is set without `includeSubDomains`, so other subdomains are not forced to HTTPS. Body images are now written to `/assets/images/`, so they get the year-long cache too. |
-| A8 | `humans.txt` names the site's author and credits the template. The footer credit to the template author stays. |
+| A8 | `humans.txt` names the site's author and credits the template. The footer credit was later removed at the owner's choice. |
 | A9 | Licence file corrected. `OFL.txt` added beside each font. |
 | A10 | Address comes from the folder name. |
 | A11 | Markdown no longer runs through the template engine. |

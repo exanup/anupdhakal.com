@@ -168,9 +168,10 @@ Start only after phase 1 is finished.
 -   [x] Colours: sage, blush and butter, a pastel set the owner picked from
         screenshots. Built in and checked for contrast. See the
         [site guide](site-guide.md#colours).
--   [ ] Stock items to review: gradient post titles, wavy banners, the star
-        logo (now sage), the template author's footer credit, and the very
-        large About photo.
+-   [x] Template leftovers, chosen by the owner from screenshots on
+        2027-01-01: wavy header bands stay, two-colour post titles stay, the
+        footer credit line is removed, the About photo is small and round.
+-   [ ] The star logo (now sage).
 -   [x] Fonts: Signika and Faustina restored.
 -   [x] Dark mode text looked too heavy on macOS. Fixed.
 -   [ ] Decide on the plainer theme buttons and system font from the

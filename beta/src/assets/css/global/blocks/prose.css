@@ -102,3 +102,22 @@
   font-size: var(--size-step-min-1);
   color: var(--color-text-accent);
 }
+
+/* A small round photo, such as the one on the About page. Write {.portrait} on the line below the image. */
+.prose figure.portrait {
+  max-inline-size: 16rem;
+}
+
+.prose figure.portrait > a {
+  margin-inline: 0;
+}
+
+.prose figure.portrait img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.prose figure.portrait figcaption {
+  display: none;
+}
