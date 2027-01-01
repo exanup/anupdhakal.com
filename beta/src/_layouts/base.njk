@@ -11,8 +11,8 @@
 
     <!-- 2 title -->
     <title>
-      {%- if title -%}
-        {{- title -}}
+      {%- if title and title != meta.siteName -%}
+        {{- title -}}{{- meta.titleSuffix -}}
       {%- else -%}
         {{- meta.siteName -}}
       {%- endif -%}

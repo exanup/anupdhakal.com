@@ -40,7 +40,7 @@
 
 <!-- Open Graph meta  -->
 <meta property="og:url" content="{{ meta.url }}{{ page.url }}" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="{{ 'article' if layout == 'post' else 'website' }}" />
 <meta
   property="og:title"
   content="{%- if discover.title -%}
@@ -51,22 +51,8 @@
     {{- meta.siteName -}}
   {%- endif -%}"
 />
-<meta
-  property="og:image"
-  content="{%- if layout == 'post' -%}
-    {{- meta.url -}}/assets/og-images/{{ title | slugify }}-preview.jpeg
-  {%- else -%}
-    {{- meta.url -}}{{- meta.opengraph_default -}}
-  {%- endif -%}"
-/>
-<meta
-  property="og:image:alt"
-  content="{%- if layout == 'post' -%}
-    {{- title -}}
-  {%- else -%}
-    {{- meta.opengraph_default_alt -}}
-  {%- endif -%}"
-/>
+<meta property="og:image" content="{{ meta.url }}{{ shareImage.url }}" />
+<meta property="og:image:alt" content="{{ shareImage.alt }}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:description" content="{{ metaDescription }}" />
@@ -74,7 +60,8 @@
 <meta property="og:locale" content="{{ meta.locale }}" />
 <meta property="article:author" content="{{ author.name or meta.author.name }}" />
 
-<!-- Twitter specific head data was removed in v2 -->
+<!-- X (Twitter) shows a large picture with this. It reads the rest from the Open Graph tags above. -->
+<meta name="twitter:card" content="summary_large_image" />
 
 <!-- RSS Autodiscovery. Loops over meta.blog.feedLinks -->
 {% for feedLink in meta.blog.feedLinks %}

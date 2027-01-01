@@ -115,52 +115,40 @@ Copy the text as it is. Edit posts later, one at a time.
 -   [x] Sample contact details in `beta/src/_data/personal.yaml`
 -   [ ] The contact text no longer mentions a form. Restore the original
         wording when the form exists.
--   [ ] Replace the default share image. Pages other than posts still use the
-        template's own picture.
--   [ ] Post share images are made once, by hand, and saved in
-        `beta/src/assets/og-images/`. Remake them when a title changes. They
-        use a fallback font, and the long SSH title is a tight fit.
+-   [x] Share images. Each post uses its own photo, cropped to 1200x630 at
+        build time. Other pages use the home photo. The template's title-card
+        generator and its picture are no longer used.
 
 ## Requirements from the audit not yet covered
 
 Checked against M01 to M26 in the [full requirements](migration-audit.md) on
 2027-01-01.
 
--   [ ] **Old service worker (M23, must).** The current site installs one.
-        Returning visitors could keep seeing the old site after launch. Plan
-        and test its removal on the main domain.
+-   [ ] **Old service worker (M23, must).** A cleanup worker is in place at
+        `beta/src/assets/sw.js`, served as `/sw.js`. It clears the old site's
+        saved pages, removes itself and reloads open tabs. Still to do: test it
+        at launch against a browser that has the old site installed. The owner
+        wants no offline support beyond this.
 -   [ ] **Old sitemap address.** Keep or redirect
         `/sitemap/sitemap-index.xml`. The new one is `/sitemap.xml`.
--   [ ] **Structured data author (M15).** The Typography post names Anup Dhakal
-        as author. It was written by Matej Latin. The credit in the text is
-        kept.
+-   [x] **Structured data author (M15).** The Typography post now names Matej
+        Latin, in structured data, share tags and both feeds.
 -   [ ] **Sitemap contents (M17).** It lists tag pages. Decide if they belong.
--   [ ] **Twitter card tags (M14, must).** Missing.
--   [ ] **Captions and full-size image links (M08).** The audit says keep.
--   [ ] **Title search (M13).** The audit says keep. This plan says skip for
-        now. Decide.
--   [ ] **Fonts (M11).** The audit says keep Signika and Faustina at first. The
-        stock-first decision overrides that until the design phase.
+-   [x] **Twitter card tags (M14, must).** The large-picture card tag is back.
+        X reads the title, description and picture from the Open Graph tags.
+-   [x] **Captions and full-size image links (M08).** Restored.
+-   [x] **Title search (M13).** Decided: skip for now. There are 3 posts.
+-   [x] **Fonts (M11).** Signika and Faustina are back, self-hosted.
 -   [ ] **Human check for the contact form (M21).** The audit suggests
         Cloudflare Turnstile.
--   [ ] **Analytics (M26).** The live site has Google Analytics and a
-        Cloudflare beacon. Choose what to keep.
+-   [ ] **Analytics (M26).** Decided: Cloudflare Web Analytics, switched on
+        with the deployment. Google Analytics is dropped.
 -   [ ] **Speed gates.** The proposed limits still need agreement.
 
-## Optional: decide later
+## Feature decisions
 
-The full list of gaps and extras is in the
-[feature comparison](feature-comparison.md). It replaces the short table below
-as the list to go through, one item at a time.
-
-| Feature                          | Current site | Suggestion                         |
-| -------------------------------- | ------------ | ---------------------------------- |
-| Search                           | Yes          | Skip for now. There are 3 posts.   |
-| Description under the post title | Yes          | Stock design leaves it out         |
-| Previous/next post links         | Yes          | Easy to add                        |
-| Browser editor at `/admin`       | Yes          | Only if still used                 |
-| Google Analytics                 | Yes          | Only if still looked at            |
-| Image captions, click to enlarge | Yes          | Keep, mainly for the screenshots   |
+All gaps were gone through with the owner on 2027-01-01. The decisions and what
+was built are in the [feature comparison](feature-comparison.md).
 
 ## Phase 2: design
 
