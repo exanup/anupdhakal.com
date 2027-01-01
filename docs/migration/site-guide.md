@@ -189,6 +189,28 @@ In the Cloudflare dashboard (Workers & Pages, import the repository):
 -   Leave `ALLOW_INDEXING` unset on the test site. At launch: set it to
     `true`, set `URL` to `https://anupdhakal.com`, change `routes` to the
     live addresses, and change the production branch to `main`.
+
+### Undo at launch
+
+These were set only to get the test site running. Change each one when the
+site moves to `anupdhakal.com`:
+
+-   [ ] Production branch: `worktree-migration-benchmark` back to `main`.
+-   [ ] `URL`: to `https://anupdhakal.com`.
+-   [ ] `ALLOW_INDEXING`: add it, set to `true`.
+-   [ ] `routes` in `beta/wrangler.jsonc`: to `anupdhakal.com` and
+        `www.anupdhakal.com`. Remove the `beta.anupdhakal.com` address and its
+        DNS record, or keep it as a test address that stays blocked from
+        search.
+-   [ ] `NODE_VERSION` = `24`: added because Cloudflare read the old Gatsby
+        site's `.node-version` (16.17.0) at the top of the repository.
+        Remove the variable once that old file is gone or says 24.
+-   [ ] Path (`beta`): change it if the site folder is renamed or moved to
+        the top of the repository.
+-   [ ] Worker name `anupdhakal-com`: fine to keep.
+
+### Notes
+
 -   `/about` redirects to `/about/` with a temporary code (307).
 -   Do not switch on Workers Cache: it makes static requests billable.
 -   Known rough edges in late 2026: a deploy can report success while old
