@@ -1,5 +1,9 @@
 # Website migration preservation audit
 
+> The benchmark notes, raw evidence and test scripts this page refers to were
+> removed on 2027-01-01. They remain in git history at commit `745e1fe`, under
+> `docs/migration/`.
+
 **Audit date:** 2026-10-04, Asia/Kathmandu. **Status:** Findings delivered;
 account-only contact verification remains open.
 
@@ -24,7 +28,7 @@ address-like strings without JavaScript, including both Git clone examples. The
 Typography article explicitly credits Matej Latin. A blanket author template
 would misattribute it. See sections 5–6 and checks M05, M10 and M15.
 
-[Review evidence](audit-evidence/critical-review.json) reconciles the saved
+Review evidence reconciles the saved
 browser traces, local output inventory, live headings, image links and fresh
 read-only GETs. I rechecked pinned package code against Yarn tarball hashes. The
 original temporary build directory had expired. Build and browser numbers below
@@ -87,24 +91,24 @@ and generated legacy application output stay outside the repository.
 
 | Evidence                                                                                                                                                     | Establishes                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [dependency-inventory.json](audit-evidence/dependency-inventory.json)                                                                                        | Declared dependencies, resolved lock entries, source hashes                           |
-| [configured-plugins.json](audit-evidence/configured-plugins.json)                                                                                            | Order/nesting/options; function-valued resolvers require source inspection            |
-| [upstream-packages.json](audit-evidence/upstream-packages.json)                                                                                              | Exact-version upstream packages inspected                                             |
-| [build-observations.json](audit-evidence/build-observations.json), [cold log](audit-evidence/build-log.txt), [cached log](audit-evidence/warm-build-log.txt) | Build/output counts and cache behavior                                                |
-| [source-image-inventory.json](audit-evidence/source-image-inventory.json)                                                                                    | All 11 source images, dimensions and disk sizes                                       |
-| [http-observations.json](audit-evidence/http-observations.json)                                                                                              | Initial route statuses, identity-encoded body sizes and headers                       |
-| [asset-and-redirect-observations.json](audit-evidence/asset-and-redirect-observations.json)                                                                  | Redirects, compressed bodies, fonts, cache policies, unresolved beta host             |
-| [live-dom-summary.json](audit-evidence/live-dom-summary.json)                                                                                                | Initial metadata, image markup, headings, IDs, forms and scripts                      |
-| [local-live-comparison.json](audit-evidence/local-live-comparison.json)                                                                                      | Repository/output correspondence and node-ID differences                              |
-| [content-and-url-baseline.json](audit-evidence/content-and-url-baseline.json)                                                                                | Six source hashes/frontmatter; generated main text, headings, IDs and links           |
-| [browser-observations.json](audit-evidence/browser-observations.json), [performance-summary.json](audit-evidence/performance-summary.json)                   | 21 browser observations, network traces, image selection and lab metrics              |
-| [additional-browser-checks.json](audit-evidence/additional-browser-checks.json)                                                                              | Local hydration errors; live search, navigation, theme persistence and scrolled image |
-| [body-image-selections.json](audit-evidence/body-image-selections.json)                                                                                      | Eight fresh-context Markdown/FULL_WIDTH selections across 390/1440 and DPR 1/2        |
-| [sitemap-0.xml](audit-evidence/sitemap-0.xml), [page-data-index.json](audit-evidence/page-data-index.json)                                                   | Live machine-readable outputs                                                         |
+| dependency-inventory.json                                                                                        | Declared dependencies, resolved lock entries, source hashes                           |
+| configured-plugins.json                                                                                            | Order/nesting/options; function-valued resolvers require source inspection            |
+| upstream-packages.json                                                                                              | Exact-version upstream packages inspected                                             |
+| build-observations.json, cold log, cached log | Build/output counts and cache behavior                                                |
+| source-image-inventory.json                                                                                    | All 11 source images, dimensions and disk sizes                                       |
+| http-observations.json                                                                                              | Initial route statuses, identity-encoded body sizes and headers                       |
+| asset-and-redirect-observations.json                                                                  | Redirects, compressed bodies, fonts, cache policies, unresolved beta host             |
+| live-dom-summary.json                                                                                                | Initial metadata, image markup, headings, IDs, forms and scripts                      |
+| local-live-comparison.json                                                                                      | Repository/output correspondence and node-ID differences                              |
+| content-and-url-baseline.json                                                                                | Six source hashes/frontmatter; generated main text, headings, IDs and links           |
+| browser-observations.json, performance-summary.json                   | 21 browser observations, network traces, image selection and lab metrics              |
+| additional-browser-checks.json                                                                              | Local hydration errors; live search, navigation, theme persistence and scrolled image |
+| body-image-selections.json                                                                                      | Eight fresh-context Markdown/FULL_WIDTH selections across 390/1440 and DPR 1/2        |
+| sitemap-0.xml, page-data-index.json                                                   | Live machine-readable outputs                                                         |
 
 Temporary `rawFile` paths record collection locations, not permanent
 dependencies. Reproduction instructions:
-[audit-tools/README.md](audit-tools/README.md). Labels apply to individual
+audit-tools/README.md. Labels apply to individual
 claims, not entire components; configured settings alone do not prove live
 optimization benefits.
 
@@ -599,11 +603,11 @@ explicitly required.
 
 ### Lab baseline and measurement limits
 
-[Optimized browser follow-up](optimized-comparison.md) covers both starters
+Optimized browser follow-up covers both starters
 after tuning, alongside a fresh Gatsby baseline. The original findings below
 remain for comparison.
 
-[Matched local Chrome comparison](browser-comparison.md) tests Gatsby and both
+Matched local Chrome comparison tests Gatsby and both
 starters under identical network profiles. The historical live figures below use
 a separate environment.
 
@@ -624,7 +628,7 @@ submissions.
 Navigation TTFB measures responseStart minus startTime. The older
 `performance-summary.json` field `TTFBms` subtracts requestStart instead,
 omitting earlier navigation work. Those request-phase medians were 280 and
-274ms. Use [recalculated timings](audit-evidence/critical-review.json) for
+274ms. Use recalculated timings for
 navigation comparisons. Keep the raw runs and distinguish these intervals.
 
 | First DPR-1 run, encoded bytes | Document | Fonts  | Images | Scripts | XHR   | Other | Total   |
@@ -945,7 +949,7 @@ variance above the observed medians while keeping layout changes small.
 
 ### Architecture defaults and Astro assessment
 
-The [starter comparison](starter-comparison.md) now recommends a trimmed
+The starter comparison now recommends a trimmed
 Eleventy Excellent. The owner selected it on 2027-01-01. Astro Cactus is the strongest
 alternative. Astro’s default static output, static Markdown routes, unhydrated
 components, and build-time local image/Picture support fit M02/M07/M12. Static
@@ -1020,7 +1024,7 @@ replacement exists.
         fixture. Verify sitemap, cards, search, neighbors and redirects.
 -   [ ] Compare all 41 fragments, 37 article TOC targets, five full-size links,
         seven social image URLs and the Typography source credit against
-        [review evidence](audit-evidence/critical-review.json).
+        review evidence.
 -   [ ] Check mobile card crops, readable dark captions, keyboard focus and
         no-JS navigation around each CSS breakpoint.
 

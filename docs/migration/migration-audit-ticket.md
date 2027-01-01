@@ -1,5 +1,9 @@
 # Website migration preservation audit
 
+> The benchmark notes, raw evidence and test scripts this page refers to were
+> removed on 2027-01-01. They remain in git history at commit `745e1fe`, under
+> `docs/migration/`.
+
 -   **Status:** Findings delivered; contact account verification open
 -   **Priority:** High
 -   **Type:** Investigation and migration requirements
@@ -10,7 +14,7 @@
 -   **Final host:** anupdhakal.com
 -   **Findings artifact:** `docs/migration/migration-audit.md`
 -   **Framework decision:** Eleventy Excellent, stock template first. Decided
-    2027-01-01 after the [starter audit](starter-comparison.md).
+    2027-01-01 after the starter audit.
 -   **Implementation:** Started 2027-01-01. Tracked in the
     [stock template plan](stock-excellent-plan.md), not in this ticket.
 -   **Rendering decision:** SSG is mandatory for the replacement website.
@@ -380,7 +384,7 @@ is in `audit-tools/README.md`.
 
 ### Critical review outcome
 
-[Review evidence](audit-evidence/critical-review.json) supplements the original
+Review evidence supplements the original
 captures. The report now separates navigation and request timing, corrects the
 viewport transfer breakdown and distinguishes browser records from downloads.
 Fresh GETs confirmed 37 article TOC links and five processed full-size image
@@ -393,14 +397,14 @@ Implementation checks remain in the report.
 
 -   [x] Inspect Nano, Cactus and Excellent against M01–M26. Build all three with
         legacy article bodies and About. Preserve
-        [generated HTML evidence](audit-evidence/starter-comparison.json).
+        generated HTML evidence.
 
--   [x] Run a [local browser comparison](browser-comparison.md) against the
+-   [x] Run a local browser comparison against the
         current Gatsby revision using existing content. Keep production
         acceptance separate.
 
 -   [x] Optimize both temporary builds and
-        [rerun matched Chrome measurements](optimized-comparison.md).
+        rerun matched Chrome measurements.
         Excellent’s narrow LEMP shift fell to zero in the fixture. Verify again
         with final typography.
 

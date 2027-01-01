@@ -3,9 +3,9 @@
 **Decision (2027-01-01):** move the site to the stock Eleventy Excellent
 template first. No design changes and no performance work until that is done.
 
-Background: [starter comparison](starter-comparison.md),
-[speed tests](optimized-comparison.md),
-[full requirements](migration-audit.md).
+Background: [full requirements](migration-audit.md). The starter comparison
+and speed test notes were removed on 2027-01-01. They are in git history at
+commit `745e1fe`.
 
 ## Web address and links
 
@@ -156,13 +156,18 @@ Start only after phase 1 is finished.
 
 -   [ ] Live with the stock look, then list what to change.
 -   [ ] Decide on the plainer theme buttons and system font from the
-        [click fix](optimized-comparison.md#interaction-fix-for-excellent).
+        click fix.
 
 ## Phase 3: performance
 
 -   [ ] Correct image sizes and add smaller versions.
 -   [ ] Load only the fonts the pages use.
--   [ ] Apply the theme click fix, if the look was approved.
+-   [ ] Apply the theme click fix, if the look is approved. In tests it cut
+        click-to-paint on the theme buttons from 56 ms to about 20 ms, level
+        with Astro Cactus, at no clear cost to load time. It is three changes:
+        use the system font for display text, replace the layered theme
+        buttons with plain ones, and drop the `is-land` wrapper and script
+        around the theme control.
 -   [ ] Repeat the speed tests against the current site.
 
 ## Already in the template
