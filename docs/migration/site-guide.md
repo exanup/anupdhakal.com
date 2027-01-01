@@ -160,28 +160,40 @@ asked for by the owner on 2027-01-01:
 
 ## Deployment
 
-Host: Cloudflare Pages, connected to the GitHub repository, so every push
-deploys. The domain's DNS is on Cloudflare. Settings, checked against
-Cloudflare's docs on 2027-01-01:
+Host: Cloudflare Workers, serving the built `dist` folder as static files.
+The GitHub repository is connected, so every push to the production branch
+deploys. The domain's DNS is on Cloudflare.
 
-| Setting                | Value                                          |
-| ---------------------- | ---------------------------------------------- |
-| Production branch      | `worktree-migration-benchmark` (test site)     |
-| Framework preset       | None                                           |
-| Build command          | `npm run build`                                |
-| Build output directory | `dist`                                         |
-| Root directory         | `beta`                                         |
-| `URL`                  | `https://beta.anupdhakal.com`                  |
-| `NODE_VERSION`         | `24`                                           |
-| `PUPPETEER_SKIP_DOWNLOAD` | `true` (the build does not need Chrome)     |
+Why Workers and not Pages: Cloudflare's docs tell new static sites to start
+on Workers, and Pages no longer gets new features. Pages is not deprecated.
+Checked against the docs, and by serving the real build with Cloudflare's
+local runtime, on 2027-01-01.
 
--   Leave `ALLOW_INDEXING` unset on the test site. Set it to `true` only on
-    the live site, with `URL` set to `https://anupdhakal.com`.
--   Custom domain: add it in the project's Custom domains tab.
--   Analytics: the project's Metrics tab, Enable under Web Analytics. It
-    starts with the next deployment.
--   Cloudflare now points new static sites to Workers. Pages still takes
-    new projects. Moving later has a migration guide.
+In the repository, `beta/wrangler.jsonc` holds: the folder to serve, the 404
+page rule, the site's address (`routes`), and two switches that turn off the
+default `workers.dev` address and preview links.
+
+In the Cloudflare dashboard (Workers & Pages, import the repository):
+
+| Setting            | Value                                      |
+| ------------------ | ------------------------------------------ |
+| Root directory     | `beta`                                     |
+| Build command      | `npm run build`                            |
+| Deploy command     | `npx wrangler deploy`                      |
+| Production branch  | `worktree-migration-benchmark` (test site) |
+| Preview builds     | Off                                        |
+| `URL`              | `https://beta.anupdhakal.com`              |
+| `PUPPETEER_SKIP_DOWNLOAD` | `true` (the build needs no Chrome)  |
+
+-   Set the two variables as build variables. Node comes from `beta/.nvmrc`.
+-   Leave `ALLOW_INDEXING` unset on the test site. At launch: set it to
+    `true`, set `URL` to `https://anupdhakal.com`, change `routes` to the
+    live addresses, and change the production branch to `main`.
+-   `/about` redirects to `/about/` with a temporary code (307).
+-   Do not switch on Workers Cache: it makes static requests billable.
+-   Known rough edges in late 2026: a deploy can report success while old
+    files are still served, so check a changed page after deploying.
+-   Analytics: Cloudflare Web Analytics, still to set up.
 
 ## Changes from the stock template
 

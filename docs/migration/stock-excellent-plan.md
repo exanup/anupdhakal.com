@@ -43,8 +43,10 @@ Neither blocks moving the content. The
 [migration ticket](migration-audit-ticket.md) rules out depending on Netlify
 and prefers Cloudflare where a provider must be chosen.
 
--   [x] **Host.** Cloudflare Pages, decided 2027-01-01. Deployment waits until
-        the site is fully moved and tested locally.
+-   [x] **Host.** Cloudflare, decided 2027-01-01. First planned as Pages,
+        then changed the same day to Workers with static files, which is
+        what Cloudflare recommends for new sites. See the
+        [site guide](site-guide.md#deployment).
 -   [ ] **Contact form backend.** Today Netlify handles the form. The ticket
         requires a separate service that checks the sender is human before it
         accepts a message. Service and delivery destination are not chosen.

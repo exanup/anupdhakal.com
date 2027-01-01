@@ -66,7 +66,8 @@
     "sharp": "^0.35.6",
     "sharp-ico": "^0.1.5",
     "slugify": "^1.6.9",
-    "svgo": "^4.1.0"
+    "svgo": "^4.1.0",
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "puppeteer@25.19.0": true,
