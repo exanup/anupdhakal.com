@@ -75,7 +75,7 @@ async function main() {
                         })),
                     })
                     fs.writeFileSync(
-                        'beta/audit-evidence/body-image-selections.json',
+                        'docs/migration/audit-evidence/body-image-selections.json',
                         JSON.stringify(result, null, 2) + '\n',
                     )
                     await context.close()

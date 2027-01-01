@@ -15,7 +15,7 @@ AUDIT_PLAYWRIGHT=/absolute/path/to/node_modules/playwright \
 AUDIT_CHROME=/absolute/path/to/chrome \
 AUDIT_ORIGIN=https://anupdhakal.com \
 AUDIT_OUTPUT=/absolute/path/to/browser-observations.json \
-node beta/audit-tools/browser-audit.cjs
+node docs/migration/audit-tools/browser-audit.cjs
 ```
 
 The script runs three cold homepage contexts at each of 390 and 1440 CSS pixels,
@@ -38,7 +38,7 @@ storage and scrolled image loading. It always targets the existing live site;
 review the script before adapting it to another origin. It waits three seconds
 after load before interacting. Hydration readiness is unchecked.
 `AUDIT_PLAYWRIGHT` and `AUDIT_CHROME` override its tool locations. Its output is
-`beta/audit-evidence/additional-browser-checks.json`.
+`docs/migration/audit-evidence/additional-browser-checks.json`.
 
 On this macOS sandbox, launching Chrome required permitted execution. The same
 checks then completed successfully. Do not interpret a sandbox process startup
@@ -48,7 +48,7 @@ error as a website failure.
 FULL_WIDTH featured image at both widths/DPRs in eight fresh contexts. It
 scrolls the image into view and attempts decoding, recording currentSrc,
 displayed width and source sets. It accepts AUDIT_PLAYWRIGHT, AUDIT_CHROME and
-AUDIT_ORIGIN; writes `beta/audit-evidence/body-image-selections.json`; never
+AUDIT_ORIGIN; writes `docs/migration/audit-evidence/body-image-selections.json`; never
 submits forms. This is a separate selection check, not additional homepage
 performance samples.
 
@@ -65,9 +65,9 @@ From the repository root, with tool paths exported and the local build served,
 isolate reruns as follows.
 
 ```sh
-tools_dir="$PWD/beta/audit-tools"
+tools_dir="$PWD/docs/migration/audit-tools"
 run_dir="$(mktemp -d)" || exit 1
-mkdir -p "$run_dir/beta/audit-evidence"
+mkdir -p "$run_dir/docs/migration/audit-evidence"
 (
     cd "$run_dir" || exit 1
     AUDIT_OUTPUT="$run_dir/browser-observations.json" node "$tools_dir/browser-audit.cjs"

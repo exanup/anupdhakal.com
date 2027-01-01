@@ -128,7 +128,7 @@ async function main() {
         await mobile.close()
     } finally {
         fs.writeFileSync(
-            'beta/audit-evidence/additional-browser-checks.json',
+            'docs/migration/audit-evidence/additional-browser-checks.json',
             JSON.stringify(result, null, 2) + '\n',
         )
         await browser.close()

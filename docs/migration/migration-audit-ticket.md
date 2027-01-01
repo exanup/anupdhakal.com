@@ -8,7 +8,7 @@
 -   **New website directory:** `beta/`
 -   **Test host:** beta.anupdhakal.com
 -   **Final host:** anupdhakal.com
--   **Findings artifact:** `beta/migration-audit.md`
+-   **Findings artifact:** `docs/migration/migration-audit.md`
 -   **Framework decision:** Open. [Starter audit](starter-comparison.md)
     recommends Eleventy Excellent.
 -   **Rendering decision:** SSG is mandatory for the replacement website.
@@ -30,7 +30,8 @@ ranking after migration.
 ## Repository layout and launch sequence
 
 The existing website stays in its current repository locations. The replacement
-website will live inside `beta/`, alongside this ticket and the audit findings.
+website will live inside `beta/`. This ticket and the audit findings started
+there and moved to `docs/migration/` on 2027-01-01.
 Its application source, content and assets, dependency manifests, and build
 configuration must be contained there so development does not require
 restructuring the existing application.
@@ -349,7 +350,7 @@ rather than prescribing the current plugin stack.
 
 ### 8. Useful, maintained findings artifact
 
--   [x] Keep `beta/migration-audit.md` current during the investigation,
+-   [x] Keep `docs/migration/migration-audit.md` current during the investigation,
         including coverage, evidence, discoveries, and unresolved questions.
 -   [x] Include the setup and plugin inventory, build flow, image example,
         resource loading findings, semantic and search findings, contact

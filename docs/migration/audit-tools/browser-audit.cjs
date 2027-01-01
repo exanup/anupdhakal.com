@@ -6,7 +6,7 @@ const { chromium } = require(process.env.AUDIT_PLAYWRIGHT ||
 
 const origin = process.env.AUDIT_ORIGIN || 'https://anupdhakal.com'
 const output = path.resolve(
-    process.env.AUDIT_OUTPUT || 'beta/audit-evidence/browser-observations.json',
+    process.env.AUDIT_OUTPUT || 'docs/migration/audit-evidence/browser-observations.json',
 )
 
 async function observe(context, route, label) {

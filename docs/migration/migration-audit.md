@@ -35,7 +35,8 @@ session calendar, so they are recorded verbatim only as server metadata.
 
 This is an audit and migration requirements artifact. No replacement
 application, replacement framework installation, domain configuration, contact
-submission, or deployment was performed. Changes are confined to `beta/`; legacy
+submission, or deployment was performed. Changes were confined to `beta/`,
+where these notes first lived; legacy
 source, manifests and lockfile remain unchanged.
 
 Evidence labels:
@@ -79,7 +80,7 @@ remote build inputs are not fully deterministic.
 
 ### Evidence files
 
-Retained evidence is in `beta/audit-evidence/`. Dependencies, runtimes, caches
+Retained evidence is in `docs/migration/audit-evidence/`. Dependencies, runtimes, caches
 and generated legacy application output stay outside the repository.
 
 | Evidence                                                                                                                                                     | Establishes                                                                           |
