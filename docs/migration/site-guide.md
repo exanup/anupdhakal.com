@@ -178,14 +178,18 @@ In the Cloudflare dashboard (Workers & Pages, import the repository):
 | Setting            | Value                                      |
 | ------------------ | ------------------------------------------ |
 | Root directory     | `beta`                                     |
-| Build command      | `npm run build`                            |
+| Build command      | `npm ci && npm run build`                  |
 | Deploy command     | `npx wrangler deploy`                      |
 | Production branch  | `worktree-migration-benchmark` (test site) |
 | Preview builds     | Off                                        |
 | `URL`              | `https://beta.anupdhakal.com`              |
 | `PUPPETEER_SKIP_DOWNLOAD` | `true` (the build needs no Chrome)  |
+| `NODE_VERSION`     | `24`                                       |
+| `SKIP_DEPENDENCY_INSTALL` | `true`                              |
 
--   Set the two variables as build variables. Node comes from `beta/.nvmrc`.
+-   Set the variables as build variables.
+-   `packageManager` in `beta/package.json` pins the npm version, so
+    Cloudflare installs with the same npm as the lock file was written with.
 -   Leave `ALLOW_INDEXING` unset on the test site. At launch: set it to
     `true`, set `URL` to `https://anupdhakal.com`, change `routes` to the
     live addresses, and change the production branch to `main`.
@@ -205,6 +209,10 @@ site moves to `anupdhakal.com`:
 -   [ ] `NODE_VERSION` = `24`: added because Cloudflare read the old Gatsby
         site's `.node-version` (16.17.0) at the top of the repository.
         Remove the variable once that old file is gone or says 24.
+-   [ ] `SKIP_DEPENDENCY_INSTALL` and the `npm ci &&` in the build command:
+        added because Cloudflare saw the old site's `yarn.lock` at the top
+        of the repository and tried yarn. Remove both once that file is
+        gone.
 -   [ ] Path (`beta`): change it if the site folder is renamed or moved to
         the top of the repository.
 -   [ ] Worker name `anupdhakal-com`: fine to keep.

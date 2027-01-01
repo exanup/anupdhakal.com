@@ -6,6 +6,7 @@
   "author": "Anup Dhakal",
   "license": "ISC",
   "type": "module",
+  "packageManager": "npm@11.21.3",
   "engines": {
     "node": ">=24.x.x"
   },
