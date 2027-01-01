@@ -139,12 +139,18 @@ Sage, blush and butter. The owner picked them from screenshots on 2027-01-01.
 -   Sage does not pass as text on grey card backgrounds, so hover text there
     uses the normal text colour. Coloured buttons get darker on hover.
 
-## Heading sizes
+## Text sizes
 
-Headings are one step smaller than the template's, which are made for a
-landing page: titles use step 5, section headings step 3, sub-headings step 1
-(`src/assets/css/global/base/global-styles.css`). On a wide screen that is
-86px, 55px and 35px.
+All text grows with the screen width. Two changes from the template, both
+asked for by the owner on 2027-01-01:
+
+-   On wide screens the limit is lower: body text tops out at 22px, not 28px.
+    Phone sizes are the template's. The scale is in
+    `src/_data/designTokens/textSizes.json`.
+-   Headings are one step smaller on that scale: titles use step 5, section
+    headings step 3, sub-headings step 1
+    (`src/assets/css/global/base/global-styles.css`). On a wide screen that
+    is 55px, 38px and 26px.
 
 ## Changes from the stock template
 
