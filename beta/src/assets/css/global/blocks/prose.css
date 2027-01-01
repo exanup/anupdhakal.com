@@ -108,6 +108,18 @@
   max-inline-size: 16rem;
 }
 
+/* on a phone it fills the column and scales with the screen */
+@media (max-width: 30rem) {
+  .prose figure.portrait {
+    max-inline-size: none;
+  }
+
+  .prose figure.portrait > a,
+  .prose figure.portrait img {
+    inline-size: 100%;
+  }
+}
+
 .prose figure.portrait > a {
   margin-inline: 0;
 }

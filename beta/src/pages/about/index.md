@@ -14,7 +14,7 @@ My proficiency lies not just with high-level frameworks and libraries but also
 in core programming and problem-solving. So, you can have peace of mind while I
 am working on turning your ideas into reality.
 
-![Picture of Anup](anupdhakal.jpg){sizes="16rem" eleventy:widths="256,512,768"}
+![Picture of Anup](anupdhakal.jpg){sizes="(max-width: 30rem) 88vw, 16rem" eleventy:widths="256,512,768,1080"}
 {.portrait}
 
 ## Why you should choose me
