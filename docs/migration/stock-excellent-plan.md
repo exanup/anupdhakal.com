@@ -14,14 +14,19 @@ The test site goes on `beta.anupdhakal.com`, then the same site moves to
 `beta/` is only a folder name, not part of any web address. It holds just the
 new website. These notes live in `docs/migration/`.
 
-Stock template links start from the top of the site, like `/about/`. From
-reading the source, they work on both addresses without changes. They would
-break at `anupdhakal.com/beta`. A real build has not confirmed this yet.
+Stock template links start from the top of the site, like `/about/`. In
+a real build, all 573 links between pages and files work on both addresses
+without changes. They would break at `anupdhakal.com/beta`. The only full
+addresses are in places that need them, such as canonical tags and feeds. Those
+come from one site address setting.
 
--   [ ] Write links between pages without a domain or `/beta`.
--   [ ] Build the site and check every link.
--   [ ] Copy the contents of `beta/` to another folder, build there and check
-        again.
+One stock link was wrong and is fixed: `humans.txt` only worked from the home
+page.
+
+-   [x] Write links between pages without a domain or `/beta`.
+-   [x] Build the site and check every link.
+-   [x] Copy the contents of `beta/` to another folder, build there and check
+        again. Same output.
 -   [ ] Test addresses with and without the ending slash on the chosen host.
         Live addresses have none, like `/about`. The template builds `/about/`.
 -   [ ] Set up `beta.anupdhakal.com`. It did not exist at the October audit.
@@ -55,7 +60,8 @@ The one exception is the line break setting below.
 -   [ ] Check the repo's commit hook in the main checkout. It formats every
         changed file and may fail on, or reformat, the template's files.
 -   [ ] Keep its license notices.
--   [ ] Set site name, author, links and site address.
+-   [x] Set site name, author and links.
+-   [ ] Set the site address. Builds use `http://localhost:8080` until then.
 -   [ ] Block search engines on the beta site. The template allows them by
         default.
 
@@ -63,17 +69,18 @@ The one exception is the line break setting below.
 
 Copy the text as it is. Edit posts later, one at a time.
 
--   [ ] Home
--   [ ] About
--   [ ] Contact text
--   [ ] Humane Typography post. Keep the credit to Matej Latin.
--   [ ] LEMP post
--   [ ] SSH post
--   [ ] Images used by those pages
+-   [x] Home
+-   [x] About
+-   [x] Contact text
+-   [x] Humane Typography post. Keep the credit to Matej Latin.
+-   [x] LEMP post
+-   [x] SSH post
+-   [x] Images used by those pages
 
 ### Needed before launch
 
--   [ ] **Same web addresses.** The template puts posts under `/blog/`. Keep:
+-   [x] **Same web addresses.** All seven are built. The ending slash check
+        on the host is still open.
     -   `/`
     -   `/about`
     -   `/contact`
@@ -81,24 +88,33 @@ Copy the text as it is. Edit posts later, one at a time.
     -   `/humane-typography-in-the-digital-age`
     -   `/a-relatively-secure-lemp-server-stack-setup-in-ubuntu-18-04-lts-php-my-admin`
     -   `/switchable-ssh-profiles-for-git-and-github-signing-commits-with-appropriate-keys`
--   [ ] **Same heading links.** One of 41 changed in our test:
-        `specificationstarget` became `specifications/target`.
+-   [x] **Same heading links.** All 41 match. `specificationstarget` is pinned
+        in the LEMP post.
 -   [ ] **Contact form.** The template has none. Build the form page and
         `/thanks` page. Do not copy the Netlify form handling. Connect the
         backend chosen above. The page must stay usable if that service is
         down.
 -   [ ] **Table of contents** for the long posts.
--   [ ] **Code blocks.** Check every one in the LEMP and SSH posts. The template
-        turns off code made by indenting alone.
+-   [ ] **Code blocks.** Counts match: 36 in LEMP, 14 in SSH. Still compare
+        them line by line. The template turns off code made by indenting alone.
 
 ### Remove
 
--   [ ] Demo posts and their tags
--   [ ] Docs, Built with, Get started, Sustainability and Style guide pages
--   [ ] Demo text on the blog page
--   [ ] Easter egg and unused demo scripts
--   [ ] Replace or remove the sample About, Imprint, Privacy and Accessibility
+-   [x] Demo posts and their tags
+-   [x] Docs, Built with, Get started, Sustainability and Style guide pages
+-   [x] Demo text on the blog page
+-   [ ] Easter egg and unused demo scripts. The easter egg is switched off.
+        The files are still there.
+-   [x] Replace or remove the sample About, Imprint, Privacy and Accessibility
         pages. Do not publish their sample text.
+-   [ ] Replace the sample contact details in `beta/src/_data/personal.yaml`.
+-   [ ] The contact text no longer mentions a form. Restore the original
+        wording when the form exists.
+-   [ ] Replace the default share image. Pages other than posts still use the
+        template's own picture.
+-   [ ] Post share images are made once, by hand, and saved in
+        `beta/src/assets/og-images/`. Remake them when a title changes. They
+        use a fallback font, and the long SSH title is a tight fit.
 
 ## Optional: decide later
 

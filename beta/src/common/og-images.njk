@@ -3,7 +3,7 @@ fontDisplay: "'Red Hat Display', Ubuntu" # needed created in local development, 
 fontBody: "'Atkinson Hyperlegible', Ubuntu" # needed created in local development, font must be installed on your system.
 background: '#FBBE25'
 text: '#161616'
-siteUrl: 'eleventy-excellent.netlify.app'
+siteUrl: 'anupdhakal.com'
 pagination:
   data: collections.allPosts
   size: 1
@@ -32,6 +32,8 @@ eleventyExcludeFromCollections: true
     {% set verticalStartingPoint = 210 %}
     {% elseif numberOfLines == 5 %}
     {% set verticalStartingPoint = 170 %}
+    {% else %}
+    {% set verticalStartingPoint = 150 %}
   {% endif %}
 
   <rect id="bg" width="100%" height="100%" opacity="1" fill="{{ background }}" />

@@ -1,20 +1,20 @@
 export const url = process.env.URL || 'http://localhost:8080';
 // Extract domain from `url`
 export const domain = new URL(url).hostname;
-export const siteName = 'Eleventy Excellent';
-export const siteDescription = 'Eleventy starter for building modern, resilient websites';
+export const siteName = "Anup Dhakal";
+export const siteDescription =
+  "Personal blog by Anup Dhakal - Kathmandu-based software engineer, who loves working remotely! Currently employed at Penji. Previously at Leapfrog, Microsoft, and Technorio.";
 export const siteType = 'Person'; // schema
 export const locale = 'en_EN';
 export const lang = 'en';
 export const skipContent = 'Skip to content';
 // for the site content author, used in <head> meta and post h-card microformat
 export const author = {
-  name: 'Lene Saile', // i.e. Lene Saile - page / blog author's name. Must be set.
+  name: 'Anup Dhakal', // i.e. Lene Saile - page / blog author's name. Must be set.
   avatar: '/icon-512x512.png', // path to the author's avatar. In this case just using a favicon.
-  fediverse: '@lene@front-end.social', // used for highlighting journalism on the fediverse. Can be Mastodon, Flipboard, Threads, WordPress (with the ActivityPub plugin installed), PeerTube, Pixelfed, etc. https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/
+  fediverse: '', // used for highlighting journalism on the fediverse. Can be Mastodon, Flipboard, Threads, WordPress (with the ActivityPub plugin installed), PeerTube, Pixelfed, etc. https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/
   me: [
     // loop over verified rel=me profiles in the HTML <head>
-    'https://front-end.social/@lene'
   ]
 };
 // for the site developer, used for footer credits and humans.txt info
@@ -33,8 +33,8 @@ export const opengraph_default_alt =
   "Visible content: An Eleventy starter with CUBE CSS, Every Layout, Design Tokens and Tailwind for utility classes. A workflow for building modern and resilient websites, introduced by Andy Bell's project buildexcellentwebsit.es"; // alt text for default meta image
 export const blog = {
   // RSS feed
-  name: 'My Web Development Blog',
-  description: 'Tell the world what you are writing about in your blog. It will show up in feed readers.',
+  name: 'Anup Dhakal',
+  description: "Personal blog by Anup Dhakal - Kathmandu-based software engineer, who loves working remotely! Currently employed at Penji. Previously at Leapfrog, Microsoft, and Technorio.",
   // feed links are looped over in the head. You may add more to the array.
   feedLinks: [
     {
@@ -84,13 +84,7 @@ export const themeSwitch = {
 };
 export const greenweb = {
   // https://carbontxt.org/
-  disclosures: [
-    {
-      docType: 'sustainability-page',
-      url: `${url}/sustainability/`,
-      domain: domain
-    }
-  ],
+  disclosures: [],
   services: [{domain: 'netlify.com', serviceType: 'cdn'}]
 };
 export const robots = {
@@ -106,13 +100,13 @@ export const robots = {
 export const tests = {
   pa11y: {
     // keep customPaths empty if you want to test all pages
-    customPaths: ['/', '/about/', '/blog/', '/styleguide/'],
+    customPaths: ['/', '/about/', '/blog/', '/contact/'],
     globalIgnore: []
   }
 };
 export const viewRepo = {
   // this is for the view/edit on github link. The value in the package.json will be pulled in.
-  allow: true,
+  allow: false,
   infoText: 'View this page on GitHub'
 };
-export const easteregg = true;
+export const easteregg = false;
