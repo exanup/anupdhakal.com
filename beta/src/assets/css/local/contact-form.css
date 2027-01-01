@@ -2,8 +2,19 @@
   max-inline-size: 40rem;
 }
 
+.contact-form {
+  --flow-space: var(--space-m-l);
+}
+
 .contact-form label {
   display: block;
+  /* room between a label and its field */
+  margin-block-end: var(--space-xs);
+}
+
+/* the template adds a line break after each label, which would double the gap */
+.contact-form label::after {
+  content: none;
 }
 
 .contact-form textarea {

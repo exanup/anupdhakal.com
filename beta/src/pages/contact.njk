@@ -18,19 +18,19 @@ layout: page
       <input id="contact-trap" type="text" name="fax_extension" tabindex="-1" autocomplete="off" />
     </p>
     <p>
-      <label for="contact-name">Your name</label>
+      <label for="contact-name">Name</label>
       <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" required />
     </p>
     <p>
-      <label for="contact-email">Your email</label>
+      <label for="contact-email">Email</label>
       <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required />
     </p>
     <p>
-      <label for="contact-subject">You want to talk about</label>
+      <label for="contact-subject">Subject</label>
       <input id="contact-subject" type="text" name="subject" maxlength="150" required />
     </p>
     <p>
-      <label for="contact-message">Your message</label>
+      <label for="contact-message">Message</label>
       <textarea id="contact-message" name="message" rows="7" maxlength="5000" required></textarea>
     </p>
     {# Cloudflare Turnstile: checks the sender is human. It adds a hidden field the backend verifies. #}
