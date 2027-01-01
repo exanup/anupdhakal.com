@@ -52,7 +52,8 @@ export const markdownLib = markdownIt({
   .use(markdownitAbbr)
   .use(md => {
     // A paragraph holding only an image would wrap the figure in a <p>, which is invalid.
-    md.core.ruler.after('inline', 'unwrap_lone_images', state => {
+    // Pushed last, so it runs after markdown-it-attrs has removed a trailing {…} block.
+    md.core.ruler.push('unwrap_lone_images', state => {
       state.tokens.forEach((token, i, all) => {
         const loneImage = token.type === 'inline' && token.children.length === 1 && token.children[0].type === 'image';
         if (loneImage && all[i - 1]?.type === 'paragraph_open') {

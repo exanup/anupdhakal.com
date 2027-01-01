@@ -3,6 +3,16 @@
 {% set showTags = showTags | default(true) %}
 
 <custom-card clickable>
+  {% if item.data.image %}
+    {%
+      imageKeys {
+        "src": item.data.image,
+        "alt": "",
+        "widths": [480, 768, 1280],
+        "sizes": "(min-width: 50rem) 600px, 88vw"
+      }
+    %}
+  {% endif %}
   <{{ headingLevel }} slot="headline" class="text-step-2">
     <a href="{{ item.url | url }}">{{ item.data.title }}</a>
   </{{ headingLevel }}>

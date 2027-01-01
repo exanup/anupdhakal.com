@@ -26,7 +26,15 @@ employed at [Penji](https://www.penjiapp.com/). Previously at
 [Microsoft](https://www.microsoft.com), and [Technorio](https://technorio.com/).
       {% endset %}
       {{ intro | markdownFormat | safe }}
-      <p><a href="/about/">Know more</a></p>
+      <p><a class="button" href="/about/"><span>Know more</span></a></p>
+      <nav class="cluster" aria-label="Find me elsewhere">
+        {% for key, value in personal.platforms %}
+          <a class="no-indicator button" data-button-icon href="{{ value }}" rel="me">
+            <span class="visually-hidden">{{ key | capitalize }}</span>
+            {% svg 'platform/' + key %}
+          </a>
+        {% endfor %}
+      </nav>
     </div>
   </article>
 

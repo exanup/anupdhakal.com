@@ -36,20 +36,25 @@ Decided and done on 2027-01-01.
 
 ### Posts
 
--   [ ] Line numbers on code blocks
--   [ ] External links open in a new tab with `nofollow noopener noreferrer`.
-        Excellent uses the same tab and `noopener`.
--   [ ] Description under the post title
--   [ ] Previous and next post links
+Decided 2027-01-01.
+
+-   [x] Description under the post title, below the date and tags.
+-   [x] Previous and next post links at the end of each post.
+-   Skipped: line numbers on code blocks. The code is mostly short commands.
+-   Skipped: external links in a new tab. Same tab is the accessible default,
+    and Excellent marks external links with an icon.
 
 ### Home and blog pages
 
--   [ ] Photo on each post card
--   [ ] Social icons on home: email, GitHub, Twitter, LinkedIn, Telegram.
-        Excellent has GitHub only, in the footer.
--   [ ] Styled "Know more" button on home
--   [ ] Custom 404 page text
--   [ ] "Got your message" page at `/thanks`
+Decided 2027-01-01.
+
+-   [x] Photo on each post card.
+-   [x] Social icons on home and in the footer: email, GitHub, LinkedIn.
+        Twitter and Telegram dropped. The email address carries a `+blog` tag
+        so messages from the site can be told apart.
+-   [x] Styled "Know more" button on home.
+-   Skipped: custom 404 page text. The stock page is fine.
+-   [ ] "Got your message" page at `/thanks`. Waits for the contact form.
 
 ### Site-wide
 

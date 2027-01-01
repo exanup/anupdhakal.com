@@ -1,4 +1,8 @@
 # Personal details used for public facing pages (legal pages) and footer platform links.
+# Also shown on the home page. Each key needs an icon in src/assets/svg/platform/.
 
 platforms:
+  # The +blog tag shows which messages came from this site.
+  email: 'mailto:anupdhakal2000+blog@gmail.com'
   github: 'https://github.com/exanup/'
+  linkedin: 'https://www.linkedin.com/in/exanup/'

@@ -37,3 +37,37 @@
 .post .meta {
   font-size: var(--size-step-min-1);
 }
+
+/* description under the title */
+.post .lede {
+  font-size: var(--size-step-1);
+  color: var(--color-text-light);
+}
+
+/* previous and next post links */
+.post-nav {
+  --flow-space: var(--space-xl);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-m);
+  padding-block-start: var(--space-m);
+  border-block-start: var(--stroke);
+}
+
+.post-nav a {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3xs);
+}
+
+.post-nav span {
+  font-size: var(--size-step-min-1);
+  color: var(--color-text-light);
+}
+
+@media screen(md) {
+  .post-nav-next {
+    grid-column: 2;
+    text-align: end;
+  }
+}

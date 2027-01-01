@@ -42,7 +42,24 @@ schema: BlogPosting
       {% endif %}
     </p>
 
+    {% if description %}
+      <p class="lede">{{ description }}</p>
+    {% endif %}
+
     {{ content | withToc | safe }}
+
+    {% set olderPost = collections.posts | getPreviousCollectionItem %}
+    {% set newerPost = collections.posts | getNextCollectionItem %}
+    {% if olderPost or newerPost %}
+      <nav class="post-nav" aria-label="More posts">
+        {% if olderPost %}
+          <a href="{{ olderPost.url }}" rel="prev"><span>Previous</span>{{ olderPost.data.title }}</a>
+        {% endif %}
+        {% if newerPost %}
+          <a class="post-nav-next" href="{{ newerPost.url }}" rel="next"><span>Next</span>{{ newerPost.data.title }}</a>
+        {% endif %}
+      </nav>
+    {% endif %}
     {% include 'partials/edit-on.njk' %}
   </div>
 
