@@ -104,20 +104,9 @@
 }
 
 /* A small round photo, such as the one on the About page. Write {.portrait} on the line below the image. */
+/* 22rem is the text column's width on a phone, so the photo fills it there and keeps that size on wider screens */
 .prose figure.portrait {
-  max-inline-size: 16rem;
-}
-
-/* on a phone it fills the column and scales with the screen */
-@media (max-width: 30rem) {
-  .prose figure.portrait {
-    max-inline-size: none;
-  }
-
-  .prose figure.portrait > a,
-  .prose figure.portrait img {
-    inline-size: 100%;
-  }
+  max-inline-size: 22rem;
 }
 
 .prose figure.portrait > a {
