@@ -150,6 +150,11 @@ Checked against M01 to M26 in the [full requirements](migration-audit.md) on
         with the deployment. Google Analytics is dropped.
 -   [ ] **Speed gates.** The proposed limits still need agreement.
 
+## Code review
+
+A full review on 2027-01-01 found 57 issues. None is fixed yet. See the
+[issue list](code-review-issues.md), which also gives the order to fix them.
+
 ## Feature decisions
 
 All gaps were gone through with the owner on 2027-01-01. The decisions and what
