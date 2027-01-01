@@ -113,7 +113,7 @@ export const robots = {
 // The contact form. The site key is public; the matching secret lives in Cloudflare as TURNSTILE_SECRET_KEY.
 // Local and test builds use Cloudflare's test key, which always passes.
 // A live build with no key hides the form and shows the email link only.
-const turnstileLiveKey = '';
+const turnstileLiveKey = '0x4AAAAAAHMy2FYM-015HWQ5';
 const turnstileTestKey = '1x00000000000000000000AA';
 export const contactForm = {
   action: '/api/contact',
