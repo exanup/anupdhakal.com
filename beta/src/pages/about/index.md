@@ -1,55 +1,73 @@
 ---
 title: "About me"
 permalink: /about/index.html
-description: "Software engineer highly proficient with JavaScript • Bachelor's degree in Computer Engineering, Tribhuvan University • 6+ years of professional experience in software services • Been speaking the language of computers since the age of 14"
+description: "Team Lead and software engineer with almost a decade of experience • Hands-on engineering judgment, now applied to AI-directed delivery • B.E. in Computer Engineering • Speaking the language of computers since the age of 14"
 layout: page
 ---
 
-Software engineer highly proficient with JavaScript. Bachelor's degree in
-Computer Engineering, Tribhuvan University. 6+ years of professional experience
-in software services. Been speaking the language of computers since the age
-of 14.
+I am a Team Lead and software engineer with almost a decade of experience. I
+have been speaking the language of computers since the age of 14.
 
-My proficiency lies not just with high-level frameworks and libraries but also
-in core programming and problem-solving. So, you can have peace of mind while I
-am working on turning your ideas into reality.
+I built my foundation the hands-on way: writing software, then making it
+cleaner and faster. Today I direct AI to do most of the typing. I set the
+architecture, write the instructions, and hold the result to the standard of
+code I would write or approve myself.
 
 ![Picture of Anup](anupdhakal.jpg){sizes="(max-width: 25rem) 88vw, 22rem" eleventy:widths="256,512,768,1080"}
 {.portrait}
 
-## Why you should choose me
+## What I bring
 
--   I am a highly experienced engineer with a vast array of skills under my
-    belt.
--   I have a nice blend of soft skills and hard skills.
--   I can talk the talk, but more importantly, I can walk the walk.
--   I take deadlines seriously. I communicate any red flags ASAP.
--   I make informed decisions only after carefully evaluating all the available
-    options.
--   I write high quality, well-engineered and organized code.
--   I self-review and test my work multiple times before I submit it.
+-   **Engineering judgment, applied through AI.** Years of manual
+    implementation give me the standards to direct and judge generated work.
+-   **Thinking across system boundaries.** Frontend, backend, data and
+    integrations: a change has to fit the whole system, not only its own file.
+-   **Technical leadership.** I have led teams and projects, coordinated a
+    company's development team, and mentored engineers across teams.
+-   **Team enablement.** I turn what works for me into guides, conventions and
+    tooling that the rest of the team can use.
+-   **Business-aware decisions.** I weigh client needs, feasibility, cost and
+    maintainability before choosing what to build.
 
-## My specialties include
+## Selected work
 
--   Single Page Application (SPA) development
--   RESTful API design and development (confirming to JSON:API spec if needed)
--   Real-time app development using socket programming
--   Tailored libraries/modules/components development
--   JavaScript mentoring with or without using frameworks (technical + hands-on)
--   Code quality inspection and pull requests review
--   Docker and CI/CD setup
+-   Led the consolidation of more than seven microservices into five,
+    migrating backend routes and the frontend code that used them.
+-   Optimized large data exports, cutting memory use by roughly 30% and
+    runtime from hours to a few tens of minutes.
+-   Built and shipped document-storage and CRM integrations, including
+    two-way sync.
+-   Led AI coding-tool experiments, wrote guides for teammates, and aligned
+    AI-assistant instructions with the team's engineering conventions.
+-   Led local-development improvements: setup, Docker mocks, workflow tooling
+    and API docs.
+-   Took part in a mentoring program for 100+ interns across three batches.
+-   Led a four-person team revamping an EdTech application, and audited and
+    fixed it against OWASP guidelines.
+-   Improved application accessibility against WCAG 2.1 guidelines.
 
-## I am proficient with
+## Where I have worked
 
--   General purpose - JavaScript, TypeScript
--   Frontend - HTML5, CSS3, SASS/SCSS, LESS, JQuery, decent understanding of UX
--   Frameworks - ReactJS, ReduxJS, LitElement, LitHtml, PolymerJS, Custom Web
-    Components
--   Backend - NodeJS, ExpressJS, MySQL/MariaDB, PostgreSQL
--   Tooling - Webpack, Git, Linters, Bash, Github Actions, CI/CD, Docker
--   Hosting - Netlify, Heroku, Vercel, AWS, Github Pages
+-   **Optible**, Team Lead. Aug 2025 to now.
+-   **Freelance**, Software Engineer. Feb 2024 to Jul 2025.
+-   **Penji**, Full-stack Developer. Jun 2021 to Nov 2023.
+-   **Leapfrog Technology**, Trainee to Senior Software Engineer. Jun 2018 to
+    Jun 2021.
+-   **Microsoft**, Sales Engineer. Feb 2017 to Jan 2018.
+-   **Technorio**, Technical Lead. 2016. I co-ran the company and set its
+    technical direction.
 
-## In addition to the skills mentioned above, I have limited experience in
+## What I work with
 
--   Gatsby, PHP (Laravel, Codeigniter), Svelte, VueJS, NextJS
--   NestJS, MongoDB, Elm, Elixir (Phoenix), Rollup, GCS, etc.
+-   Languages - Go, TypeScript, JavaScript, SQL
+-   Frontend - React, Redux, HTML, CSS, Web Components
+-   Backend - Node.js, NestJS, Express, gRPC, Temporal
+-   Data - MySQL, PostgreSQL, MongoDB
+-   Platform - Cloudflare Workers, AWS, Docker, GitHub Actions, CI/CD
+-   AI - directing coding agents through architecture, prompts, rules and
+    memory, then reviewing what they produce
+
+## Education
+
+B.E. in Computer Engineering, Kantipur Engineering College (affiliated with
+Tribhuvan University).
