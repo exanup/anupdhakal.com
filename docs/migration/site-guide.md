@@ -158,6 +158,31 @@ asked for by the owner on 2027-01-01:
     (`src/assets/css/global/base/global-styles.css`). On a wide screen that
     is 55px, 38px and 26px.
 
+## Deployment
+
+Host: Cloudflare Pages, connected to the GitHub repository, so every push
+deploys. The domain's DNS is on Cloudflare. Settings, checked against
+Cloudflare's docs on 2027-01-01:
+
+| Setting                | Value                                          |
+| ---------------------- | ---------------------------------------------- |
+| Production branch      | `worktree-migration-benchmark` (test site)     |
+| Framework preset       | None                                           |
+| Build command          | `npm run build`                                |
+| Build output directory | `dist`                                         |
+| Root directory         | `beta`                                         |
+| `URL`                  | `https://beta.anupdhakal.com`                  |
+| `NODE_VERSION`         | `24`                                           |
+| `PUPPETEER_SKIP_DOWNLOAD` | `true` (the build does not need Chrome)     |
+
+-   Leave `ALLOW_INDEXING` unset on the test site. Set it to `true` only on
+    the live site, with `URL` set to `https://anupdhakal.com`.
+-   Custom domain: add it in the project's Custom domains tab.
+-   Analytics: the project's Metrics tab, Enable under Web Analytics. It
+    starts with the next deployment.
+-   Cloudflare now points new static sites to Workers. Pages still takes
+    new projects. Moving later has a migration guide.
+
 ## Changes from the stock template
 
 ### Removed
