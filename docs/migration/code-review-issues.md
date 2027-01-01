@@ -13,7 +13,7 @@ plain static files, and no dependence on Netlify.
 | Status                            | Count |
 | --------------------------------- | ----- |
 | Fixed                             | 57    |
-| Left for the design phase         | D1, the logo shape only |
+| Left for the design phase         | 0 |
 | Needs the live host               | D2, and a recheck of A7 and A17 |
 | False positive                    | 0     |
 
@@ -90,7 +90,7 @@ we did not clean up.
 
 ## Still open
 
--   **D1:** the logo is still the template's star, now in sage. The colours are done.
+-   **D1:** done. The star is replaced by the owner's own mark.
 -   **D2:** old addresses have no ending slash. Test on Cloudflare.
 -   **A7 and A17:** check the headers and in-page links on Cloudflare.
 -   **B25 and B26:** check once in a browser.

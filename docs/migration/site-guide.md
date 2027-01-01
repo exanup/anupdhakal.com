@@ -137,8 +137,11 @@ Sage, blush and butter. The owner picked them from screenshots on 2027-01-01.
     titles use sage and blush only.
 -   Text on a coloured button is light in the light theme and dark in the
     dark theme (`--color-on-accent`).
--   The star logo and the app icons are sage (`#5f9177`). After changing the
-    logo, run `npm run favicons`.
+-   The logo is a small terminal window with a prompt and an AI spark, in
+    sage (`#5f9177`). The owner picked it on 2027-01-01 to say "software
+    engineer who works with AI". It is `src/assets/svg/misc/logo.svg`, and
+    the app icons are made from it: after changing it, run
+    `npm run favicons`.
 -   Sage does not pass as text on grey card backgrounds, so hover text there
     uses the normal text colour. Coloured buttons get darker on hover.
 

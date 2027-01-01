@@ -171,7 +171,8 @@ Start only after phase 1 is finished.
 -   [x] Template leftovers, chosen by the owner from screenshots on
         2027-01-01: wavy header bands stay, two-colour post titles stay, the
         footer credit line is removed, the About photo is small and round.
--   [ ] The star logo (now sage).
+-   [x] Logo: a terminal window with a prompt and an AI spark replaces the
+        template's star.
 -   [x] Fonts: Signika and Faustina restored.
 -   [x] Dark mode text looked too heavy on macOS. Fixed.
 -   [ ] Decide on the plainer theme buttons and system font from the
