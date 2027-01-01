@@ -33,7 +33,9 @@ session calendar, so they are recorded verbatim only as server metadata.
 
 ## 1. Scope, evidence and provenance
 
-This is an audit and migration requirements artifact. No replacement
+This is an audit and migration requirements artifact, dated 2026-10-04. The
+replacement site was started later, on 2027-01-01. See the
+[stock template plan](stock-excellent-plan.md). During the audit, no replacement
 application, replacement framework installation, domain configuration, contact
 submission, or deployment was performed. Changes were confined to `beta/`,
 where these notes first lived; legacy
@@ -944,7 +946,7 @@ variance above the observed medians while keeping layout changes small.
 ### Architecture defaults and Astro assessment
 
 The [starter comparison](starter-comparison.md) now recommends a trimmed
-Eleventy Excellent. Final selection remains open. Astro Cactus is the strongest
+Eleventy Excellent. The owner selected it on 2027-01-01. Astro Cactus is the strongest
 alternative. Astro’s default static output, static Markdown routes, unhydrated
 components, and build-time local image/Picture support fit M02/M07/M12. Static
 mode needs no rendering adapter. Local images in source can be transformed;
@@ -1119,7 +1121,7 @@ replacement exists.
 | Analytics success/full payload                                     | Both GA and CF beacon present; execution environment blocked them                 | Successful browser capture on normal network and chosen analytics policy.                                                    |
 | Field CWV/INP, backlinks and ranking causes                        | Short lab windows only; owner-reported ranking                                    | Owner Search Console/field data; causal plugin ranking claims remain unjustified regardless.                                 |
 | Global edge response behavior                                      | CDN headers/local browser checks only                                             | Controlled regional checks on beta/main and target host setup.                                                               |
-| Framework/static host choice                                       | Eleventy Excellent recommended; Cloudflare preferred; portable architecture fixed | Final owner selection when implementation ticket is prepared. No package or account chosen here.                             |
+| Framework/static host choice                                       | Eleventy Excellent recommended; Cloudflare preferred; portable architecture fixed | Resolved 2027-01-01: Eleventy Excellent on Cloudflare Pages. No account set up yet.                                          |
 | Contact destination/provider, offline/admin need, analytics policy | Contracts/defaults documented                                                     | Owner product decisions before implementing those features; do not block static requirements work.                           |
 | Performance tolerances                                             | Proposed explicit budgets and matched-method baseline                             | Agree actual launch conditions/budgets during implementation review.                                                         |
 

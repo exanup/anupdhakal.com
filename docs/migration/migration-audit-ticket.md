@@ -9,10 +9,13 @@
 -   **Test host:** beta.anupdhakal.com
 -   **Final host:** anupdhakal.com
 -   **Findings artifact:** `docs/migration/migration-audit.md`
--   **Framework decision:** Open. [Starter audit](starter-comparison.md)
-    recommends Eleventy Excellent.
+-   **Framework decision:** Eleventy Excellent, stock template first. Decided
+    2027-01-01 after the [starter audit](starter-comparison.md).
+-   **Implementation:** Started 2027-01-01. Tracked in the
+    [stock template plan](stock-excellent-plan.md), not in this ticket.
 -   **Rendering decision:** SSG is mandatory for the replacement website.
--   **Hosting preference:** Cloudflare, with portable static output.
+-   **Hosting decision:** Cloudflare Pages, with portable static output.
+    Decided 2027-01-01. Not deployed yet.
 
 ## Objective
 
@@ -90,7 +93,7 @@ contact backend, or human-verification provider decisions.
 
 -   [x] Create this requirement-based work ticket in the current worktree.
 -   [x] Create `beta/` for the replacement website and relocate this ticket
-        there.
+        there. The ticket later moved to `docs/migration/`.
 -   [x] Obtain review and approval of this detailed ticket before starting the
         audit.
 -   [x] Maintain the findings artifact and update this checklist as work
@@ -401,7 +404,8 @@ Implementation checks remain in the report.
         Excellent’s narrow LEMP shift fell to zero in the fixture. Verify again
         with final typography.
 
-Recommendation remains provisional. Both starters still exceed the proposed
+The recommendation was provisional at delivery. The owner chose Excellent on
+2027-01-01. Both starters still exceed the proposed
 narrow repeat-home regression tolerance. Check final caches, real navigation and
 production content before sign-off.
 
@@ -421,7 +425,8 @@ The requirement to complete every item remains open because that account-only
 contact verification is unresolved. This is delivery of the audit findings, not
 an assertion that the full definition of done has been met. The implementation
 and launch checklist in the report is intentionally unchecked; no replacement
-has been implemented or deployed.
+had been implemented or deployed when the audit was delivered. Implementation
+began on 2027-01-01 under the [stock template plan](stock-excellent-plan.md).
 
 ## Work order
 
@@ -437,6 +442,9 @@ Evidence gathering may overlap these stages. The checklist remains the source of
 completion status.
 
 ## Scope boundaries
+
+This section describes the audit's scope. The owner has since authorized the
+migration itself, choosing the framework on 2027-01-01.
 
 The folder setup and ticket relocation are authorized now. The audit scope
 covers investigation, relevant documentation research, local build verification,

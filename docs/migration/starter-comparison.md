@@ -8,7 +8,7 @@ remain for comparison.
 generated modern and fallback pictures for all five real Markdown images.
 Strongest alternative is Cactus if built-in search, TOC and typed publishing
 outweigh maintaining a new image pipeline. Use Nano as a layout reference.
-Framework choice remains open.
+The owner chose Eleventy Excellent on 2027-01-01.
 
 [Follow-up Chrome results](browser-comparison.md) cover matched profiles with
 real titles, featured images and tailored homepage fixtures. This document
