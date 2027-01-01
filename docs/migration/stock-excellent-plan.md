@@ -39,10 +39,12 @@ Neither blocks moving the content. The
 [migration ticket](migration-audit-ticket.md) rules out depending on Netlify
 and prefers Cloudflare where a provider must be chosen.
 
--   [ ] **Host.** GitHub Pages and Cloudflare are the candidates.
+-   [x] **Host.** Cloudflare Pages, decided 2027-01-01. Deployment waits until
+        the site is fully moved and tested locally.
 -   [ ] **Contact form backend.** Today Netlify handles the form. The ticket
         requires a separate service that checks the sender is human before it
         accepts a message. Service and delivery destination are not chosen.
+        Parked for now.
 
 ## Phase 1: stock template, real content
 
@@ -58,12 +60,15 @@ The one exception is the line break setting below.
         line ending into a visible break. The posts are wrapped at 80
         characters, so test builds had 66 to 93 stray breaks per post.
 -   [ ] Check the repo's commit hook in the main checkout. It formats every
-        changed file and may fail on, or reformat, the template's files.
+        changed file and may fail on, or reformat, the template's files. Not
+        testable yet: the main checkout has no packages installed.
 -   [ ] Keep its license notices.
 -   [x] Set site name, author and links.
 -   [ ] Set the site address. Builds use `http://localhost:8080` until then.
--   [ ] Block search engines on the beta site. The template allows them by
-        default.
+-   [x] Block search engines by default. Pages say `noindex` unless the build
+        sets `ALLOW_INDEXING=true`. Set that only for the live site.
+-   [x] Show dates in UTC. The stock setting used the build machine's time
+        zone, which moved one post from 19 to 20 August 2017.
 
 ### Move the content
 
@@ -94,20 +99,20 @@ Copy the text as it is. Edit posts later, one at a time.
         `/thanks` page. Do not copy the Netlify form handling. Connect the
         backend chosen above. The page must stay usable if that service is
         down.
--   [ ] **Table of contents** for the long posts.
--   [ ] **Code blocks.** Counts match: 36 in LEMP, 14 in SSH. Still compare
-        them line by line. The template turns off code made by indenting alone.
+-   [x] **Table of contents** for the posts. All 37 links match the current
+        site in order, text and nesting.
+-   [x] **Code blocks.** All 50 match the current site line by line.
+-   [x] **Text.** Post and About text matches the current site word for word.
 
 ### Remove
 
 -   [x] Demo posts and their tags
 -   [x] Docs, Built with, Get started, Sustainability and Style guide pages
 -   [x] Demo text on the blog page
--   [ ] Easter egg and unused demo scripts. The easter egg is switched off.
-        The files are still there.
+-   [x] Easter egg, style guide styles and the Built with data
 -   [x] Replace or remove the sample About, Imprint, Privacy and Accessibility
         pages. Do not publish their sample text.
--   [ ] Replace the sample contact details in `beta/src/_data/personal.yaml`.
+-   [x] Sample contact details in `beta/src/_data/personal.yaml`
 -   [ ] The contact text no longer mentions a form. Restore the original
         wording when the form exists.
 -   [ ] Replace the default share image. Pages other than posts still use the
@@ -121,6 +126,7 @@ Copy the text as it is. Edit posts later, one at a time.
 | Feature                          | Current site | Suggestion                         |
 | -------------------------------- | ------------ | ---------------------------------- |
 | Search                           | Yes          | Skip for now. There are 3 posts.   |
+| Description under the post title | Yes          | Stock design leaves it out         |
 | Previous/next post links         | Yes          | Easy to add                        |
 | Browser editor at `/admin`       | Yes          | Only if still used                 |
 | Google Analytics                 | Yes          | Only if still looked at            |

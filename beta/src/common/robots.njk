@@ -3,10 +3,12 @@ permalink: /robots.txt
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
+{%- if meta.allowIndexing %}
 User-agent: *
 Disallow: /404.html
 
 Sitemap: {{ meta.url }}/sitemap.xml
+{%- endif %}
 
 {#-
   AI bot lists from https://github.com/ai-robots-txt/ai.robots.txt

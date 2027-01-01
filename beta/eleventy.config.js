@@ -87,6 +87,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('shuffle', filters.shuffleArray);
   eleventyConfig.addFilter('alphabetic', filters.sortAlphabetically);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
+  eleventyConfig.addFilter('withToc', filters.withToc);
 
   // --------------------- Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgPositionalShortcode);

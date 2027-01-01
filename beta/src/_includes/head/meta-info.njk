@@ -12,8 +12,9 @@
 <meta name="theme-color" content="{{ meta.themeDark }}" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="{{ meta.themeLight }}" media="(prefers-color-scheme: light)" />
 <!-- Search Engines -->
-<meta name="robots" content="index,follow" />
-<meta name="googlebot" content="index,follow" />
+{% set robotsContent = "index,follow" if meta.allowIndexing else "noindex,nofollow" %}
+<meta name="robots" content="{{ robotsContent }}" />
+<meta name="googlebot" content="{{ robotsContent }}" />
 <!-- Made with Eleventy! -->
 <meta name="generator" content="{{ eleventy.generator }}" />
 <!-- Disable automatic detection and formatting of possible phone numbers -->

@@ -40,7 +40,7 @@ schema: BlogPosting
       {% endif %}
     </p>
 
-    {{ content | safe }}
+    {{ content | withToc | safe }}
     {% include 'partials/edit-on.njk' %}
   </div>
 

@@ -87,6 +87,8 @@ export const greenweb = {
   disclosures: [],
   services: [{domain: 'netlify.com', serviceType: 'cdn'}]
 };
+// Search engines are blocked unless the build sets ALLOW_INDEXING=true (production only).
+export const allowIndexing = process.env.ALLOW_INDEXING === 'true';
 export const robots = {
   // AI bot user agents live in `src/common/robots.njk` (sourced from
   // https://github.com/ai-robots-txt/ai.robots.txt).
@@ -109,4 +111,3 @@ export const viewRepo = {
   allow: false,
   infoText: 'View this page on GitHub'
 };
-export const easteregg = false;
