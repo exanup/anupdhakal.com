@@ -100,7 +100,7 @@ Decided 2027-01-01.
 -   AVIF images, with width and height set
 -   Skip-to-content link
 -   Icon on external links
--   AI crawler blocking in `robots.txt`
+-   AI crawler blocking in `robots.txt`: training scrapers get home and About only; assistants and AI search get everything
 -   Much less JavaScript: 2.5 KiB against 193 KiB transferred on home in our
     tests
 

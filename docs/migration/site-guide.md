@@ -181,7 +181,10 @@ The [issue list](code-review-issues.md) has all 57. The larger changes:
     (`src/common/headers.njk`, `src/common/_redirects.njk`). The old sitemap
     address redirects to the new one.
 -   `robots.txt` no longer blocks Applebot, Bravebot, PetalBot or Facebook's
-    link preview fetcher. AI training bots stay blocked.
+    link preview fetcher.
+-   AI bots (owner's choice, 2027-01-01): training scrapers may read the home
+    page and About only. Assistants and AI search bots may read everything.
+    The lists are in `src/common/robots.njk`, the switches in `meta.js`.
 -   The sitemap lists every tag page. Pages without a written date carry no
     date there.
 -   Hidden search data, the JSON feed and the manifest are written with a

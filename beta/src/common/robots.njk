@@ -15,38 +15,36 @@ Sitemap: {{ meta.url }}/sitemap.xml
   Toggled via meta.robots.allowAiCrawlers / allowAiAgents.
   Taken out of the list, since they are search and link preview crawlers:
   Applebot, Bravebot, PetalBot and facebookexternalhit.
+  Also taken out: AI search bots, which fetch a page to answer a question and link back:
+  AddSearchBot, Amzn-SearchBot, Andibot, Aranet-SearchBot, AzureAI-SearchBot, Claude-SearchBot, ExaBot, ExaSearchBot, Kimi-SearchBot, LinkupBot, MistralAI-Index, OAI-SearchBot, PerplexityBot, PhindBot, Querit-SearchBot, TavilyBot, YouBot, meta-webindexer.
+  Training scrapers may still read the pages in meta.robots.aiOpenPaths (home and About).
 #}
 {%- if not meta.robots.allowAiCrawlers %}
 {%- set aiCrawlers = [
-  'AI2Bot', 'AI2Bot-DeepResearchEval', 'AIWebIndex', 'AddSearchBot', 'Ai2Bot-Dolma',
-  'Amazonbot', 'Amzn-SearchBot', 'Andibot', 'Anomura', 'ApifyBot',
-  'ApifyWebsiteContentCrawler', 'Applebot-Extended', 'Aranet-SearchBot', 'Awario',
-  'AzureAI-SearchBot', 'Brightbot', 'Brightbot 1.0', 'BuddyBot',
-  'Bytespider', 'CCBot', 'Channel3Bot', 'ChatGLM-Spider', 'Claude-SearchBot',
-  'Claude-Web', 'ClaudeBot', 'CloudVertexBot', 'Cloudflare-AutoRAG', 'Cotoyogi',
-  'CragCrawler', 'Crawl4AI', 'Crawlspace', 'Datenbank Crawler', 'DeepSeekBot',
-  'Diffbot', 'DoubaoBot', 'ERNIEBot', 'Echobot Bot', 'EchoboxBot',
-  'ExaBot', 'ExaSearchBot', 'FacebookBot', 'Factset_spyderbot', 'FirecrawlAgent',
+  'AI2Bot', 'AI2Bot-DeepResearchEval', 'AIWebIndex', 'Ai2Bot-Dolma', 'Amazonbot',
+  'Anomura', 'ApifyBot', 'ApifyWebsiteContentCrawler', 'Applebot-Extended', 'Awario',
+  'Brightbot', 'Brightbot 1.0', 'BuddyBot', 'Bytespider', 'CCBot',
+  'Channel3Bot', 'ChatGLM-Spider', 'Claude-Web', 'ClaudeBot', 'CloudVertexBot',
+  'Cloudflare-AutoRAG', 'Cotoyogi', 'CragCrawler', 'Crawl4AI', 'Crawlspace',
+  'Datenbank Crawler', 'DeepSeekBot', 'Diffbot', 'DoubaoBot', 'ERNIEBot',
+  'Echobot Bot', 'EchoboxBot', 'FacebookBot', 'Factset_spyderbot', 'FirecrawlAgent',
   'FriendlyCrawler', 'GPTBot', 'Gemini-Deep-Research', 'Google-CloudVertexBot', 'Google-Extended',
   'Google-Firebase', 'GoogleOther', 'GoogleOther-Image', 'GoogleOther-Video', 'HenkBot',
-  'ICC-Crawler', 'ISSCyberRiskCrawler', 'ImagesiftBot', 'Kangaroo Bot', 'Kimi-SearchBot',
-  'KimiBot', 'KlaviyoAIBot', 'KunatoCrawler', 'LAIONDownloader', 'LCC',
-  'Lightpanda', 'LinerBot', 'Linguee Bot', 'LinkupBot', 'Meta-ExternalAgent',
-  'MistralAI-Index', 'MistralAI-Training', 'MyCentralAIScraperBot', 'NagetBot', 'OAI-AdsBot',
-  'OAI-SearchBot', 'OpenAI', 'PanguBot', 'Panscient', 'PerplexityBot',
-  'PhindBot', 'Poggio-Citations', 'Poseidon Research Crawler', 'QualifiedBot',
-  'Querit-SearchBot', 'QueritBot', 'QuillBot', 'QwenBot', 'Reflectionbot',
-  'SBIntuitionsBot', 'Scrapy', 'SemrushBot-OCOB', 'SemrushBot-SWA', 'ShapBot',
-  'Sidetrade indexer bot', 'Spider', 'TavilyBot', 'Terra Cotta', 'TerraCotta',
-  'Thinkbot', 'TikTokSpider', 'Timpibot', 'TongyiBot', 'UseAI',
-  'VelenPublicWebCrawler', 'WARDBot', 'WRTNBot', 'Webzio-Extended', 'YaK',
-  'YandexAdditional', 'YandexAdditionalBot', 'YiyanBot', 'YouBot', 'ZanistaBot',
+  'ICC-Crawler', 'ISSCyberRiskCrawler', 'ImagesiftBot', 'Kangaroo Bot', 'KimiBot',
+  'KlaviyoAIBot', 'KunatoCrawler', 'LAIONDownloader', 'LCC', 'Lightpanda',
+  'LinerBot', 'Linguee Bot', 'Meta-ExternalAgent', 'MistralAI-Training', 'MyCentralAIScraperBot',
+  'NagetBot', 'OAI-AdsBot', 'OpenAI', 'PanguBot', 'Panscient',
+  'Poggio-Citations', 'Poseidon Research Crawler', 'QualifiedBot', 'QueritBot', 'QuillBot',
+  'QwenBot', 'Reflectionbot', 'SBIntuitionsBot', 'Scrapy', 'SemrushBot-OCOB',
+  'SemrushBot-SWA', 'ShapBot', 'Sidetrade indexer bot', 'Spider', 'Terra Cotta',
+  'TerraCotta', 'Thinkbot', 'TikTokSpider', 'Timpibot', 'TongyiBot',
+  'UseAI', 'VelenPublicWebCrawler', 'WARDBot', 'WRTNBot', 'Webzio-Extended',
+  'YaK', 'YandexAdditional', 'YandexAdditionalBot', 'YiyanBot', 'ZanistaBot',
   'aiHitBot', 'amazon-QBusiness', 'amazon-kendra', 'anthropic-ai', 'atlassian-bot',
-  'bedrockbot', 'bigsur.ai', 'cohere-ai', 'cohere-training-data-crawler',
-  'iAskBot', 'iaskspider', 'iaskspider/2.0', 'imageSpider', 'img2dataset',
-  'laion-huggingface-processor', 'meta-externalagent', 'meta-webindexer', 'netEstate Imprint Crawler', 'newsai',
-  'omgili', 'omgilibot', 'panscient.com', 'quillbot.com', 'webzio-extended',
-  'wpbot'
+  'bedrockbot', 'bigsur.ai', 'cohere-ai', 'cohere-training-data-crawler', 'iAskBot',
+  'iaskspider', 'iaskspider/2.0', 'imageSpider', 'img2dataset', 'laion-huggingface-processor',
+  'meta-externalagent', 'netEstate Imprint Crawler', 'newsai', 'omgili', 'omgilibot',
+  'panscient.com', 'quillbot.com', 'webzio-extended', 'wpbot'
 ] -%}
 {%- set aiAgents = [
   'AgentTimes', 'AmazonBuyForMe', 'Amzn-User', 'ChatGPT Agent', 'ChatGPT-User',
@@ -59,6 +57,7 @@ Sitemap: {{ meta.url }}/sitemap.xml
 ] -%}
 # AI training and data scraper bots
 {% for bot in aiCrawlers %}User-agent: {{ bot }}
+{% endfor %}{% for path in meta.robots.aiOpenPaths %}Allow: {{ path }}
 {% endfor %}Disallow: /
 {% endif %}
 {%- if not meta.robots.allowAiAgents %}

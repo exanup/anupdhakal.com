@@ -103,8 +103,10 @@ export const robots = {
   // https://github.com/ai-robots-txt/ai.robots.txt).
   // Training / AI-search scrapers
   allowAiCrawlers: false,
-  // On-demand assistants and browsing agents.
-  allowAiAgents: false,
+  // Pages the training scrapers may still read: the home page ("/$" means exactly "/") and About.
+  aiOpenPaths: ['/$', '/about/'],
+  // On-demand assistants and browsing agents. They fetch a page when a person asks, and link back.
+  allowAiAgents: true,
   // emit /llms.txt at build time.
   generateLlmsTxt: false
 };
