@@ -78,6 +78,13 @@ Decided 2027-01-01.
 -   [ ] Contact form and its "Got your message" page. See the
         [plan](stock-excellent-plan.md).
 
+### Found along the way
+
+-   [x] Dark mode text looked semi-bold on macOS. Now drawn at true weight.
+-   [x] Page descriptions with an apostrophe were garbled in search results
+        and link previews. A stock template bug.
+-   Dates stay in UTC, to match the current site.
+
 ## Do not carry over
 
 -   Phone zoom is blocked by a viewport setting.

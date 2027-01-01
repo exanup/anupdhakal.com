@@ -3,6 +3,10 @@
 **Decision (2027-01-01):** move the site to the stock Eleventy Excellent
 template first. No design changes and no performance work until that is done.
 
+**Status (2027-01-01):** all content is moved and every feature gap is decided.
+Left: the contact form, deployment, and the design. How the site works and
+what differs from stock is in the [site guide](site-guide.md).
+
 Background: [full requirements](migration-audit.md). The starter comparison
 and speed test notes were removed on 2027-01-01. They are in git history at
 commit `745e1fe`.
@@ -48,8 +52,9 @@ and prefers Cloudflare where a provider must be chosen.
 
 ## Phase 1: stock template, real content
 
-Keep the template's own fonts, colours, layout, buttons and image settings.
-The one exception is the line break setting below.
+The template's colours, layout and buttons are kept. Along the way the owner
+chose to restore the old fonts and fix image handling now, not later. See the
+[feature comparison](feature-comparison.md).
 
 ### Set up
 
@@ -154,14 +159,20 @@ was built are in the [feature comparison](feature-comparison.md).
 
 Start only after phase 1 is finished.
 
--   [ ] Live with the stock look, then list what to change.
+-   [ ] Choose a direction: recolour the stock design with the old plum
+        palette and logo, rebuild the old look, or a fresh design. Not chosen.
+-   [ ] Stock items to review: pink, yellow and blue colours, gradient post
+        titles, wavy banners, the star logo, the template author's footer
+        credit, and the very large About photo.
+-   [x] Fonts: Signika and Faustina restored.
+-   [x] Dark mode text looked too heavy on macOS. Fixed.
 -   [ ] Decide on the plainer theme buttons and system font from the
         click fix.
 
 ## Phase 3: performance
 
--   [ ] Correct image sizes and add smaller versions.
--   [ ] Load only the fonts the pages use.
+-   [x] Correct image sizes and add smaller versions.
+-   [x] Preload only the two Signika files. Faustina loads on posts only.
 -   [ ] Apply the theme click fix, if the look is approved. In tests it cut
         click-to-paint on the theme buttons from 56 ms to about 20 ms, level
         with Astro Cactus, at no clear cost to load time. It is three changes:
@@ -172,5 +183,4 @@ Start only after phase 1 is finished.
 
 ## Already in the template
 
-Tags, blog pages, RSS, sitemap, social share images, code colouring, responsive
-images, light and dark modes, 404 page.
+Tags, blog pages, RSS, sitemap, code colouring, light and dark modes, 404 page.
