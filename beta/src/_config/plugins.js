@@ -11,6 +11,8 @@ import {drafts} from './plugins/drafts.js';
 
 // Custom transforms
 import {htmlConfig} from './plugins/html-config.js';
+import {fullSizeImageLinks} from './plugins/full-size-image-links.js';
+import {imagePlaceholders} from './plugins/image-placeholders.js';
 
 export default {
   EleventyRenderPlugin,
@@ -20,5 +22,7 @@ export default {
   eleventyImageTransformPlugin,
   markdownLib,
   drafts,
-  htmlConfig
+  htmlConfig,
+  fullSizeImageLinks,
+  imagePlaceholders
 };

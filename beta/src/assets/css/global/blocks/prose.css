@@ -87,3 +87,16 @@
     hyphens: auto;
   }
 }
+
+/* Body images: link to the full-size file, with the caption below */
+.prose figure > a {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.prose figcaption {
+  margin-block-start: var(--space-xs);
+  font-size: var(--size-step-min-1);
+  color: var(--color-text-light);
+}

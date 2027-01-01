@@ -40,9 +40,7 @@ books emerged. People wanted books in a language they understood and they wanted
 books they could take with them. They were hungry for knowledge and printed
 books satisfied this hunger.
 
-![42-line-bible.jpg](42-line-bible.jpg)
-
-_The 42–Line Bible, printed by Gutenberg._
+![The 42–Line Bible, printed by Gutenberg.](42-line-bible.jpg)
 
 But, through this transition, the book lost a large part of its humanity. The
 machine took over most of the process but craftsmanship was still a part of it.
@@ -107,9 +105,7 @@ We’ve come close to “perfection” in the last five centuries. The letters a
 crisp and without rough edges. We print our compositions with high–precision
 printers on a high quality, machine made paper.
 
-![type-through-time.jpg](type-through-time.jpg)
-
-_Type through 5 centuries._
+![Type through 5 centuries.](type-through-time.jpg)
 
 We lost a part of ourselves because of this chase after perfection. We forgot
 about the craftsmanship along the way. And the worst part is that we don’t care.

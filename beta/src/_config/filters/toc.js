@@ -1,5 +1,5 @@
 // Adds a table of contents before the first heading, built from h2–h6 headings with ids.
-const headings = /<h([2-6]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
+const headings = /<h([2-6])\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
 const text = html => html.replace(/<[^>]+>/g, '').trim();
 
 export const withToc = html => {

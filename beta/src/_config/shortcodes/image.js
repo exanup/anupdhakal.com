@@ -1,5 +1,6 @@
 import Image from '@11ty/eleventy-img';
 import path from 'node:path';
+import {placeholderStyle} from '../plugins/image-placeholders.js';
 
 const stringifyAttributes = attributeMap => {
   return Object.entries(attributeMap)
@@ -23,14 +24,18 @@ const processImage = async options => {
     loading = 'lazy',
     containerClass,
     imageClass,
-    widths = [650, 960, 1400],
+    // Shown at up to 1024px wide, so 2048 covers sharp screens.
+    widths = [480, 768, 1024, 1536, 2048],
     sizes,
     formats = ['avif', 'webp', 'jpeg']
   } = options;
 
   // Set sizes based on loading (if not provided)
   if (sizes == null) {
-    sizes = loading === 'lazy' ? 'auto' : '100vw';
+    sizes = '(min-width: 70rem) 1024px, 88vw';
+  }
+  if (loading === 'lazy' && !sizes.startsWith('auto')) {
+    sizes = `auto, ${sizes}`;
   }
 
   // Prepend "./src" if not present
@@ -63,6 +68,8 @@ const processImage = async options => {
     })
     .join('\n');
 
+  const style = (await placeholderStyle(src)) || undefined;
+
   const imageAttributes = stringifyAttributes({
     'src': lowsrc.url,
     'width': lowsrc.width,
@@ -71,6 +78,7 @@ const processImage = async options => {
     loading,
     'decoding': loading === 'eager' ? 'sync' : 'async',
     ...(imageClass && {class: imageClass}),
+    style,
     'eleventy:ignore': ''
   });
 

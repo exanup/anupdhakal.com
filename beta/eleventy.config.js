@@ -61,6 +61,8 @@ export default async function (eleventyConfig) {
     sharpOptions: {
       animated: true
     },
+    // Screenshots stay PNG. A limited palette keeps them small and sharp.
+    sharpPngOptions: {palette: true, quality: 90},
     htmlOptions: {
       imgAttributes: {
         loading: 'lazy',
@@ -69,6 +71,9 @@ export default async function (eleventyConfig) {
       pictureAttributes: {}
     }
   });
+
+  eleventyConfig.addPlugin(plugins.fullSizeImageLinks);
+  eleventyConfig.addPlugin(plugins.imagePlaceholders);
 
   // ---------------------  bundle
   eleventyConfig.addBundle('css', {hoist: true});
