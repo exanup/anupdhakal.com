@@ -1,3 +1,7 @@
+> This is the new anupdhakal.com, built on the template below. For how this site
+> works and what differs from the template, see
+> [the site guide](../docs/migration/site-guide.md).
+
 # Eleventy Excellent
 
 Easy to use Eleventy starter, based on the workflow suggested by Andy Bell's [buildexcellentwebsit.es](https://buildexcellentwebsit.es/).
