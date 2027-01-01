@@ -12,8 +12,8 @@ plain static files, and no dependence on Netlify.
 
 | Verdict                                   | Count |
 | ----------------------------------------- | ----- |
-| Valid, checked by me                      | 37    |
-| Valid by the reviewer's test, not rerun   | 14    |
+| Valid, checked by me                      | 39    |
+| Valid by the reviewer's test, not rerun   | 12    |
 | Plausible, needs a browser to confirm     | 4     |
 | Real but not worth fixing                 | 2     |
 | False positive                            | 0     |
@@ -61,7 +61,7 @@ These touch the goal directly.
 | B6  | Captions sit off-centre under images narrower than the column, such as the 800px Bible photo. | ours | Valid, seen in an earlier screenshot |
 | B7  | Some post text stays in Signika: footnotes, tables, and a quote's last paragraph, which also loses its italics. | stock and ours | Valid |
 | B8  | Visitors who ask for reduced motion still get the cross-fade between pages. | stock | Valid |
-| B9  | Code colours are hard to read in light mode: orange 1.8:1, grey 2.3:1, pink 2.8:1, against a 4.5:1 minimum. The gold in gradient titles is 1.6:1. Design phase. | stock | Valid by the reviewer's measurements |
+| B9  | Code colours are hard to read in light mode: orange 1.8:1, grey 2.3:1, pink 2.8:1, against a 4.5:1 minimum. The gold in gradient titles is 1.6:1. Design phase. | stock | Valid, reviewer's test |
 | B10 | On a phone in light mode, choosing the dark theme leaves the browser's top bar light. | stock | Valid |
 | B11 | A screen reader reads each body image's text twice, as alt text and as caption. | ours | Valid |
 | B12 | Screen readers hear "Github" and "Linkedin". An empty social link would still show an icon on home. | ours | Valid |
@@ -84,17 +84,17 @@ These touch the goal directly.
 
 | ID  | Issue | Source | Verdict |
 | --- | ----- | ------ | ------- |
-| C1  | A draft post's photo is published even though its page is not. | ours | Valid, reviewer's reading |
+| C1  | A draft post's photo is published even though its page is not. | ours | Valid, reviewer's test |
 | C2  | An SVG or GIF in a post body is turned into AVIF, WebP and JPEG. | ours | Valid |
 | C3  | Typed smileys like `:)` turn into emoji. | stock | Valid |
 | C4  | Text in curly braces at the end of a paragraph disappears, as in "replace with {username}". | stock | Valid |
 | C5  | Code indented by four spaces is shown as a normal paragraph. The audit expects it to work. | stock | Valid |
-| C6  | A double quote in a featured photo's alt text breaks the image tag. | stock | Valid |
-| C7  | The table of contents lands in the wrong place if the first heading is inside a quote or list. | ours | Valid, rare |
-| C8  | A table in a post gets its mobile wrapper but no styles. | stock | Valid |
-| C9  | Some CSS patterns stop the build with a confusing error. | stock | Valid, fails loudly |
-| C10 | With `npm start` running, swapping a `.jpg` does not refresh, and a replaced image keeps its old placeholder. | stock and ours | Valid |
-| C11 | Running the accessibility tests leaves a server on port 8080. | stock | Valid |
+| C6  | A double quote in a featured photo's alt text breaks the image tag. | stock | Valid, reviewer's test |
+| C7  | The table of contents lands in the wrong place if the first heading is inside a quote or list. | ours | Valid, reviewer's test |
+| C8  | A table in a post gets its mobile wrapper but no styles. | stock | Valid, reviewer's test |
+| C9  | Some CSS patterns stop the build with a confusing error. | stock | Valid, reviewer's test |
+| C10 | With `npm start` running, swapping a `.jpg` does not refresh, and a replaced image keeps its old placeholder. | stock and ours | Valid, reviewer's test |
+| C11 | Running the accessibility tests leaves a server on port 8080. | stock | Valid, reviewer's test |
 | C12 | The install-script allowance names an older sharp version than the one installed. | stock | Unverified. Local installs work. |
 | C13 | A class written on the line under a lone image is dropped. | ours | Real, not worth fixing. Nothing needs it. |
 | C14 | A featured photo path starting with `./src/` shares the default photo in link previews. | ours | Real, not worth fixing. Posts use `/…` paths. |
