@@ -3,10 +3,14 @@ permalink: /_redirects
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
-{%- for page in collections.all -%}
+# Redirects for Cloudflare Pages.
+# The old site's sitemap lived here; search engines may still ask for it.
+/sitemap/sitemap-index.xml /sitemap.xml 301
+/sitemap/sitemap-0.xml /sitemap.xml 301
+{% for page in collections.all -%}
 {%- if page.url and page.data.redirectFrom -%}
 {%- for oldUrl in page.data.redirectFrom %}
-{{ oldUrl }} {{ page.url }}
+{{ oldUrl }} {{ page.url }} 301
 {%- endfor %}
 {%- endif -%}
 {%- endfor -%}

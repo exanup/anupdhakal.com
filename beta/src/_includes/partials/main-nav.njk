@@ -45,6 +45,8 @@
               |
               safe
             }}
+            {# posts live at the top level, so mark Blog as the current section while reading one #}
+            {% if layout == 'post' and item.url == '/blog/' %}data-state="active"{% endif %}
             ><span>{{ item.text }}</span></a
           >
         </li>

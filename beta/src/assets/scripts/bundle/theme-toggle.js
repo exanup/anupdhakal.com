@@ -88,9 +88,9 @@ function reflectPreference() {
 }
 
 function updateMetaThemeColor() {
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
   const newColor = theme.value === 'dark' ? themeColors.dark : themeColors.light;
-  metaThemeColor.setAttribute('content', newColor);
+  // one tag per colour scheme: set them all, so the chosen theme wins whatever the device prefers
+  document.querySelectorAll('meta[name="theme-color"]').forEach(tag => tag.setAttribute('content', newColor));
 }
 
 // set early so no page flashes / CSS is made aware

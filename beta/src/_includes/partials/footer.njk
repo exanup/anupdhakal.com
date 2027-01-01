@@ -6,8 +6,8 @@
         <a href="/" class="button" data-button-variant="text" {{ indicateActiveHome }}>
           <span class="font-display">{{ meta.siteName }}</span>
         </a>
-        <small>{{ pkg.version }}</small>
       </div>
+      {% if navigation.bottom.length %}
       <nav class="cluster gutter-xs" aria-label="{{ meta.navigation.ariaBottom }}">
         {% for item in navigation.bottom %}
           <a
@@ -24,6 +24,7 @@
           >
         {% endfor %}
       </nav>
+      {% endif %}
 
       <nav class="cluster gutter-xs" aria-label="{{ meta.navigation.ariaPlatforms }}">
         <!-- gets the first item from the feed loop set in meta -->
@@ -42,7 +43,7 @@
           {% if value != "" %}
             <!-- regular platforms -->
             <a class="no-indicator button" data-button-icon href="{{ value }}" rel="me">
-              <span class="visually-hidden">{{ key | capitalize }}</span>
+              <span class="visually-hidden">{{ personal.labels[key] or (key | capitalize) }}</span>
               {% svg 'platform/' + key %}
             </a>
           {% endif %}
@@ -59,7 +60,7 @@
         {% svg "misc/11ty" %}
       </a>
       by
-      <a href="{{ meta.creator.website }}">{{ meta.creator.name }}</a>
+      <a href="{{ meta.template.authorUrl }}">{{ meta.template.author }}</a>
     </aside>
   </div>
 </footer>

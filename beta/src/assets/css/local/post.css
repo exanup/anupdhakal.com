@@ -1,15 +1,3 @@
-.post article h1 {
-  font-size: var(--size-step-6);
-}
-
-.post article h2 {
-  font-size: var(--size-step-3);
-}
-
-.post article h3 {
-  font-size: var(--size-step-2);
-}
-
 /* make featured image alwyays 16/9 */
 .post h1 + :is(picture, figure) img {
   max-inline-size: var(--max-img-width, 100%);
@@ -21,7 +9,7 @@
 
 .post date {
   font-size: var(--size-step-1);
-  color: var(--color-text-light);
+  color: var(--color-text-accent);
 }
 
 .post .credit {
@@ -41,7 +29,7 @@
 /* description under the title */
 .post .lede {
   font-size: var(--size-step-1);
-  color: var(--color-text-light);
+  color: var(--color-text-accent);
 }
 
 /* previous and next post links */
@@ -62,7 +50,7 @@
 
 .post-nav span {
   font-size: var(--size-step-min-1);
-  color: var(--color-text-light);
+  color: var(--color-text-accent);
 }
 
 @media screen(md) {
@@ -73,7 +61,18 @@
 }
 
 /* post text in the serif font, as on the old site */
-.post .prose > :is(p, ul, ol, dl, blockquote, figure):not(.meta) {
+.post .prose > :is(p, ul, ol, dl, blockquote, figure, table, table-saw, details, .footnotes):not(.meta) {
   font-family: var(--font-serif);
   font-weight: 400;
+  /* the template tightens letters and turns kerning off for its own font; the serif reads better without either */
+  letter-spacing: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* a quote keeps the serif; only a closing line after other lines is set apart as the source */
+.post .prose blockquote > :only-child,
+.post .prose blockquote > :last-child :is(em, a, strong, code) {
+  font-family: inherit;
+  font-style: inherit;
+  font-size: inherit;
 }

@@ -18,9 +18,16 @@ export default {
   // A page with its own photo (the `image` front matter) shares that. Others share the default.
   shareImage: async data => {
     if (!data.meta) return {};
-    const own = typeof data.image === 'string' && data.image.startsWith('/');
+    // an unpublished draft gets no page, so its photo must not be published either
+    if (data.draft && !process.env.BUILD_DRAFTS) return {};
+    // the post layout takes '/posts/…' and './src/posts/…', so both work here too
+    const image = typeof data.image === 'string' ? data.image.replace(/^\.\/src\//, '/') : '';
+    if (image && !image.startsWith('/')) {
+      throw new Error(`${data.page?.inputPath}: "image" must start with "/" or "./src/", got "${data.image}"`);
+    }
+    const own = Boolean(image);
     return {
-      url: await makeShareImage(own ? data.image : data.meta.shareImageDefault),
+      url: await makeShareImage(own ? image : data.meta.shareImageDefault),
       alt: own ? data.alt || data.title : data.meta.shareImageDefaultAlt
     };
   }

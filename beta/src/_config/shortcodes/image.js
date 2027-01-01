@@ -1,12 +1,13 @@
 import Image from '@11ty/eleventy-img';
 import path from 'node:path';
+import {escapeHtml} from '../filters/escape-html.js';
 import {placeholderStyle} from '../plugins/image-placeholders.js';
 
 const stringifyAttributes = attributeMap => {
   return Object.entries(attributeMap)
     .map(([attribute, value]) => {
       if (typeof value === 'undefined') return '';
-      return `${attribute}="${value}"`;
+      return `${attribute}="${escapeHtml(value)}"`;
     })
     .join(' ');
 };
@@ -24,6 +25,7 @@ const processImage = async options => {
     loading = 'lazy',
     containerClass,
     imageClass,
+    fetchpriority,
     // Shown at up to 1024px wide, so 2048 covers sharp screens.
     widths = [480, 768, 1024, 1536, 2048],
     sizes,
@@ -59,7 +61,10 @@ const processImage = async options => {
 
   // fallback when jpeg was filtered out (e.g. animated sources)
   const lowsrcFormat = metadata.jpeg || Object.values(metadata).pop();
-  const lowsrc = lowsrcFormat[lowsrcFormat.length - 1];
+  const largest = lowsrcFormat[lowsrcFormat.length - 1];
+  // The plain src is only read by old browsers and simple crawlers, so it names a mid-size file.
+  // width and height stay those of the largest file: they give the shape and the natural size.
+  const lowsrc = lowsrcFormat.findLast(entry => entry.width <= 1024) || lowsrcFormat[0];
 
   const imageSources = Object.values(metadata)
     .map(imageFormat => {
@@ -73,11 +78,12 @@ const processImage = async options => {
 
   const imageAttributes = stringifyAttributes({
     'src': lowsrc.url,
-    'width': lowsrc.width,
-    'height': lowsrc.height,
+    'width': largest.width,
+    'height': largest.height,
     alt,
     loading,
     'decoding': loading === 'eager' ? 'sync' : 'async',
+    ...(fetchpriority && {fetchpriority}),
     ...(imageClass && {class: imageClass}),
     style,
     'eleventy:ignore': ''
@@ -86,8 +92,8 @@ const processImage = async options => {
   const pictureElement = `<picture> ${imageSources}<img ${imageAttributes}></picture>`;
 
   return caption
-    ? `<figure slot="image"${containerClass ? ` class="${containerClass}"` : ''}>${pictureElement}<figcaption>${caption}</figcaption></figure>`
-    : `<picture slot="image"${containerClass ? ` class="${containerClass}"` : ''}>${imageSources}<img ${imageAttributes}></picture>`;
+    ? `<figure slot="image"${containerClass ? ` class="${escapeHtml(containerClass)}"` : ''}>${pictureElement}<figcaption>${caption}</figcaption></figure>`
+    : `<picture slot="image"${containerClass ? ` class="${escapeHtml(containerClass)}"` : ''}>${imageSources}<img ${imageAttributes}></picture>`;
 };
 
 // Positional parameters (legacy)

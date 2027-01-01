@@ -4,17 +4,17 @@ pagination:
   data: collections.tagList
   size: 1
   alias: tag
+  addAllPagesToCollections: true
 permalink: /tags/{{ tag | slugify }}/
 eleventyComputed:
   title: '{{ meta.blog.tagSingle }}: {{ tag }}'
 ---
 
 <custom-masonry layout="50-50">
-  {% set itemList = collections[tag] | reverse %}
-  {% for item in itemList %}
-
-		{% include "partials/card-tag.njk" %}
-  {% endfor %}
+  {% set showTags = false %}
+  {% asyncEach item in collections.allPosts | withTag(tag) %}
+    {% include "partials/card-blog.njk" %}
+  {% endeach %}
 </custom-masonry>
 
 <h2 class="text-step-2">{{ meta.blog.tagMore }}</h2>

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 import {sharpsToIco} from 'sharp-ico';
-import {pathToSvgLogo} from '../../_data/meta.js';
+import {pathToSvgLogo, themeLight} from '../../_data/meta.js';
 
 async function createFavicons() {
   const outputDir = 'src/assets/images/favicon';
@@ -18,16 +18,17 @@ async function createFavicons() {
   await sharp(svgBuffer).resize(512, 512).toFile(`${outputDir}/icon-512x512.png`);
   await sharp(svgBuffer).resize(180, 180).toFile(`${outputDir}/apple-touch-icon.png`);
 
-  // maskable icon
+  // maskable icon: 512px in all, with the logo inside the safe middle and a solid background
   await sharp(svgBuffer)
-    .resize(512, 512)
+    .resize(352, 352)
     .extend({
-      top: 50,
-      bottom: 50,
-      left: 50,
-      right: 50,
-      background: {r: 0, g: 0, b: 0, alpha: 0} // Transparent padding
+      top: 80,
+      bottom: 80,
+      left: 80,
+      right: 80,
+      background: themeLight
     })
+    .flatten({background: themeLight})
     .toFile(`${outputDir}/maskable-icon.png`);
 
   // ICO icon

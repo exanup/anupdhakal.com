@@ -14,7 +14,7 @@ dotenv.config();
 import {load as yamlLoad} from 'js-yaml';
 
 //  config import
-import {getAllPosts, showInSitemap, tagList} from './src/_config/collections.js';
+import {getAllPosts, showInSitemap, tagList, withTag} from './src/_config/collections.js';
 import events from './src/_config/events.js';
 import filters from './src/_config/filters.js';
 import plugins from './src/_config/plugins.js';
@@ -28,7 +28,9 @@ export default async function (eleventyConfig) {
   });
 
   // --------------------- custom wtach targets
-  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpeg}');
+  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpg,jpeg,gif,webp,avif}');
+  // photos kept beside a post or page
+  eleventyConfig.addWatchTarget('./src/{posts,pages}/**/*.{svg,png,jpg,jpeg,gif,webp,avif}');
   eleventyConfig.addWatchTarget('./src/_includes/**/*.{webc}');
 
   // --------------------- layout aliases
@@ -58,6 +60,9 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPlugin(plugins.eleventyImageTransformPlugin, {
     formats: ['webp', 'jpeg'],
     widths: ['auto'],
+    // with the other generated images, where the host keeps them for a year (see src/common/headers.njk)
+    urlPath: '/assets/images/',
+    outputDir: './dist/assets/images/',
     sharpOptions: {
       animated: true
     },
@@ -80,6 +85,8 @@ export default async function (eleventyConfig) {
 
   // 	--------------------- Library and Data
   eleventyConfig.setLibrary('md', plugins.markdownLib);
+  // Eleventy turns off code written with a four-space indent. Markdown files are plain text here, so it is safe on.
+  eleventyConfig.amendLibrary('md', md => md.enable('code'));
   eleventyConfig.addDataExtension('yaml', contents => yamlLoad(contents));
 
   // --------------------- Filters
@@ -93,6 +100,9 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('alphabetic', filters.sortAlphabetically);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('withToc', filters.withToc);
+  eleventyConfig.addFilter('withTag', withTag);
+  // A value written as JSON, safe inside a <script> block. Use as {{ value | json | safe }}.
+  eleventyConfig.addFilter('json', value => JSON.stringify(value ?? '').replace(/</g, '\\u003c'));
 
   // --------------------- Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgPositionalShortcode);
@@ -131,7 +141,8 @@ export default async function (eleventyConfig) {
 
 // https://www.11ty.dev/docs/config-shapes/#callback-function
 export const config = {
-  markdownTemplateEngine: 'njk',
+  // Markdown files are not run through Nunjucks, so code samples with {{ }} or {% %} stay as written.
+  markdownTemplateEngine: false,
 
   dir: {
     output: 'dist',

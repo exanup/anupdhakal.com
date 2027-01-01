@@ -1,8 +1,9 @@
 {
-  "name": "eleventy-excellent",
-  "version": "4.10.0",
-  "description": "Eleventy starter built around the workflow suggested by Andy Bell's buildexcellentwebsit.es.",
-  "author": "Lene Saile",
+  "name": "anupdhakal.com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anup Dhakal's personal site, built on the Eleventy Excellent starter.",
+  "author": "Anup Dhakal",
   "license": "ISC",
   "type": "module",
   "engines": {
@@ -17,25 +18,22 @@
     "start": "npm run dev:11ty",
     "build": "npm run clean && npm run build:11ty",
     "pa11y:build": "npm run clean && cross-env ELEVENTY_ENV=test eleventy",
-    "pa11y:test": "sleep 3 && pa11y-ci --config ./dist/pa11y.json",
     "pa11y:serve": "ELEVENTY_ENV=test eleventy --serve --ignore-initial",
-    "test:a11y": "npm run pa11y:build && (npm run pa11y:serve &) && sleep 5 && npm run pa11y:test"
+    "test:a11y": "npm run pa11y:build && (npm run pa11y:serve & server=$!; sleep 5; pa11y-ci --config ./dist/pa11y.json; status=$?; pkill -P $server; kill $server 2>/dev/null; exit $status)"
   },
   "keywords": [],
   "repository": {
     "type": "git",
-    "url": "https://github.com/madrilene/eleventy-excellent.git"
+    "url": "https://github.com/exanup/anupdhakal.com.git"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-img": "^7.1.1",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@11ty/eleventy-plugin-webc": "0.12.0-beta.7",
     "@11ty/is-land": "^5.3.0",
     "@zachleat/table-saw": "^1.1.1",
-    "canvas-confetti": "^1.9.4",
     "lite-youtube-embed": "^0.4.0",
     "tailwindcss": "^3.4.17"
   },
@@ -55,11 +53,9 @@
     "markdown-it-abbr": "^2.0.0",
     "markdown-it-anchor": "^10.1.0",
     "markdown-it-attrs": "^5.0.1",
-    "markdown-it-emoji": "^3.1.0",
     "markdown-it-footnote": "^4.0.0",
     "markdown-it-link-attributes": "^4.0.1",
     "markdown-it-mark": "^4.0.0",
-    "netlify-plugin-cache": "^1.0.3",
     "pa11y-ci": "^5.0.0",
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
@@ -67,7 +63,6 @@
     "postcss-js": "^5.1.1",
     "prettier-plugin-jinja-template": "^2.2.0",
     "rimraf": "^6.1.5",
-    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.6",
     "sharp-ico": "^0.1.5",
     "slugify": "^1.6.9",
@@ -76,6 +71,6 @@
   "allowScripts": {
     "puppeteer@25.19.0": true,
     "esbuild@0.28.2": true,
-    "sharp@0.35.4": true
+    "sharp@0.35.6": true
   }
 }

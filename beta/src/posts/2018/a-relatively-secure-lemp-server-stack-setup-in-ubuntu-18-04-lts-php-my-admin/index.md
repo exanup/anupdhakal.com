@@ -32,7 +32,7 @@ For a system already running other version of server stacks (example LAMP), some
 additional steps (like removing those packages or disabling them) might be
 required. That is beyond the scope of this guide.
 
-### Specifications/Target {% raw %}{#specificationstarget}{% endraw %}
+### Specifications/Target {#specificationstarget}
 
 -   **Ubuntu** v18.04
 -   **Nginx** v1.15

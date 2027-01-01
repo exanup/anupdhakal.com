@@ -2,27 +2,29 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": {{ (meta.url + page.url + '#post') | json | safe }},
     "mainEntityOfPage": {
-      "@type": "WebPage"
+      "@type": "WebPage",
+      "@id": {{ (meta.url + page.url) | json | safe }}
     },
     "isPartOf": {
-      "@id": "{{ meta.url }}#website"
+      "@id": {{ (meta.url + '#website') | json | safe }}
     },
-    "@id": "{{ url }}",
-    "headline": "{{ title or meta.siteName }}",
-    "description": "{{ discover.description or description or meta.siteDescription }}",
-    "image": "{{ meta.url }}{{ shareImage.url }}",
-    "inLanguage": "{{ meta.locale }}",
+    "url": {{ (meta.url + page.url) | json | safe }},
+    "headline": {{ (title or meta.siteName) | json | safe }},
+    "description": {{ (discover.description or description or meta.siteDescription) | json | safe }},
+    "image": {{ (meta.url + shareImage.url) | json | safe }},
+    "inLanguage": {{ meta.lang | json | safe }},
     "publisher": {
-      "@type": "{{ meta.siteType }}",
-      "name": "{{ meta.author.name }}",
-      "url": "{{ meta.url }}"
+      "@type": {{ meta.siteType | json | safe }},
+      "name": {{ meta.author.name | json | safe }},
+      "url": {{ meta.url | json | safe }}
     },
     "author": {
       "@type": "Person",
-      "name": "{{ author.name or meta.author.name }}"{% if author.url %},
-      "url": "{{ author.url }}"{% endif %}
+      "name": {{ (author.name or meta.author.name) | json | safe }}{% if author.url %},
+      "url": {{ author.url | json | safe }}{% endif %}
     },
-    "datePublished": "{{ date | toIsoString }}"
+    "datePublished": {{ page.date | toIsoString | json | safe }}
   }
 </script>

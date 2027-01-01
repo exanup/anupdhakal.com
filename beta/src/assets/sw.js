@@ -7,11 +7,12 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => {
   event.waitUntil(
     (async () => {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(key => caches.delete(key)));
-      await self.registration.unregister();
-      const tabs = await self.clients.matchAll({type: 'window'});
-      tabs.forEach(tab => tab.navigate(tab.url));
+      // Each step runs even if the one before it fails.
+      await self.registration.unregister().catch(() => {});
+      const keys = await caches.keys().catch(() => []);
+      await Promise.all(keys.map(key => caches.delete(key).catch(() => {})));
+      const tabs = await self.clients.matchAll({type: 'window'}).catch(() => []);
+      await Promise.all(tabs.map(tab => tab.navigate(tab.url).catch(() => {})));
     })()
   );
 });

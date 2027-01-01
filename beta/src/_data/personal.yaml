@@ -6,3 +6,9 @@ platforms:
   email: 'mailto:anupdhakal2000+blog@gmail.com'
   github: 'https://github.com/exanup/'
   linkedin: 'https://www.linkedin.com/in/exanup/'
+
+# What a screen reader says for each link above. A key without a label is read with a capital first letter.
+labels:
+  email: 'Email'
+  github: 'GitHub'
+  linkedin: 'LinkedIn'

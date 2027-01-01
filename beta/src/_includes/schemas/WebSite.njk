@@ -4,11 +4,11 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "{{ meta.url }}#website",
-        "url": "{{ meta.url }}",
-        "name": "{{ meta.siteName }}",
-        "description": "{{ meta.siteDescription }}",
-        "inLanguage": "{{ meta.locale }}"
+        "@id": {{ (meta.url + '#website') | json | safe }},
+        "url": {{ meta.url | json | safe }},
+        "name": {{ meta.siteName | json | safe }},
+        "description": {{ meta.siteDescription | json | safe }},
+        "inLanguage": {{ meta.lang | json | safe }}
       }
     ]
   }

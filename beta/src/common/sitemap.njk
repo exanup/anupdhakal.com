@@ -8,15 +8,12 @@ excludeFromSitemap: true
   {% for page in collections.showInSitemap %}
     {% if page.url and page.data.excludeFromSitemap != true %}
 
-      {% if page.data.lastUpdated %}
-        {% set lastmod = page.data.lastUpdated %}
-      {% else %}
-        {% set lastmod = page.date %}
-      {% endif %}
+      {# Only a date written in the page counts. Without one, Eleventy gives the file's own time, which changes on every deploy. #}
+      {% set lastmod = page.data.lastUpdated or (page.date if page.data.date) %}
 
       <url>
         <loc>{{ meta.url }}{{ page.url }}</loc>
-        <lastmod>{{ lastmod | toIsoString }}</lastmod>
+        {% if lastmod %}<lastmod>{{ lastmod | toIsoString }}</lastmod>{% endif %}
         <changefreq>{{ page.data.changeFreq if page.data.changeFreq else "monthly" }}</changefreq>
     </url>
     {% endif %}

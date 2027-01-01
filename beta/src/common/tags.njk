@@ -12,9 +12,8 @@ eleventyComputed:
 </div>
 
 <custom-masonry layout="50-50">
-  {% set itemlist = collections.posts %}
-  {% for item in itemlist %}
-
-		{% include "partials/card-tag.njk" %}
-  {% endfor %}
+  {% set showTags = false %}
+  {% asyncEach item in collections.allPosts %}
+    {% include "partials/card-blog.njk" %}
+  {% endeach %}
 </custom-masonry>

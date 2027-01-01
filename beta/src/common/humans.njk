@@ -3,10 +3,14 @@ permalink: /humans.txt
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
+/* TEAM */
+Author: {{ meta.author.name }}
+Site: {{ meta.url }}
 
-/* TEAM */ Developer: {{ meta.creator.name }} Contact: {{ meta.creator.email }} Site:
-{{ meta.creator.website }}
-{% if meta.creator.social %}
-  Find me on: {{ meta.creator.social }}
-{% endif %}
-/* SITE */ Doctype: HTML5
+/* THANKS */
+Template: {{ meta.template.name }} by {{ meta.template.author }}
+{{ meta.template.url }}
+
+/* SITE */
+Doctype: HTML5
+Built with: Eleventy

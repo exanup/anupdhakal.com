@@ -12,7 +12,8 @@
 <meta name="theme-color" content="{{ meta.themeDark }}" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="{{ meta.themeLight }}" media="(prefers-color-scheme: light)" />
 <!-- Search Engines -->
-{% set robotsContent = "index,follow" if meta.allowIndexing else "noindex,nofollow" %}
+{# `noindex: true` in a page keeps it out of search engines on the live site too #}
+{% set robotsContent = "index,follow" if (meta.allowIndexing and not noindex) else ("noindex,follow" if meta.allowIndexing else "noindex,nofollow") %}
 <meta name="robots" content="{{ robotsContent }}" />
 <meta name="googlebot" content="{{ robotsContent }}" />
 <!-- Made with Eleventy! -->

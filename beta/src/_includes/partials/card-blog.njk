@@ -8,6 +8,7 @@
       imageKeys {
         "src": item.data.image,
         "alt": "",
+        "loading": cardLoading | default("lazy"),
         "widths": [480, 768, 1280],
         "sizes": "(min-width: 50rem) 600px, 88vw"
       }
@@ -26,7 +27,9 @@
       {% endfor %}
     </div>
   {% endif %}
-  <div slot="content" webc:nokeep>{{ item.data.description | markdownFormat | safe }}</div>
+  {% if item.data.description %}
+    <div slot="content" webc:nokeep>{{ item.data.description | markdownFormat | safe }}</div>
+  {% endif %}
 </custom-card>
 
 {% css "local" %}

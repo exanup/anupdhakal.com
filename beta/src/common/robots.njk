@@ -8,18 +8,20 @@ User-agent: *
 Disallow: /404.html
 
 Sitemap: {{ meta.url }}/sitemap.xml
-{%- endif %}
 
+{% endif %}
 {#-
   AI bot lists from https://github.com/ai-robots-txt/ai.robots.txt
   Toggled via meta.robots.allowAiCrawlers / allowAiAgents.
--#}
+  Taken out of the list, since they are search and link preview crawlers:
+  Applebot, Bravebot, PetalBot and facebookexternalhit.
+#}
 {%- if not meta.robots.allowAiCrawlers %}
 {%- set aiCrawlers = [
   'AI2Bot', 'AI2Bot-DeepResearchEval', 'AIWebIndex', 'AddSearchBot', 'Ai2Bot-Dolma',
   'Amazonbot', 'Amzn-SearchBot', 'Andibot', 'Anomura', 'ApifyBot',
-  'ApifyWebsiteContentCrawler', 'Applebot', 'Applebot-Extended', 'Aranet-SearchBot', 'Awario',
-  'AzureAI-SearchBot', 'Bravebot', 'Brightbot', 'Brightbot 1.0', 'BuddyBot',
+  'ApifyWebsiteContentCrawler', 'Applebot-Extended', 'Aranet-SearchBot', 'Awario',
+  'AzureAI-SearchBot', 'Brightbot', 'Brightbot 1.0', 'BuddyBot',
   'Bytespider', 'CCBot', 'Channel3Bot', 'ChatGLM-Spider', 'Claude-SearchBot',
   'Claude-Web', 'ClaudeBot', 'CloudVertexBot', 'Cloudflare-AutoRAG', 'Cotoyogi',
   'CragCrawler', 'Crawl4AI', 'Crawlspace', 'Datenbank Crawler', 'DeepSeekBot',
@@ -32,7 +34,7 @@ Sitemap: {{ meta.url }}/sitemap.xml
   'Lightpanda', 'LinerBot', 'Linguee Bot', 'LinkupBot', 'Meta-ExternalAgent',
   'MistralAI-Index', 'MistralAI-Training', 'MyCentralAIScraperBot', 'NagetBot', 'OAI-AdsBot',
   'OAI-SearchBot', 'OpenAI', 'PanguBot', 'Panscient', 'PerplexityBot',
-  'PetalBot', 'PhindBot', 'Poggio-Citations', 'Poseidon Research Crawler', 'QualifiedBot',
+  'PhindBot', 'Poggio-Citations', 'Poseidon Research Crawler', 'QualifiedBot',
   'Querit-SearchBot', 'QueritBot', 'QuillBot', 'QwenBot', 'Reflectionbot',
   'SBIntuitionsBot', 'Scrapy', 'SemrushBot-OCOB', 'SemrushBot-SWA', 'ShapBot',
   'Sidetrade indexer bot', 'Spider', 'TavilyBot', 'Terra Cotta', 'TerraCotta',
@@ -40,7 +42,7 @@ Sitemap: {{ meta.url }}/sitemap.xml
   'VelenPublicWebCrawler', 'WARDBot', 'WRTNBot', 'Webzio-Extended', 'YaK',
   'YandexAdditional', 'YandexAdditionalBot', 'YiyanBot', 'YouBot', 'ZanistaBot',
   'aiHitBot', 'amazon-QBusiness', 'amazon-kendra', 'anthropic-ai', 'atlassian-bot',
-  'bedrockbot', 'bigsur.ai', 'cohere-ai', 'cohere-training-data-crawler', 'facebookexternalhit',
+  'bedrockbot', 'bigsur.ai', 'cohere-ai', 'cohere-training-data-crawler',
   'iAskBot', 'iaskspider', 'iaskspider/2.0', 'imageSpider', 'img2dataset',
   'laion-huggingface-processor', 'meta-externalagent', 'meta-webindexer', 'netEstate Imprint Crawler', 'newsai',
   'omgili', 'omgilibot', 'panscient.com', 'quillbot.com', 'webzio-extended',

@@ -12,13 +12,20 @@ From `beta/`:
 | Install packages        | `npm install`                         |
 | Local site with reload  | `npm start`, then open `localhost:8080` |
 | Build into `beta/dist`  | `npm run build`                       |
-| Build for the live site | `ALLOW_INDEXING=true npm run build`   |
+| Build for the live site | `URL=https://anupdhakal.com ALLOW_INDEXING=true npm run build` |
+| Accessibility tests     | `npm run test:a11y`                   |
 
-Without `ALLOW_INDEXING=true`, every page tells search engines to stay away.
-Set it only for the live site.
+Two settings come from the build environment:
 
-The site address is still unset, so feeds, canonical tags and share tags say
-`http://localhost:8080`.
+-   `URL` is the site's address. Unset, it is `http://localhost:8080`.
+    Cloudflare Pages does not set it, so set it there.
+-   `ALLOW_INDEXING=true` opens the site to search engines. Without it every
+    page says `noindex`, and so does the `X-Robots-Tag` header.
+
+The build stops if `ALLOW_INDEXING=true` is set without a real `URL`, or if
+`ALLOW_INDEXING` is anything but `true` or `false`. It cannot tell when
+`ALLOW_INDEXING` was forgotten on the live site, so check that after the
+first deploy.
 
 ## Write a post
 
@@ -29,7 +36,6 @@ Add `beta/src/posts/<year>/<slug>/index.md`, with its images beside it.
 title: "Post title"
 description: "Shown under the title, on cards and in link previews."
 date: 2027-01-01T10:00:00.000Z
-permalink: /post-slug/index.html
 tags: ["Tag one", "Tag two"]
 image: "/posts/2027/post-slug/photo.jpg"
 alt: ""
@@ -38,7 +44,14 @@ alt: ""
 
 -   `image` is the featured photo. It is also the card photo and the link
     preview picture.
--   `permalink` keeps the post at the top level, like the old site.
+-   The address comes from the folder name: `posts/2027/my-post/` becomes
+    `/my-post/`. Editing the title never moves a post. A `permalink` line
+    overrides it.
+-   `date` is required. The build stops without it.
+-   `draft: true` keeps a post, and its photos, out of the build. Drafts
+    show while `npm start` runs.
+-   Tags that differ only by capitals, like `Github` and `GitHub`, share one
+    tag page. The first spelling found is shown.
 -   For a post written by someone else, add an author. It is used in the
     hidden search data, share tags and feeds:
 
@@ -50,8 +63,14 @@ alt: ""
 
 -   Dates are shown in UTC, as on the old site.
 -   A heading gets its link from its text. To pin one, write
-    `### Title {% raw %}{#my-id}{% endraw %}`. The `raw` tags are needed,
-    or the build reads `{#my-id}` as a comment and drops it.
+    `### Title {#my-id}`.
+-   Markdown files are plain text. `{{ }}` and `{% %}` in them are not run,
+    so code samples stay as written. Template tags only work in `.njk` files.
+-   Attributes go in braces at the end of a line and start with `.` or `#`,
+    or hold `=`: `{.wide}`, `{#my-id}`, `{loading="eager"}`. Other text in
+    braces, like `{username}`, stays text.
+-   Code can be fenced or indented by four spaces.
+-   Typed smileys like `:)` stay as typed.
 
 ## Images in posts
 
@@ -67,6 +86,11 @@ Write `![Caption text](photo.jpg)` on a line of its own. The build then:
     `![alt](photo.png){eleventy:formats="avif,webp,jpeg"}`.
 -   shows a blurred 64px copy while the real image loads. It sits inside the
     page, at about 1 KB per image. Images with see-through parts get none.
+-   keeps SVG as SVG, and GIF as GIF with a WebP copy, at their own size.
+-   puts a class or id written on the next line, like `{.wide}`, on the
+    figure.
+
+When the caption is the alt text, screen readers get it once, from the image.
 
 An image inside a sentence, a heading or a link stays a plain image, with no
 figure, caption or link.
@@ -99,6 +123,11 @@ A social link needs an icon with the same name in `src/assets/svg/platform/`.
 -   The title-card share image generator and the screenshot script.
 -   The Atkinson Hyperlegible and Red Hat Display fonts.
 -   "View this page on GitHub" links.
+-   Demo images, the template's funding file, the Netlify and Vercel config
+    files, and five unused packages.
+-   Emoji shortcuts in Markdown.
+-   The `<base>` tag, so in-page links work at any address.
+-   The template version in the footer.
 
 ### Markdown
 
@@ -144,6 +173,27 @@ A social link needs an icon with the same name in `src/assets/svg/platform/`.
     while after launch.
 -   Dark mode text is drawn at its true weight on macOS.
 
+### From the code review
+
+The [issue list](code-review-issues.md) has all 57. The larger changes:
+
+-   `_headers` and `_redirects` files for Cloudflare Pages
+    (`src/common/headers.njk`, `src/common/_redirects.njk`). The old sitemap
+    address redirects to the new one.
+-   `robots.txt` no longer blocks Applebot, Bravebot, PetalBot or Facebook's
+    link preview fetcher. AI training bots stay blocked.
+-   The sitemap lists every tag page. Pages without a written date carry no
+    date there.
+-   Hidden search data, the JSON feed and the manifest are written with a
+    `json` filter, so quotes in a title cannot break them.
+-   The 404 page stays out of search engines (`noindex: true` works on any
+    page).
+-   Post defaults moved to `src/posts/posts.11tydata.js`.
+-   Tag pages use the same cards as the blog, newest first.
+-   Code colours meet the 4.5:1 contrast minimum in both themes.
+-   `humans.txt` names the site's author and credits the template.
+-   Font licences sit beside the font files.
+
 ### Stock bugs fixed
 
 -   `humans.txt` link only worked from the home page.
@@ -156,8 +206,9 @@ A social link needs an icon with the same name in `src/assets/svg/platform/`.
 
 Each change was built and checked with a link checker over all 18 pages, and
 most were reviewed before commit. Screenshots and layout measurements used a
-browser test tool that has since been deleted. Not done yet: the template's
-accessibility tests, a check on a real phone, and the repo's commit hook.
+browser test tool that has since been deleted. The template's accessibility
+tests pass on nine pages (2027-01-01, one colour theme only). Not done
+yet: a check on a real phone, and the repo's commit hook.
 
 ## Not done
 

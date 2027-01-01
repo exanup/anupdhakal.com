@@ -1,11 +1,12 @@
-export const url = process.env.URL || 'http://localhost:8080';
+// The site's address, with no ending slash. Set URL on the host: Cloudflare Pages does not set it.
+export const url = (process.env.URL || 'http://localhost:8080').trim().replace(/\/+$/, '');
 // Extract domain from `url`
 export const domain = new URL(url).hostname;
 export const siteName = "Anup Dhakal";
 export const siteDescription =
   "Personal blog by Anup Dhakal - Kathmandu-based software engineer, who loves working remotely! Currently employed at Penji. Previously at Leapfrog, Microsoft, and Technorio.";
 export const siteType = 'Person'; // schema
-export const locale = 'en_EN';
+export const locale = 'en_US'; // used for og:locale
 export const lang = 'en';
 export const skipContent = 'Skip to content';
 // for the site content author, used in <head> meta and post h-card microformat
@@ -17,12 +18,12 @@ export const author = {
     // loop over verified rel=me profiles in the HTML <head>
   ]
 };
-// for the site developer, used for footer credits and humans.txt info
-export const creator = {
-  name: 'Lene Saile', // i.e. Lene Saile - creator's (developer) name.
-  email: 'hola@lenesaile.com',
-  website: 'https://www.lenesaile.com',
-  social: 'https://front-end.social/@lene'
+// the template this site is built on, credited in the footer and in humans.txt
+export const template = {
+  name: 'Eleventy Excellent',
+  url: 'https://github.com/madrilene/eleventy-excellent',
+  author: 'Lene Saile',
+  authorUrl: 'https://www.lenesaile.com'
 };
 export const pathToSvgLogo = 'src/assets/svg/misc/logo.svg'; // used for favicon generation
 export const themeColor = '#dd4462'; // used in manifest, for example primary color value
@@ -85,10 +86,18 @@ export const themeSwitch = {
 export const greenweb = {
   // https://carbontxt.org/
   disclosures: [],
-  services: [{domain: 'netlify.com', serviceType: 'cdn'}]
+  services: [{domain: 'cloudflare.com', serviceType: 'cdn'}]
 };
 // Search engines are blocked unless the build sets ALLOW_INDEXING=true (production only).
-export const allowIndexing = process.env.ALLOW_INDEXING === 'true';
+const indexingFlag = (process.env.ALLOW_INDEXING || '').trim().toLowerCase();
+if (!['', 'true', 'false'].includes(indexingFlag)) {
+  throw new Error(`ALLOW_INDEXING must be "true" or "false", got "${process.env.ALLOW_INDEXING}"`);
+}
+export const allowIndexing = indexingFlag === 'true';
+// A site open to search engines must not carry the local address in its tags, sitemap and feeds.
+if (allowIndexing && /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(url)) {
+  throw new Error('ALLOW_INDEXING=true needs URL set to the live address, such as https://anupdhakal.com');
+}
 export const robots = {
   // AI bot user agents live in `src/common/robots.njk` (sourced from
   // https://github.com/ai-robots-txt/ai.robots.txt).

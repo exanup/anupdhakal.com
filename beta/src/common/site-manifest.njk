@@ -5,9 +5,9 @@ excludeFromSitemap: true
 ---
 {
   "id": "/",
-  "name": "{{ meta.siteName }} - {{ meta.siteDescription }}",
-  "short_name": "{{ meta.siteName }}",
-  "start_url": "{{ meta.url }}",
+  "name": {{ meta.siteName | json | safe }},
+  "short_name": {{ meta.siteName | json | safe }},
+  "start_url": "/",
   "icons": [
     {
       "src": "/icon-192x192.png",

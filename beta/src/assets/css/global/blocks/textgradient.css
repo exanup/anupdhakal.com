@@ -13,3 +13,12 @@
   background-repeat: repeat;
   background-clip: text;
 }
+
+/* Browsers leave backgrounds out of print, which would leave these titles blank. */
+@media print {
+  .gradient-text,
+  .gradient-text-linear {
+    color: var(--color-text);
+    background: none;
+  }
+}

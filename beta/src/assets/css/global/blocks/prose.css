@@ -93,10 +93,12 @@
   display: block;
   inline-size: fit-content;
   max-inline-size: 100%;
+  /* an image narrower than the column sits in the middle, above its centred caption */
+  margin-inline: auto;
 }
 
 .prose figcaption {
   margin-block-start: var(--space-xs);
   font-size: var(--size-step-min-1);
-  color: var(--color-text-light);
+  color: var(--color-text-accent);
 }

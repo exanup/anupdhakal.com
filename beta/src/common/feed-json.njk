@@ -5,14 +5,14 @@ excludeFromSitemap: true
 ---
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": "{{ meta.blog.name }}",
+  "title": {{ meta.blog.name | json | safe }},
   "language": "{{ meta.lang or page.lang }}",
   "home_page_url": "{{ meta.url | addPathPrefixToFullUrl }}",
   "feed_url": "{{ permalink | htmlBaseUrl(meta.url) }}",
-  "description": "{{ meta.blog.description }}",
+  "description": {{ meta.blog.description | json | safe }},
   "authors": [
     {
-      "name": "{{ meta.author.name }}"
+      "name": {{ meta.author.name | json | safe }}
     }
   ],
   "items": [
@@ -22,9 +22,9 @@ excludeFromSitemap: true
     {
       "id": "{{ absolutePostUrl }}",
       "url": "{{ absolutePostUrl }}",
-      "title": "{{ post.data.title }}",
+      "title": {{ post.data.title | json | safe }},
       "content_html": {% if post.content %}{{ post.content | renderTransforms(post.data.page, meta.url) | dump | safe }}{% else %}""{% endif %},
-      {% if post.data.author.name %}"authors": [{"name": {{ post.data.author.name | dump | safe }}}],{% endif %}
+      {% if post.data.author.name %}"authors": [{"name": {{ post.data.author.name | json | safe }}}],{% endif %}
       "date_published": "{{ post.date | dateToRfc3339 }}"
     }
     {% if not loop.last %},{% endif %}

@@ -18,7 +18,7 @@ blog:
   <article class="full | region">
     <div class="prose wrapper flow">
       <p>Software Engineer</p>
-      {% imageKeys { "src": "/assets/images/anupdhakal-sideway.jpg", "alt": "Anup Dhakal", "loading": "eager" } %}
+      {% imageKeys { "src": "/assets/images/anupdhakal-sideway.jpg", "alt": "Anup Dhakal", "loading": "eager", "fetchpriority": "high" } %}
       {% set intro %}
 He is a Kathmandu-based software engineer, who loves working remotely! Currently
 employed at [Penji](https://www.penjiapp.com/). Previously at
@@ -29,10 +29,12 @@ employed at [Penji](https://www.penjiapp.com/). Previously at
       <p><a class="button" href="/about/"><span>Know more</span></a></p>
       <nav class="cluster" aria-label="Find me elsewhere">
         {% for key, value in personal.platforms %}
-          <a class="no-indicator button" data-button-icon href="{{ value }}" rel="me">
-            <span class="visually-hidden">{{ key | capitalize }}</span>
-            {% svg 'platform/' + key %}
-          </a>
+          {% if value != "" %}
+            <a class="no-indicator button" data-button-icon href="{{ value }}" rel="me">
+              <span class="visually-hidden">{{ personal.labels[key] or (key | capitalize) }}</span>
+              {% svg 'platform/' + key %}
+            </a>
+          {% endif %}
         {% endfor %}
       </nav>
     </div>

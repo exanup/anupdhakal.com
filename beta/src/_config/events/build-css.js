@@ -25,12 +25,16 @@ const buildCss = async (inputPath, outputPaths) => {
     cssnano
   ]).process(inputContent, {from: inputPath});
 
+  // These files are pulled into pages with a Nunjucks include, which reads "{#" as the start of a comment.
+  // Minified CSS such as "@media print{#main{…}}" would stop the build, so keep the two characters apart.
+  const css = result.css.replaceAll('{#', '{ #');
+
   for (const outputPath of outputPaths) {
     await fs.mkdir(path.dirname(outputPath), {recursive: true});
-    await fs.writeFile(outputPath, result.css);
+    await fs.writeFile(outputPath, css);
   }
 
-  return result.css;
+  return css;
 };
 
 export const buildAllCss = async () => {

@@ -1,6 +1,7 @@
 // Shows a tiny blurred copy of each image while the real one loads.
 // The copy is 64px wide and sits inside the page, so it needs no extra download.
 
+import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -26,8 +27,15 @@ const build = async file => {
 // Returns a style value, or '' when the file can't be read or isn't a plain raster image.
 export const placeholderStyle = file => {
   if (!/\.(jpe?g|png|webp|avif)$/i.test(file)) return Promise.resolve('');
-  if (!cache.has(file)) cache.set(file, build(file).catch(() => ''));
-  return cache.get(file);
+  // keyed by the file's time too, so a replaced image gets a new placeholder while `npm start` runs
+  let key = file;
+  try {
+    key = `${file}:${fs.statSync(file).mtimeMs}`;
+  } catch {
+    return Promise.resolve('');
+  }
+  if (!cache.has(key)) cache.set(key, build(file).catch(() => ''));
+  return cache.get(key);
 };
 
 // Body images. Runs before the image plugin (priority -1), while src still names the source file.
@@ -43,6 +51,8 @@ export const imagePlaceholders = eleventyConfig => {
       await Promise.all(
         images.map(async node => {
           delete node.attrs['data-placeholder'];
+          // feeds: readers drop inline styles, so the placeholder would only add weight
+          if (context.baseHref) return;
           let src = (node.attrs.src || '').replace(/[?#].*$/, '');
           try {
             src = decodeURI(src);

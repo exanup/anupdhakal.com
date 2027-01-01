@@ -1,0 +1,32 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+---
+# Response headers for Cloudflare Pages. Other hosts ignore this file.
+/*
+  Content-Security-Policy: upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: autoplay=(), camera=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), publickey-credentials-get=()
+{%- if not meta.allowIndexing %}
+  X-Robots-Tag: noindex
+{%- endif %}
+
+# These file names carry a code that changes with the content, so browsers may keep them for a year.
+/assets/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/share/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The template's own pictures keep their names, so a day only.
+/assets/images/template/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+# Font files keep their names, so a shorter time.
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000

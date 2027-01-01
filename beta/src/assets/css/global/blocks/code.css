@@ -1,11 +1,32 @@
+/* Each colour has at least 4.5:1 contrast on the code background of its theme. */
 :root {
-  --color-code-orange: hsl(30, 70%, 60%);
-  --color-code-blue: var(--color-secondary);
-  --color-code-indigo: hsl(260, 48%, 56%);
-  --color-code-violet: hsl(314, 70%, 60%);
-  --color-code-pink: hsl(350, 70%, 60%);
-  --color-code-gray: hsl(0, 0%, 58%);
+  --color-code-orange: hsl(30, 70%, 32%);
+  --color-code-blue: hsl(226, 70%, 50%);
+  --color-code-indigo: hsl(260, 48%, 51%);
+  --color-code-violet: hsl(314, 70%, 39%);
+  --color-code-pink: hsl(350, 70%, 42%);
+  --color-code-gray: hsl(0, 0%, 37%);
   --color-code-bg: color-mix(in oklab, var(--color-bg) 92%, black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-code-orange: hsl(30, 70%, 60%);
+    --color-code-blue: hsl(226, 70%, 67%);
+    --color-code-indigo: hsl(260, 48%, 67%);
+    --color-code-violet: hsl(314, 70%, 63%);
+    --color-code-pink: hsl(350, 70%, 65%);
+    --color-code-gray: hsl(0, 0%, 58%);
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-code-orange: hsl(30, 70%, 60%);
+  --color-code-blue: hsl(226, 70%, 67%);
+  --color-code-indigo: hsl(260, 48%, 67%);
+  --color-code-violet: hsl(314, 70%, 63%);
+  --color-code-pink: hsl(350, 70%, 65%);
+  --color-code-gray: hsl(0, 0%, 58%);
 }
 
 code,

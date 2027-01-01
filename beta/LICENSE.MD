@@ -36,9 +36,13 @@ SOFTWARE.
 
 ### SIL OPEN FONT LICENSE
 
-The Fonts **Red Hat Display** and **Atkinson Hyperlegible** are licensed under the SIL License, Version 1.1.
+The fonts **Signika** and **Faustina** are licensed under the SIL Open Font License, Version 1.1.
 
-Copyright (c) Red Hat, Inc. and (c) Braille Institute.
+- Signika: Copyright 2018 The Signika Project Authors (https://github.com/googlefonts/Signika)
+- Faustina: Copyright 2016 The Faustina Project Authors (https://github.com/Omnibus-Type/Faustina)
+
+The full licence text sits beside the font files, in `src/assets/fonts/signika/OFL.txt` and
+`src/assets/fonts/faustina/OFL.txt`, and is published with them.
 
 This license allows
 

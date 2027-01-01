@@ -2,7 +2,7 @@
 
 Full review of the new site in `beta/`, run on 2027-01-01 at commit `79ac11f`,
 plus a check of the built pages. Every finding is listed, big or small. Each
-was then checked against the code or the build.
+was checked against the code or the build, then fixed.
 
 **The goal used to rank them:** move the site without losing what the old one
 had. Same addresses, same content, found by search engines, good link previews,
@@ -10,22 +10,96 @@ plain static files, and no dependence on Netlify.
 
 ## Result
 
-| Verdict                                   | Count |
-| ----------------------------------------- | ----- |
-| Valid, checked by me                      | 39    |
-| Valid by the reviewer's test, not rerun   | 12    |
-| Plausible, needs a browser to confirm     | 4     |
-| Real but not worth fixing                 | 2     |
-| False positive                            | 0     |
+| Status                            | Count |
+| --------------------------------- | ----- |
+| Fixed                             | 56    |
+| Left for the design phase         | 1 (part of B9) plus D1 |
+| Needs the live host               | D2, and a recheck of A7 and A17 |
+| False positive                    | 0     |
 
-No finding was wrong outright. Two overstate their effect, noted below.
-Nothing is fixed yet.
+All fixes were built and checked in the built pages. Page text and heading
+links are unchanged, apart from the changes listed here. The link checker
+finds 0 broken links, and the accessibility tests pass.
 
-**Source** says where the problem comes from: *stock* is the template's own
+**Source** says where the problem came from: *stock* is the template's own
 code, *ours* is code added during the migration, *leftover* is template content
 we did not clean up.
 
-## A. Fix before launch
+## How each was fixed
+
+| ID | Fix |
+| -- | --- |
+| A1 | The build stops if indexing is on without a real address, or if the switch has a bad value. An ending slash on the address is dropped. |
+| A2 | Applebot, Bravebot, PetalBot and `facebookexternalhit` taken off the block list. Amazonbot and FacebookBot stay blocked: both collect for AI training. |
+| A3 | All tag pages and later blog pages are in the sitemap. |
+| A4 | `@id` filled in. All JSON written with a `json` filter. |
+| A5 | `noindex: true` on the 404 page. |
+| A6 | Line break restored. |
+| A7 | `_headers` file added. HSTS is set without `includeSubDomains`, so other subdomains are not forced to HTTPS. Body images are now written to `/assets/images/`, so they get the year-long cache too. |
+| A8 | `humans.txt` names the site's author and credits the template. The footer credit to the template author stays. |
+| A9 | Licence file corrected. `OFL.txt` added beside each font. |
+| A10 | Address comes from the folder name. |
+| A11 | Markdown no longer runs through the template engine. |
+| A12 | Cards skip a missing description. |
+| A13 | The build stops when a post has no date. |
+| A14 | Tags are matched by their address. Note: `C`, `C#` and `C++` would share one page. |
+| A15 | Only written dates go in the sitemap. |
+| A16 | Each step runs even if another fails. |
+| A17 | `<base>` tag removed. |
+| B1 | Uses the existing accent colour. |
+| B2 | Version removed. `package.json` carries this site's name. |
+| B3 | Empty landmark removed. |
+| B4 | Blog is marked while reading a post. |
+| B5 | Tag pages use the blog cards, newest first. |
+| B6 | Narrow images are centred above their caption. |
+| B7 | Serif covers tables, footnotes and collapsed sections. A one-line quote keeps the serif. |
+| B8 | Stray rule removed. |
+| B9 | Code colours now 4.7:1 or better in both themes. **Not fixed:** the gold in gradient titles, left for the design phase. |
+| B10 | Both colour tags are updated. |
+| B11 | A caption that repeats the alt text is hidden from screen readers. |
+| B12 | Labels in `personal.yaml`. Empty links skipped on home. |
+| B13 | About headings are now second level. Their links are unchanged. |
+| B14 | Posts sit in an `<article>`. The three stock size rules that would have changed heading sizes were removed. |
+| B15 | `en_US` for social sites, `en` for search data. |
+| B16 | Manifest name is the site name. |
+| B17 | Icon is 512px with a solid background. Still the template's star. |
+| B18 | Says Cloudflare. |
+| B19 | Deleted. |
+| B20 | Exempts `anupdhakal.com`. |
+| B21 | Fallback is the 1024px file. |
+| B22 | First blog card loads at once. Home and featured photos ask for high priority. |
+| B23 | Feeds carry no placeholders. |
+| B24 | Normal letter spacing and kerning on post text. |
+| B25 | Print rule added. Not checked in a print preview. |
+| B26 | Links that open a file are left out of prefetching. Not checked in Chrome's network panel. |
+| C1 | Drafts are left out before anything is made from them. |
+| C2 | SVG and GIF keep their format and size. |
+| C3 | Emoji plugin removed. |
+| C4 | Plain text in braces stays text. |
+| C5 | Indented code works. |
+| C6 | Attribute values are escaped. |
+| C7 | Only top-level headings are listed. A skipped level no longer splits the list. |
+| C8 | Table styles load on posts. |
+| C9 | Compiled CSS keeps `{` and `#` apart. Scripts are not covered. |
+| C10 | More file types watched. Placeholder cache follows the file's time. |
+| C11 | The test script stops its server. |
+| C12 | Entry matches the installed version. |
+| C13 | The class goes on the figure. |
+| C14 | `./src/` paths work. Other values stop the build. |
+| D3 | Run: 0 errors on home, about, blog, contact, three posts, tags and 404. |
+
+## Still open
+
+-   **B9, gradient titles:** gold on the light background is 1.6:1. Design phase.
+-   **D1:** favicon, logo and manifest colour are the template's. Design phase.
+-   **D2:** old addresses have no ending slash. Test on Cloudflare.
+-   **A7 and A17:** check the headers and in-page links on Cloudflare.
+-   **B25 and B26:** check once in a browser.
+-   Forgetting `ALLOW_INDEXING` on the live site cannot be caught by the build.
+
+## The issues
+
+### A. Launch blockers
 
 These touch the goal directly.
 
@@ -49,7 +123,7 @@ These touch the goal directly.
 | A16 | The cleanup worker stops halfway if clearing the old saved pages fails. It then never removes itself or reloads tabs. | ours | Valid |
 | A17 | In-page links on the 404 page go to `/404.html#…`, because of the `<base>` tag. Other pages depend on the host redirecting to the ending-slash address. Test on Cloudflare. | stock | Valid for 404, host-dependent otherwise |
 
-## B. Visible on the site today
+### B. Visible on the site
 
 | ID  | Issue | Source | Verdict |
 | --- | ----- | ------ | ------- |
@@ -80,7 +154,7 @@ These touch the goal directly.
 | B25 | Printing a post may lose its gradient title. | stock | Plausible, needs a browser |
 | B26 | Hovering a body image may make Chrome fetch its full-size file early. | ours | Plausible, needs a browser |
 
-## C. Only matters for future posts or local work
+### C. Future posts and local work
 
 | ID  | Issue | Source | Verdict |
 | --- | ----- | ------ | ------- |
@@ -99,19 +173,10 @@ These touch the goal directly.
 | C13 | A class written on the line under a lone image is dropped. | ours | Real, not worth fixing. Nothing needs it. |
 | C14 | A featured photo path starting with `./src/` shares the default photo in link previews. | ours | Real, not worth fixing. Posts use `/…` paths. |
 
-## Found outside the review
+### Found outside the review
 
 | ID  | Issue | Verdict |
 | --- | ----- | ------- |
 | D1  | The favicon, logo and manifest colour are still the template's star and pink. Design phase. | Valid |
 | D2  | Old addresses have no ending slash, new ones do. Already in the plan as a host test. | Valid, open |
 | D3  | The accessibility tests have not been run. | Open |
-
-## Suggested order
-
-1.  A1 to A6 and A8 to A16: small fixes, all in files we already changed.
-2.  B1 to B8, B10 to B12, B14 to B23: small fixes.
-3.  C1 to C11: small fixes and a few notes in the site guide.
-4.  A7, A17 and D2 with the Cloudflare deployment.
-5.  B9, B17, B24 to B26 and D1 in the design phase, with a browser to check.
-6.  B13 only if the owner wants to edit content.

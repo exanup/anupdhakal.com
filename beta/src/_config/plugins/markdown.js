@@ -3,7 +3,6 @@ import markdownIt from 'markdown-it';
 import markdownitAbbr from 'markdown-it-abbr';
 import markdownItAnchor from 'markdown-it-anchor';
 import markdownItAttrs from 'markdown-it-attrs';
-import {full as markdownItEmoji} from 'markdown-it-emoji';
 import markdownItFootnote from 'markdown-it-footnote';
 import markdownItLinkAttributes from 'markdown-it-link-attributes';
 import markdownitMark from 'markdown-it-mark';
@@ -13,10 +12,28 @@ import {slugifyString} from '../filters/slugify.js';
 // Screenshots (PNG) stay PNG so text stays sharp. Photos get AVIF, WebP and JPEG.
 // PNGs are cut to 256 colours (see eleventy.config.js). For a photo saved as PNG, override it:
 // ![alt](photo.png){eleventy:formats="avif,webp,jpeg"}
+// Drawings (SVG) and animations (GIF) keep their own format and size.
+const keepsOwnSize = src => /\.(svg|gif)([?#].*)?$/i.test(src);
 const bodyImage = {
-  widths: '480,768,1024,1536,2048,auto',
+  widths: src => (keepsOwnSize(src) ? 'auto' : '480,768,1024,1536,2048,auto'),
   sizes: '(min-width: 70rem) 1024px, 88vw',
-  formats: src => (/\.png$/i.test(src) ? 'png' : 'avif,webp,jpeg')
+  formats: src => {
+    if (/\.svg([?#].*)?$/i.test(src)) return 'svg';
+    if (/\.gif([?#].*)?$/i.test(src)) return 'webp,gif';
+    return /\.png([?#].*)?$/i.test(src) ? 'png' : 'avif,webp,jpeg';
+  }
+};
+
+// Words in curly braces at the end of a line, like "replace {username}", are text, not attributes.
+// Attributes start with . or # or hold an = sign: {.wide} {#my-id} {loading="eager"}
+const plainBraces = /\{(?![.#])([^{}=]*)\}/g;
+const braceMark = '\uE000';
+const eachText = (state, change) => {
+  state.tokens.forEach(token => {
+    (token.children || []).forEach(child => {
+      if (child.type === 'text') child.content = change(child.content);
+    });
+  });
 };
 
 export const markdownLib = markdownIt({
@@ -25,8 +42,16 @@ export const markdownLib = markdownIt({
   linkify: true,
   typographer: true
 })
-  .disable('code')
   .use(markdownItAttrs)
+  .use(md => {
+    // markdown-it-attrs would swallow plain text in braces, so hide it from that plugin and put it back after.
+    md.core.ruler.before('curly_attributes', 'protect_plain_braces', state => {
+      eachText(state, content => content.replace(plainBraces, `${braceMark}$1}`));
+    });
+    md.core.ruler.after('curly_attributes', 'restore_plain_braces', state => {
+      eachText(state, content => content.replaceAll(braceMark, '{'));
+    });
+  })
   .use(markdownItAnchor, {
     slugify: slugifyString,
     tabIndex: false,
@@ -46,7 +71,6 @@ export const markdownLib = markdownIt({
       }
     }
   ])
-  .use(markdownItEmoji)
   .use(markdownItFootnote)
   .use(markdownitMark)
   .use(markdownitAbbr)
@@ -57,7 +81,8 @@ export const markdownLib = markdownIt({
       state.tokens.forEach((token, i, all) => {
         const loneImage = token.type === 'inline' && token.children.length === 1 && token.children[0].type === 'image';
         if (loneImage && all[i - 1]?.type === 'paragraph_open') {
-          token.children[0].meta = {...token.children[0].meta, alone: true};
+          // a class or id written on the line below the image belongs to the figure
+          token.children[0].meta = {...token.children[0].meta, alone: true, figureAttrs: all[i - 1].attrs || []};
           all[i - 1].hidden = true;
           all[i + 1].hidden = true;
         }
@@ -76,7 +101,7 @@ export const markdownLib = markdownIt({
 
       const attributes = (token.attrs || []).filter(([key]) => !['src', 'alt', 'title'].includes(key));
       const has = name => attributes.some(([key]) => key === name);
-      if (!has('eleventy:widths')) attributes.push(['eleventy:widths', bodyImage.widths]);
+      if (!has('eleventy:widths')) attributes.push(['eleventy:widths', bodyImage.widths(src)]);
       if (!has('eleventy:formats')) attributes.push(['eleventy:formats', bodyImage.formats(src)]);
       if (!has('sizes')) attributes.push(['sizes', `auto, ${bodyImage.sizes}`]);
 
@@ -84,8 +109,11 @@ export const markdownLib = markdownIt({
       const imgTag = `<img src="${escape(src)}" alt="${escape(alt)}" data-placeholder ${attributesString}>`;
       if (!token.meta?.alone) return imgTag;
 
+      // When the caption repeats the alt text, a screen reader gets it once, from the image.
+      const repeated = caption === alt ? ' aria-hidden="true"' : '';
       const link = `<a href="${escape(src)}" target="_blank" rel="noopener" data-full-image>${imgTag}</a>`;
-      const figcaption = caption ? `<figcaption>${escape(caption)}</figcaption>` : '';
-      return `<figure>${link}${figcaption}</figure>`;
+      const figcaption = caption ? `<figcaption${repeated}>${escape(caption)}</figcaption>` : '';
+      const figureAttrs = (token.meta.figureAttrs || []).map(([key, value]) => ` ${key}="${escape(value)}"`).join('');
+      return `<figure${figureAttrs}>${link}${figcaption}</figure>`;
     };
   });

@@ -4,7 +4,7 @@ schema: BlogPosting
 ---
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
-  <div class="wrapper flow prose">
+  <article class="wrapper flow prose">
     <h1 class="gradient-text">{{ title }}</h1>
 
     {% if image %}
@@ -15,6 +15,7 @@ schema: BlogPosting
           "alt": alt or "",
           "credit": credit,
           "loading": "eager",
+          "fetchpriority": "high",
           "containerClass": "feature",
           "widths": [480, 768, 1024, 1280, 1920, 2560],
           "sizes": "(min-width: 84rem) 1248px, 88vw"
@@ -28,7 +29,7 @@ schema: BlogPosting
         <span class="button" data-button-size="small" data-button-variant="tertiary"><span>draft</span></span>
       {%- endif %}
       <!-- date -->
-      {% set definedDate = date %} {% include "partials/date.njk" %}
+      {% set definedDate = page.date %} {% include "partials/date.njk" %}
       {%
         if tags.length >
         1
@@ -61,7 +62,7 @@ schema: BlogPosting
       </nav>
     {% endif %}
     {% include 'partials/edit-on.njk' %}
-  </div>
+  </article>
 
   <!--  h-card infos: https://indieweb.org/authorship -->
   <div hidden class="h-entry">
@@ -84,4 +85,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- include 'css/footnotes.css' -%}
+  {%- include 'css/table.css' -%}
 {%- endcss -%}
