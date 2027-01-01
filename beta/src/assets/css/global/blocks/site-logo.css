@@ -1,5 +1,7 @@
 .button.logo {
   --button-gap: var(--space-xs);
+  /* the logo is drawn with fine detail, so it is larger than a normal button icon */
+  --button-icon-size: 1.5em;
   --button-padding: var(--space-s) 0;
   --button-decoration-line: none;
   --button-selected-decoration-color: transparent;
