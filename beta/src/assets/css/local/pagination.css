@@ -1,0 +1,10 @@
+.pagination {
+  --gutter: var(--space-xs-s);
+}
+
+.pagination .button[data-button-variant='ghost'] {
+  --button-border-color: var(--color-bg-accent);
+  --button-selected-bg: var(--color-secondary);
+  --button-selected-color: var(--color-light);
+  --button-selected-border-color: var(--color-secondary);
+}

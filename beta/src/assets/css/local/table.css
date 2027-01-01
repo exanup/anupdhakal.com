@@ -1,0 +1,57 @@
+table-saw {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+table {
+  border: var(--stroke);
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+th {
+  text-align: left;
+  font-weight: var(--font-bold);
+  line-height: var(--leading-fine);
+}
+
+thead th {
+  padding-block: var(--space-s);
+}
+
+td,
+th {
+  padding: var(--space-xs);
+  min-inline-size: 10rem;
+  overflow-wrap: anywhere;
+}
+
+th:not(:only-of-type) {
+  border-block-end: var(--stroke);
+  background: var(--color-bg-accent);
+}
+
+th:only-of-type {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 2px,
+    color-mix(in oklab, var(--color-text) 12%, transparent) 3px,
+    color-mix(in oklab, var(--color-text) 2%, transparent) 4px
+  );
+}
+
+tr:not(:first-of-type) {
+  border-block-start: var(--stroke);
+}
+
+@media screen(sm) {
+  :is(th, td) ~ :is(th, td) {
+    border-inline-start: var(--stroke);
+  }
+
+  tr + tr :is(th, td) {
+    border-block-start: var(--stroke);
+  }
+}

@@ -1,0 +1,196 @@
+/* based on Andy Bell's article: https://piccalil.li/blog/how-i-build-a-button-component/ */
+
+.button {
+  --button-bg: var(--color-text);
+  --button-color: color-mix(in oklab, var(--button-bg) 10%, var(--color-bg));
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 90%, var(--color-bg));
+  --button-hover-color: var(--button-color);
+  --button-selected-bg: var(--button-bg);
+  --button-selected-color: var(--button-hover-color);
+  --button-border-width: var(--stroke-width);
+  --button-border-style: solid;
+  --button-border-color: color-mix(in oklab, var(--button-bg) 80%, var(--color-text));
+  --button-hover-border-color: var(--button-hover-bg);
+  --button-selected-border-color: var(--button-selected-bg);
+  --button-radius: var(--border-radius-small);
+  --button-gap: var(--space-xs);
+  --button-block-padding: var(--space-s);
+  --button-inline-padding: var(--space-m);
+  --button-padding: var(--button-block-padding) var(--button-inline-padding);
+  --button-font-family: var(--font-body);
+  --button-font-weight: var(--font-regular);
+  --button-font-size: var(--size-step-0);
+  --button-text-transform: none;
+  --button-tracking: normal;
+  --button-icon-size: 1.2cap;
+  --button-transition: var(--transition-duration) var(--transition-timing);
+  --button-decoration-line: none;
+  --button-decoration-color: transparent;
+  --button-hover-decoration-color: transparent;
+  --button-selected-decoration-color: transparent;
+  --button-decoration-thickness: var(--stroke-width);
+  --button-underline-offset: var(--underline-offset);
+  --button-focus-color: var(--button-bg);
+  --focus-color: var(--button-focus-color);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-gap);
+  padding: var(--button-padding);
+  background: var(--button-bg);
+  color: var(--button-color);
+  border-width: var(--button-border-width);
+  border-style: var(--button-border-style);
+  border-color: var(--button-border-color);
+  border-radius: var(--button-radius);
+  text-decoration-line: var(--button-decoration-line);
+  text-decoration-color: var(--button-decoration-color);
+  text-decoration-thickness: var(--button-decoration-thickness);
+  text-underline-offset: var(--button-underline-offset);
+  font-family: var(--button-font-family);
+  font-weight: var(--button-font-weight);
+  font-size: var(--button-font-size);
+  line-height: var(--leading-flat);
+  text-transform: var(--button-text-transform);
+  letter-spacing: var(--button-tracking);
+  transition:
+    border-color var(--button-transition),
+    background-color var(--button-transition),
+    color var(--button-transition),
+    text-decoration-color var(--button-transition);
+}
+
+.button > span {
+  text-box: trim-both cap alphabetic;
+}
+
+.button svg {
+  block-size: var(--button-icon-size);
+}
+
+.button:active:not([data-button-variant^='text']) {
+  transform: scale(99%);
+}
+
+/* Variants */
+.button[data-button-variant='primary'] {
+  --button-bg: var(--color-primary);
+  --button-color: var(--color-light);
+  --button-color: color-mix(in oklab, var(--color-primary) 5%, var(--color-light));
+}
+
+.button[data-button-variant='secondary'] {
+  --button-bg: var(--color-secondary);
+  --button-color: var(--color-light);
+  --button-color: color-mix(in oklab, var(--color-secondary) 5%, var(--color-light));
+}
+
+.button[data-button-variant='tertiary'] {
+  --button-bg: var(--color-tertiary);
+  --button-color: var(--color-dark);
+  --button-color: color-mix(in oklab, var(--color-tertiary) 10%, var(--color-dark));
+}
+
+.button[data-button-variant='ghost'] {
+  --button-bg: var(--color-bg);
+  --button-border-color: var(--color-bg-accent-2);
+  --button-color: var(--color-text);
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 95%, var(--color-text));
+  --button-hover-color: var(--button-color);
+  --button-hover-border-color: var(--button-border-color);
+  --button-selected-border-color: var(--color-text);
+  --button-focus-color: var(--button-color);
+}
+
+/* Text / text-underline: underline via decoration-color (never removed) */
+.button[data-button-variant='text'],
+.button[data-button-variant='text-underline'] {
+  --button-bg: transparent;
+  --button-hover-bg: transparent;
+  --button-border-width: 0;
+  --button-border-color: transparent;
+  --button-color: var(--color-text);
+  --button-hover-color: var(--color-text);
+  --button-block-padding: var(--space-xs);
+  --button-inline-padding: var(--space-2xs);
+  --button-radius: var(--border-radius-medium);
+  --button-decoration-line: underline;
+  --button-hover-decoration-color: var(--color-mid);
+  --button-selected-decoration-color: var(--color-text);
+  --button-focus-color: var(--button-color);
+}
+
+.button[data-button-variant='text'] {
+  --button-decoration-color: transparent;
+}
+
+.button[data-button-variant='text-underline'] {
+  --button-decoration-color: var(--color-bg-accent-2);
+}
+
+/* Size steps */
+.button[data-button-size='small'] {
+  --button-radius: var(--border-radius-small);
+  --button-font-size: var(--size-step-min-2);
+  --button-block-padding: var(--space-xs);
+  --button-inline-padding: var(--space-s);
+  --button-text-transform: uppercase;
+  --button-tracking: var(--tracking-wide);
+}
+
+.button[data-button-size='large'] {
+  --button-font-size: var(--size-step-1);
+  --button-block-padding: var(--space-m);
+  --button-inline-padding: var(--space-l);
+  --button-font-weight: var(--font-bold);
+}
+/* Radius steps */
+.button[data-button-radius='hard'] {
+  --button-radius: 0;
+}
+
+.button[data-button-radius='full'] {
+  --button-radius: 50%;
+}
+
+/* icon only */
+.button[data-button-icon] {
+  --button-padding: calc(var(--button-block-padding) / 1.5);
+  aspect-ratio: 1;
+  display: inline-grid;
+  place-items: center;
+}
+
+.button[data-button-icon]:not([data-button-variant]) {
+  --button-bg: var(--color-bg);
+  --button-border-color: var(--color-bg);
+  --button-color: var(--color-text);
+  --button-hover-color: var(--color-primary);
+  --button-radius: 50%;
+  --button-focus-color: var(--button-color);
+}
+
+/* states: disabled, selected, hover */
+.button[aria-disabled='true'],
+.button[disabled] {
+  --button-decoration-color: transparent;
+  opacity: 0.7;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.button[aria-current='page'],
+.button[aria-pressed='true'],
+.button[data-state='active'] {
+  background: var(--button-selected-bg);
+  color: var(--button-selected-color);
+  text-decoration-color: var(--button-selected-decoration-color);
+  border-color: var(--button-selected-border-color);
+}
+
+.button:hover {
+  background: var(--button-hover-bg);
+  color: var(--button-hover-color);
+  text-decoration-color: var(--button-hover-decoration-color);
+  border-color: var(--button-hover-border-color);
+}

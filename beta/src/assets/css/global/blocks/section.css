@@ -1,0 +1,8 @@
+.section > .divider:first-child {
+  transform: rotate(180deg) translateY(-1px);
+}
+
+.section__inner {
+  background-color: var(--spot-color, var(--color-bg-accent));
+  color: var(--color-text);
+}

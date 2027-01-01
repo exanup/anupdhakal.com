@@ -1,0 +1,6 @@
+.button.logo {
+  --button-gap: var(--space-xs);
+  --button-padding: var(--space-s) 0;
+  --button-decoration-line: none;
+  --button-selected-decoration-color: transparent;
+}

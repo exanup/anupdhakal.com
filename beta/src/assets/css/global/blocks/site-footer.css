@@ -1,0 +1,23 @@
+.site-footer {
+  --cluster-horizontal-alignment: center;
+}
+
+.site-footer .brand {
+  --cluster-vertical-alignment: baseline;
+}
+
+.site-footer .brand .button {
+  --button-selected-decoration-color: transparent;
+}
+
+.site-footer .creator a:hover {
+  color: transparent;
+  background-image: var(--gradient-rainbow);
+  background-size: 100%;
+  background-repeat: repeat;
+  background-clip: text;
+}
+
+.site-footer .creator a:hover svg {
+  color: var(--color-primary);
+}

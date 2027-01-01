@@ -1,0 +1,90 @@
+<script webc:setup>
+  export function getLinkUrl(instance, slug, start) {
+    return `https://${instance}/w/${slug}${start ? `?start=${start}s` : ''}`;
+  }
+  export function getEmbedLinkUrl(instance, embedSlug, start) {
+    const startParam = start ? `start=${start}s&` : '';
+    return `https://${instance}/videos/embed/${embedSlug}?${startParam}title=0&warningTitle=0`;
+  }
+  // PeerTube preview filenames aren't the video UUID; same opengraph helper as custom-youtube.
+  export function getPosterUrl(instance, slug) {
+    return `https://v1.opengraph.11ty.dev/${encodeURIComponent(`https://${instance}/w/${slug}`)}/auto/jpeg/`;
+  }
+</script>
+
+<style>
+  is-land:not(:defined).video-wrapper {
+    display: none;
+  }
+
+  is-land.video-wrapper {
+    display: block;
+  }
+
+  .peertube-embed .video-wrapper {
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: 0.2em;
+  }
+
+  .peertube-embed .peertube-facade,
+  .peertube-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .peertube-embed .peertube-facade {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    color: #fff;
+    font-size: 3rem;
+    background: #111 center / cover;
+  }
+
+  .peertube-embed is-land[ready] .peertube-facade {
+    background-image: linear-gradient(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.4)), var(--pt-poster);
+  }
+</style>
+
+<figure webc:root="override" class="peertube-embed | flow flow-space-s">
+  <is-land on:visible class="video-wrapper">
+    <button
+      type="button"
+      class="peertube-facade"
+      :style="`--pt-poster: url('${getPosterUrl(instance, slug)}')`"
+      :data-src="getEmbedLinkUrl(instance, embedSlug, start)"
+      :aria-label="`Play${label ? `: ${label}` : ''}`"
+    >
+      ▶
+    </button>
+
+    <template data-island="once" webc:raw>
+      <script type="module">
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('.peertube-facade');
+          if (!btn) return;
+          const iframe = document.createElement('iframe');
+          iframe.src = `${btn.dataset.src}&autoplay=1`;
+          iframe.title = btn.getAttribute('aria-label') || '';
+          iframe.allowFullscreen = true;
+          iframe.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms');
+          btn.replaceWith(iframe);
+        });
+      </script>
+    </template>
+  </is-land>
+  <figcaption webc:if="label">
+    <custom-peertube-link
+      @raw="label"
+      :label="label"
+      :href="getLinkUrl(instance,slug, start)"
+    ></custom-peertube-link>
+  </figcaption>
+</figure>
