@@ -47,10 +47,11 @@ and prefers Cloudflare where a provider must be chosen.
         then changed the same day to Workers with static files, which is
         what Cloudflare recommends for new sites. See the
         [site guide](site-guide.md#deployment).
--   [ ] **Contact form backend.** Today Netlify handles the form. The ticket
-        requires a separate service that checks the sender is human before it
-        accepts a message. Service and delivery destination are not chosen.
-        Parked for now.
+-   [x] **Contact form backend.** Built 2027-01-01: a script on the same
+        Cloudflare Worker, Cloudflare Turnstile for the human check, and
+        Cloudflare Email Sending to the owner's Gmail. It goes live once the
+        owner finishes the Cloudflare setup. See the
+        [site guide](site-guide.md#contact-form).
 
 ## Phase 1: stock template, real content
 
@@ -146,8 +147,8 @@ Checked against M01 to M26 in the [full requirements](migration-audit.md) on
 -   [x] **Captions and full-size image links (M08).** Restored.
 -   [x] **Title search (M13).** Decided: skip for now. There are 3 posts.
 -   [x] **Fonts (M11).** Signika and Faustina are back, self-hosted.
--   [ ] **Human check for the contact form (M21).** The audit suggests
-        Cloudflare Turnstile.
+-   [x] **Human check for the contact form (M21).** Cloudflare Turnstile,
+        checked on the server before a message is accepted.
 -   [ ] **Analytics (M26).** Decided: Cloudflare Web Analytics, switched on
         with the deployment. Google Analytics is dropped.
 -   [ ] **Speed gates.** The proposed limits still need agreement.

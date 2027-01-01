@@ -1,0 +1,92 @@
+---
+title: "Get in touch"
+permalink: /contact/index.html
+description: "Got feedback for me, want a suggestion, or just want to talk about anything in general? I am happy to listen. Send me a message, or use any other means listed on the homepage."
+layout: page
+---
+
+<p>
+  Got <strong>feedback</strong> for me, want a <strong>suggestion</strong>, or just want to talk
+  <strong>about anything</strong> in general? I am happy to listen.
+</p>
+
+{% if meta.contactForm.turnstileSiteKey %}
+  <form class="contact-form | flow" action="{{ meta.contactForm.action }}" method="POST">
+    {# A trap for bots. People never see or reach this field. #}
+    <p class="contact-form__trap" aria-hidden="true">
+      <label for="contact-trap">Leave this field empty</label>
+      <input id="contact-trap" type="text" name="fax_extension" tabindex="-1" autocomplete="off" />
+    </p>
+    <p>
+      <label for="contact-name">Your name</label>
+      <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" required />
+    </p>
+    <p>
+      <label for="contact-email">Your email</label>
+      <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required />
+    </p>
+    <p>
+      <label for="contact-subject">You want to talk about</label>
+      <input id="contact-subject" type="text" name="subject" maxlength="150" required />
+    </p>
+    <p>
+      <label for="contact-message">Your message</label>
+      <textarea id="contact-message" name="message" rows="7" maxlength="5000" required></textarea>
+    </p>
+    {# Cloudflare Turnstile: checks the sender is human. It adds a hidden field the backend verifies. #}
+    <div
+      class="cf-turnstile"
+      data-sitekey="{{ meta.contactForm.turnstileSiteKey }}"
+      data-theme="auto"
+      data-callback="contactHumanOk"
+      data-expired-callback="contactHumanLost"
+      data-error-callback="contactHumanLost"
+    ></div>
+    <noscript>
+      <p>The form needs JavaScript for its human check. Without it, please use the email link below.</p>
+    </noscript>
+    <p>
+      <button class="button" type="submit" data-button-variant="primary"><span>Send message</span></button>
+    </p>
+    <p class="contact-form__hint" hidden>The button unlocks once the human check above finishes.</p>
+  </form>
+  {# The Send button works only while the human check holds a fresh pass. #}
+  <script>
+    (() => {
+      const form = document.querySelector('.contact-form');
+      const button = form.querySelector('button[type="submit"]');
+      const hint = form.querySelector('.contact-form__hint');
+      const setReady = ready => {
+        button.disabled = !ready;
+        hint.hidden = ready;
+      };
+      setReady(false);
+      window.contactHumanOk = () => setReady(true);
+      window.contactHumanLost = () => setReady(false);
+      // A pass can be used once. Coming back with the Back button needs a new one.
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && window.turnstile) {
+          setReady(false);
+          window.turnstile.reset();
+        }
+      });
+    })();
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <p>
+    Prefer email? Write to me at
+    <a href="mailto:anupdhakal2000+blog@gmail.com">anupdhakal2000+blog@gmail.com</a>, or use any other
+    means listed on the <a href="/">homepage</a>.
+  </p>
+{% else %}
+  <p>
+    Send me an <a href="mailto:anupdhakal2000+blog@gmail.com">email</a>, or use any other means listed
+    on the <a href="/">homepage</a>.
+  </p>
+{% endif %}
+
+{%- css "local" -%}
+  {%- include 'css/forms.css' -%}
+  {%- include 'css/contact-form.css' -%}
+{%- endcss -%}

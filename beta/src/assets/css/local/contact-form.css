@@ -1,0 +1,24 @@
+.contact-form {
+  max-inline-size: 40rem;
+}
+
+.contact-form label {
+  display: block;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* the bot trap: out of sight for people, still in the page for bots */
+.contact-form__trap {
+  position: absolute;
+  inset-inline-start: -200vw;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.contact-form__hint {
+  font-size: var(--size-step-min-1);
+  color: var(--color-text-accent);
+}

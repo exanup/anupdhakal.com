@@ -225,6 +225,44 @@ site moves to `anupdhakal.com`:
     files are still served, so check a changed page after deploying.
 -   Analytics: Cloudflare Web Analytics, still to set up.
 
+## Contact form
+
+The form on `/contact/` posts to `/api/contact`. A small script,
+`beta/worker/index.js`, handles it on the same Cloudflare Worker as the site:
+
+1.  A hidden trap field catches simple bots.
+2.  Cloudflare Turnstile confirms the sender is human. Without a valid
+    check the message is refused.
+3.  The message is emailed to the owner through Cloudflare Email Sending.
+    Replying in the mail app answers the visitor.
+4.  The visitor lands on `/thanks/`.
+
+Only addresses under `/api/` run the script (`run_worker_first` in
+`wrangler.jsonc`). Every other address is still a free static file.
+
+Settings:
+
+-   Turnstile site key (public): `turnstileLiveKey` in `src/_data/meta.js`.
+    While it is empty, the live site hides the form and shows the email link.
+-   Turnstile secret: a Secret named `TURNSTILE_SECRET_KEY` on the Worker
+    (Settings, Variables and Secrets). Not a build variable.
+-   Destination and sender addresses: top of `worker/index.js` and the
+    `send_email` block in `wrangler.jsonc`. The destination must be a
+    verified address in Cloudflare, and the sender's domain must be set up
+    for Email Sending.
+-   `compatibility_date` in `wrangler.jsonc` must not be newer than the
+    installed tool supports, or local runs fail.
+
+To try it locally: put
+`TURNSTILE_SECRET_KEY="1x0000000000000000000000000000000AA"` (Cloudflare's
+always-pass test secret) in `beta/.dev.vars`, build, then run
+`npx wrangler dev`. Nothing is really sent; the email is printed in the
+terminal.
+
+Good to know: Email Sending is in beta. Cloudflare keeps message content for
+about 7 days in its activity log. Do not mark these emails as spam in Gmail,
+or Cloudflare may stop delivering them.
+
 ## Changes from the stock template
 
 ### Removed

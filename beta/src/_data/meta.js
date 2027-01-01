@@ -4,7 +4,7 @@ export const url = (process.env.URL || 'http://localhost:8080').trim().replace(/
 export const domain = new URL(url).hostname;
 export const siteName = "Anup Dhakal";
 export const siteDescription =
-  "Personal blog by Anup Dhakal - Kathmandu-based software engineer, who loves working remotely! Currently employed at Penji. Previously at Leapfrog, Microsoft, and Technorio.";
+  "Personal blog by Anup Dhakal - Kathmandu-based team lead and software engineer with almost a decade of experience, who loves working remotely! Currently at Optible. Previously at Penji, Leapfrog, Microsoft, and Technorio.";
 export const siteType = 'Person'; // schema
 export const locale = 'en_US'; // used for og:locale
 export const lang = 'en';
@@ -35,7 +35,7 @@ export const titleSuffix = ' - Anup Dhakal'; // added to the browser tab title o
 export const blog = {
   // RSS feed
   name: 'Anup Dhakal',
-  description: "Personal blog by Anup Dhakal - Kathmandu-based software engineer, who loves working remotely! Currently employed at Penji. Previously at Leapfrog, Microsoft, and Technorio.",
+  description: "Personal blog by Anup Dhakal - Kathmandu-based team lead and software engineer with almost a decade of experience, who loves working remotely! Currently at Optible. Previously at Penji, Leapfrog, Microsoft, and Technorio.",
   // feed links are looped over in the head. You may add more to the array.
   feedLinks: [
     {
@@ -109,6 +109,18 @@ export const robots = {
   allowAiAgents: true,
   // emit /llms.txt at build time.
   generateLlmsTxt: false
+};
+// The contact form. The site key is public; the matching secret lives in Cloudflare as TURNSTILE_SECRET_KEY.
+// Local and test builds use Cloudflare's test key, which always passes.
+// A live build with no key hides the form and shows the email link only.
+const turnstileLiveKey = '';
+const turnstileTestKey = '1x00000000000000000000AA';
+export const contactForm = {
+  action: '/api/contact',
+  turnstileSiteKey:
+    process.env.ELEVENTY_ENV === 'production'
+      ? (process.env.TURNSTILE_SITE_KEY || turnstileLiveKey).trim()
+      : (process.env.TURNSTILE_SITE_KEY || turnstileTestKey).trim()
 };
 export const tests = {
   pa11y: {

@@ -54,7 +54,7 @@ Decided 2027-01-01.
         so messages from the site can be told apart.
 -   [x] Styled "Know more" button on home.
 -   Skipped: custom 404 page text. The stock page is fine.
--   [ ] "Got your message" page at `/thanks`. Waits for the contact form.
+-   [x] "Got your message" page, now at `/thanks/`.
 
 ### Site-wide
 
@@ -75,8 +75,8 @@ Decided 2027-01-01.
         deployment. Google Analytics is not carried over.
 -   Skipped: search. There are 3 posts.
 -   Skipped: `/admin` editor. Posts are edited as Markdown files.
--   [ ] Contact form and its "Got your message" page. See the
-        [plan](stock-excellent-plan.md).
+-   [x] Contact form and its "Got your message" page, with a human check.
+        See the [site guide](site-guide.md#contact-form).
 
 ### Found along the way
 

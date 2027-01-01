@@ -13,3 +13,6 @@ src/_includes/scripts
 .env
 # Cloudflare tool cache
 .wrangler
+
+# local secrets for the Cloudflare tool
+.dev.vars
