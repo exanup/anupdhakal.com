@@ -122,15 +122,6 @@ export const contactForm = {
       ? (process.env.TURNSTILE_SITE_KEY || turnstileLiveKey).trim()
       : (process.env.TURNSTILE_SITE_KEY || turnstileTestKey).trim()
 };
-// Cloudflare Web Analytics. The token is public (it is in the page).
-// Only live builds load it, so local visits are never counted. Empty means off.
-const webAnalyticsToken = '';
-export const analytics = {
-  cloudflareToken:
-    process.env.ELEVENTY_ENV === 'production'
-      ? (process.env.CF_WEB_ANALYTICS_TOKEN || webAnalyticsToken).trim()
-      : ''
-};
 export const tests = {
   pa11y: {
     // keep customPaths empty if you want to test all pages

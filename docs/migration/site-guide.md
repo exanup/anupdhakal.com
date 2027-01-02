@@ -265,10 +265,11 @@ or Cloudflare may stop delivering them.
 
 ## Analytics
 
-Cloudflare Web Analytics counts visits without cookies. The public token
-is `webAnalyticsToken` in `src/_data/meta.js`; the script is added at the
-end of `src/_layouts/base.njk`. Only live builds load it. Empty token
-means off.
+Cloudflare Web Analytics counts visits without cookies. It runs in
+"automatic setup": Cloudflare adds its script to every page as it serves
+it, for `anupdhakal.com` and all subdomains. Nothing in this repo loads
+it, so do not add the script by hand, or visits are counted twice.
+See the numbers in the Cloudflare dashboard under Web Analytics.
 
 ## Changes from the stock template
 

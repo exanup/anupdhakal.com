@@ -149,8 +149,9 @@ Checked against M01 to M26 in the [full requirements](migration-audit.md) on
 -   [x] **Fonts (M11).** Signika and Faustina are back, self-hosted.
 -   [x] **Human check for the contact form (M21).** Cloudflare Turnstile,
         checked on the server before a message is accepted.
--   [ ] **Analytics (M26).** Decided: Cloudflare Web Analytics, switched on
-        with the deployment. Google Analytics is dropped.
+-   [x] **Analytics (M26).** Cloudflare Web Analytics, added automatically
+        by Cloudflare on every page (checked on the beta site 2027-01-03).
+        Google Analytics is dropped.
 -   [ ] **Speed gates.** The proposed limits still need agreement.
 
 ## Code review
