@@ -194,14 +194,14 @@ In the Cloudflare dashboard (Workers & Pages, import the repository):
     `true`, set `URL` to `https://anupdhakal.com`, change `routes` to the
     live addresses, and change the production branch to `main`.
 
-### Undo at launch
+### Undo after launch
 
-These were set only to get the test site running. Change each one when the
-site moves to `anupdhakal.com`:
+The site moved to `anupdhakal.com` on 2027-01-03. Still to change, each
+one only when its condition is met (not before, or the build fails):
 
 -   [ ] Production branch: `worktree-migration-benchmark` back to `main`.
--   [ ] `URL`: to `https://anupdhakal.com`.
--   [ ] `ALLOW_INDEXING`: add it, set to `true`.
+-   [x] `URL`: to `https://anupdhakal.com`.
+-   [x] `ALLOW_INDEXING`: add it, set to `true`.
 -   [ ] `routes` in `beta/wrangler.jsonc`: to `anupdhakal.com` and
         `www.anupdhakal.com`. Remove the `beta.anupdhakal.com` address and its
         DNS record, or keep it as a test address that stays blocked from
