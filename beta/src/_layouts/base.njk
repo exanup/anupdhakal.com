@@ -52,5 +52,13 @@
     <main id="main" class="flow">{{ content | safe }}</main>
 
     {% include "partials/footer.njk" %}
+    {% if meta.analytics.cloudflareToken %}
+      {# Cloudflare Web Analytics: no cookies, no personal data. #}
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "{{ meta.analytics.cloudflareToken }}"}'
+      ></script>
+    {% endif %}
   </body>
 </html>

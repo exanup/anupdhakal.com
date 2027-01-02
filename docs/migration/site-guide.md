@@ -263,6 +263,13 @@ Good to know: Email Sending is in beta. Cloudflare keeps message content for
 about 7 days in its activity log. Do not mark these emails as spam in Gmail,
 or Cloudflare may stop delivering them.
 
+## Analytics
+
+Cloudflare Web Analytics counts visits without cookies. The public token
+is `webAnalyticsToken` in `src/_data/meta.js`; the script is added at the
+end of `src/_layouts/base.njk`. Only live builds load it. Empty token
+means off.
+
 ## Changes from the stock template
 
 ### Removed
