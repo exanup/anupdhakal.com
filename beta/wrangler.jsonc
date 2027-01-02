@@ -24,6 +24,6 @@
   // no public address other than the one under "routes"
   "workers_dev": false,
   "preview_urls": false,
-  // the test site. At launch this becomes anupdhakal.com and www.anupdhakal.com.
-  "routes": [{ "pattern": "beta.anupdhakal.com", "custom_domain": true }]
+  // the live site. www.anupdhakal.com is not served here; it redirects to this address.
+  "routes": [{ "pattern": "anupdhakal.com", "custom_domain": true }]
 }
