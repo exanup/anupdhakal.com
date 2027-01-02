@@ -245,6 +245,39 @@ old site still exists on Netlify.
         stricter than the site's own rule (home and About allowed).
 -   [ ] Accessibility, link and performance checks on the live site.
 
+### Deep cleanup of the old site and the test site
+
+Do these only once the new site has run well for a while, because the
+first group removes the way back to the old site.
+
+Old site (Netlify):
+
+-   [ ] Move the `www` redirect to Cloudflare first (see follow-ups).
+-   [ ] Then delete the `www` A and AAAA records that point at Netlify.
+-   [ ] Delete the site in Netlify, and its custom domain and form
+        settings there.
+-   [ ] Remove Netlify's GitHub access: the Netlify app under GitHub
+        Settings, Applications, plus any Netlify deploy key or webhook on
+        the repository.
+-   [ ] Delete the four `NS` records pointing at `nsone.net` (Netlify's
+        old DNS).
+-   [ ] Delete the old Gatsby code, `.node-version`, `yarn.lock` and
+        `netlify.toml` from the repository. Then remove the build
+        variables listed under "Undo after launch".
+-   [ ] Old accounts the Gatsby site used: Google Analytics property,
+        and any Netlify environment variables or API tokens.
+
+Test site (beta):
+
+-   [ ] Check `beta.anupdhakal.com` is gone from the Worker's Domains &
+        Routes and from DNS. Remove it by hand if it is still there.
+-   [ ] Decide what the two `test.anupdhakal.com` records are for, and
+        delete them if unused.
+-   [ ] Rename the `beta/` folder or move it to the top of the
+        repository, and update Path in the build settings.
+-   [ ] Delete the `worktree-migration-benchmark` branch after it is
+        merged into `main`, and point the Cloudflare build at `main`.
+
 ### Notes
 
 -   `/about` redirects to `/about/` with a temporary code (307).
