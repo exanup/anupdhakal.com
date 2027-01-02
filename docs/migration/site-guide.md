@@ -217,6 +217,22 @@ site moves to `anupdhakal.com`:
         the top of the repository.
 -   [ ] Worker name `anupdhakal-com`: fine to keep.
 
+### Rollback to the old site
+
+Before launch (2027-01-03) the main domain pointed at Netlify with these
+DNS records, all named `anupdhakal.com` and all Proxied:
+
+| Type | Content |
+| --- | --- |
+| A | `18.208.88.157` |
+| A | `98.84.224.111` |
+| AAAA | `2600:1f18:16e:df01::259` |
+| AAAA | `2600:1f18:16e:df01::258` |
+
+To bring the old site back: remove the `anupdhakal.com` custom domain from
+the Worker, then add these four records again. This works only while the
+old site still exists on Netlify.
+
 ### Notes
 
 -   `/about` redirects to `/about/` with a temporary code (307).
