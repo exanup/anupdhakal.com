@@ -233,13 +233,24 @@ To bring the old site back: remove the `anupdhakal.com` custom domain from
 the Worker, then add these four records again. This works only while the
 old site still exists on Netlify.
 
+### After-launch follow-ups
+
+-   [ ] `www.anupdhakal.com` still redirects through Netlify. Replace it
+        with a Cloudflare redirect rule, then the Netlify site can go.
+-   [ ] Merge this branch into `main` and delete the old Gatsby code.
+-   [ ] Leftover DNS records: four `NS` records pointing at `nsone.net`
+        and two `test` records. Owner to decide.
+-   [ ] Cloudflare adds its own AI-bot rules at the top of `robots.txt`
+        (a zone setting). They block AI training bots everywhere, which is
+        stricter than the site's own rule (home and About allowed).
+-   [ ] Accessibility, link and performance checks on the live site.
+
 ### Notes
 
 -   `/about` redirects to `/about/` with a temporary code (307).
 -   Do not switch on Workers Cache: it makes static requests billable.
 -   Known rough edges in late 2026: a deploy can report success while old
     files are still served, so check a changed page after deploying.
--   Analytics: Cloudflare Web Analytics, still to set up.
 
 ## Contact form
 
